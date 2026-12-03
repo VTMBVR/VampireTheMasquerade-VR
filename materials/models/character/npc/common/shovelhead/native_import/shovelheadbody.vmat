@@ -1,0 +1,6 @@
+Layer0
+{
+	shader "vr_complex.vfx"
+	TextureColor "materials/models/character/npc/common/shovelhead/native_import/shovelheadbody_color.png"
+	g_flRoughnessScaleFactor "0.800"
+}

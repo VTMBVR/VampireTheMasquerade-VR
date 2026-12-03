@@ -1,0 +1,17 @@
+Layer0
+{
+	shader "vr_skin.vfx"
+	TextureColor "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_color.png"
+	TextureNormal "materials/default/default_normal.tga"
+	TextureRoughness "materials/models/character/npc/common/sabbat_henchman/native_import/skin_roughness.png"
+	TextureAmbientOcclusion "materials/default/default_ao.tga"
+	TextureDiffuseFalloff "materials/default/default_skin_diffusewarp.tga"
+	TextureShadowFalloff "materials/default/default_skin_shadowwarp.tga"
+	TextureInsideMouth "materials/default/default_black_mask.tga"
+	g_flDiffuseNormalBlur "0.5"
+	g_flSecondSpecularLobeGlossiness "0.4"
+	g_flSecondSpecularLobeRatio "0.1"
+	g_flTransmissionFalloff "0.8"
+	g_vTransmissionColor "[0.45 0.20 0.16 0]"
+	TextureTransmissiveMask "materials/default/default_black_mask.tga"
+}

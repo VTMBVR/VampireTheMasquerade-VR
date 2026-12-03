@@ -1,0 +1,493 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc28:version{fb63b6ca-f435-4aa0-a2c7-c66ddc651dca} -->
+{
+    rootNode = {
+        _class = "RootNode"
+        children = [
+            {
+                _class = "AnimationList"
+                children = [
+                    {
+                        _class = "AnimFile"
+                        name = "idle01"
+                        source_filename = "models/character/shared/male/misc_anims/idle01.smd"
+                        framerate = 30.0
+                        looping = true
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_head_front"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_head_front.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_head_back"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_head_back.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_head_left"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_head_left.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_head_right"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_head_right.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_torso_front"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_torso_front.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_torso_back"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_torso_back.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_torso_left"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_torso_left.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_torso_right"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_torso_right.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_torso_front_left"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_torso_front_left.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_torso_front_right"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_torso_front_right.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_torso_back_left"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_torso_back_left.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_torso_back_right"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_torso_back_right.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "hit_stepback"
+                        source_filename = "models/character/shared/male/enemy_runtime/hit_stepback.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "death01"
+                        source_filename = "models/character/shared/male/misc_anims/death01.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "death02"
+                        source_filename = "models/character/shared/male/misc_anims/death02.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "enemy_ready"
+                        source_filename = "models/character/shared/male/enemy_runtime/enemy_ready.smd"
+                        framerate = 30.0
+                        looping = true
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "enemy_walk"
+                        source_filename = "models/character/shared/male/enemy_runtime/enemy_walk.smd"
+                        framerate = 30.0
+                        looping = true
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "enemy_attack_left"
+                        source_filename = "models/character/shared/male/enemy_runtime/enemy_attack_left.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        _class = "AnimFile"
+                        name = "enemy_attack_right"
+                        source_filename = "models/character/shared/male/enemy_runtime/enemy_attack_right.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.15
+                        fade_out_time = 0.15
+                        children = [
+                            {
+                                _class = "AnimOffset"
+                                translation = [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ]
+                                rotation_xyz = [
+                                    0.0,
+                                    0.0,
+                                    -90.0
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+}

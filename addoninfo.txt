@@ -3,6 +3,6 @@
     HideInTools = false
     IsPlayable = true
     IsTemplate = false
-    maps = [ "sandbox", "sm_asylum_fix", "sm_asylum_fix_navfix" ]
+    maps = [ "sandbox", "sm_asylum_fix", "sm_asylum_fix_navfix", "fight_box" ]
     map_extensions = []
 }

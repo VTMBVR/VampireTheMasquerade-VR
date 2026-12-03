@@ -96,9 +96,16 @@ and the earlier example's resources. Restart Alyx after rebuilding cached UI.
 Neither command rewrites or compiles the map. Rebuild
 `maps/sm_asylum_fix_navfix.vmap` in Hammer for its NPC, table, lift I/O, chair,
 trigger and bottle changes. Rebuild navigation after moving static obstacles.
+The preparation batch also restores fifteen furniture/decor models from native
+Bloodlines vertex data. `prepare_asylum_props.py` can prepare these separately;
+their collision meshes and original map placements replace the old flattened
+exports and compensating scales. The map converts original prop yaw to the
+Alyx SMD import basis. Rebuild the Asylum map after updating these assets.
 If the NAV changes, refresh the runtime approach data with
 `python utils/prepare_asylum_navigation.py --nav-file "<compiled-map.nav>"`,
-then install scripts again. Close the running map before rebuilding its VPK. If multiple SDK
+then install scripts again. The compiler may pack the new NAV inside the map VPK;
+extract that copy before preparing approaches and replace any older loose runtime
+NAV that would override it. Close the running map before rebuilding its VPK. If multiple SDK
 mounts point to this checkout, select one with `--addon vampirethemasquerade`
 or its actual name. Club music is reconstructed by `prepare_asylum.py` from
 the local Bloodlines installation; `sounds/music` is excluded from Git.

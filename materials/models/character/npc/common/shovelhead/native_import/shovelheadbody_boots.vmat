@@ -1,0 +1,10 @@
+Layer0
+{
+	shader "vr_complex.vfx"
+	TextureColor "materials/models/character/npc/common/shovelhead/native_import/shovelheadbody_color.png"
+	TextureNormal "materials/default/default_normal.tga"
+	TextureRoughness "materials/models/character/npc/common/shovelhead/native_import/boots_roughness.png"
+	TextureAmbientOcclusion "materials/default/default_ao.tga"
+	F_SPECULAR 1
+	g_flMetalness "0"
+}

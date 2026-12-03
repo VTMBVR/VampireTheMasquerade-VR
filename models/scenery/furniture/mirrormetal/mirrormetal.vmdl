@@ -29,7 +29,7 @@
 				[
 					{
 						_class = "RenderMeshFile"
-						filename = "models/scenery/furniture/mirrormetal/MirrorMetal_REF.smd"
+						filename="models/scenery/furniture/mirrormetal/asylum_reference.smd"
 						import_scale = 1.0
 						import_filter = 
 						{

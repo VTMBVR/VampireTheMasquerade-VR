@@ -1,0 +1,362 @@
+{
+  "model": "models/character/npc/common/sabbat_henchman/sabbat_henchman.mdl",
+  "mesh": "models/character/npc/common/sabbat_henchman/surface_reference.smd",
+  "geometry": {
+    "bones": 93,
+    "triangles": 6042,
+    "materials": [
+      "sabhenchmanbody",
+      "Eyeball_r",
+      "Eyeball_l",
+      "SabHenchmanHead",
+      "lowerteeth",
+      "molar",
+      "tongue",
+      "upperteeth",
+      "Pupil_r",
+      "glint",
+      "Pupil_l",
+      "FortitudeSkin",
+      "sabhenchmanbod2"
+    ]
+  },
+  "surfaces": [
+    {
+      "sourceMaterial": "sabhenchmanbody",
+      "role": "boots",
+      "name": "sabhenchmanbody_boots",
+      "triangles": 568,
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_boots.vmat",
+      "shader": "vr_complex.vfx",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_color.png"
+    },
+    {
+      "sourceMaterial": "sabhenchmanbody",
+      "role": "cloth",
+      "name": "sabhenchmanbody_cloth",
+      "triangles": 72,
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_cloth.vmat",
+      "shader": "vr_complex.vfx",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_color.png"
+    },
+    {
+      "sourceMaterial": "sabhenchmanbody",
+      "role": "leather",
+      "name": "sabhenchmanbody_leather",
+      "triangles": 992,
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_leather.vmat",
+      "shader": "vr_complex.vfx",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_color.png"
+    },
+    {
+      "sourceMaterial": "sabhenchmanbody",
+      "role": "skin",
+      "name": "sabhenchmanbody_skin",
+      "triangles": 982,
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_skin.vmat",
+      "shader": "vr_skin.vfx",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_color.png"
+    },
+    {
+      "sourceMaterial": "sabhenchmanhead",
+      "role": "hair",
+      "name": "sabhenchmanhead_hair",
+      "triangles": 588,
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_hair.vmat",
+      "shader": "vr_hair.vfx",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_color.png"
+    },
+    {
+      "sourceMaterial": "sabhenchmanhead",
+      "role": "skin",
+      "name": "sabhenchmanhead_skin",
+      "triangles": 1906,
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_skin.vmat",
+      "shader": "vr_skin.vfx",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_color.png"
+    }
+  ],
+  "materials": {
+    "eyeball_l": {
+      "sourceMaterial": "materials/models/character/npc/common/sabbat_henchman/eyeball_l.vmt",
+      "values": {
+        "basetexture": "models/character/eyes/Eyeball",
+        "iris": "models/character/eyes/shovelhead_l_eye",
+        "vampire": "1"
+      },
+      "sourceSize": [
+        64,
+        64
+      ],
+      "triangles": 40,
+      "uvPixels": 202452,
+      "irisPixels": 202421,
+      "gaze": "neutral_baked",
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/eyeball_l.vmat",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/eyeball_l_color.png"
+    },
+    "eyeball_r": {
+      "sourceMaterial": "materials/models/character/npc/common/sabbat_henchman/eyeball_r.vmt",
+      "values": {
+        "basetexture": "models/character/eyes/eyeball",
+        "iris": "models/character/eyes/shovelhead_r_eye",
+        "vampire": "1"
+      },
+      "sourceSize": [
+        64,
+        64
+      ],
+      "triangles": 40,
+      "uvPixels": 202452,
+      "irisPixels": 195503,
+      "gaze": "neutral_baked",
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/eyeball_r.vmat",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/eyeball_r_color.png"
+    },
+    "sabhenchmanhead": {
+      "sourceMaterial": "materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.vmt",
+      "values": {
+        "basetexture": "models\\character\\npc\\common\\sabbat_henchman\\sabhenchmanhead",
+        "alphatest": "1",
+        "nocull": "1"
+      },
+      "sourceSize": [
+        512,
+        256
+      ],
+      "alpha": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_alpha.png",
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead.vmat",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_color.png"
+    },
+    "lowerteeth": {
+      "sourceMaterial": "materials/models/character/teeth/lowerteeth.vmt",
+      "values": {
+        "basetexture": "models/character/teeth/lowerteeth"
+      },
+      "sourceSize": [
+        128,
+        64
+      ],
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/lowerteeth.vmat",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/lowerteeth_color.png"
+    },
+    "molar": {
+      "sourceMaterial": "materials/models/character/teeth/molar.vmt",
+      "values": {
+        "basetexture": "models\\character\\teeth\\molar"
+      },
+      "sourceSize": [
+        64,
+        64
+      ],
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/molar.vmat",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/molar_color.png"
+    },
+    "sabhenchmanbody": {
+      "sourceMaterial": "materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.vmt",
+      "values": {
+        "basetexture": "models/character/npc/common/sabbat_henchman/sabhenchmanbody"
+      },
+      "sourceSize": [
+        1024,
+        512
+      ],
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody.vmat",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_color.png"
+    },
+    "tongue": {
+      "sourceMaterial": "materials/models/character/teeth/tongue.vmt",
+      "values": {
+        "basetexture": "models\\character\\teeth\\tongue"
+      },
+      "sourceSize": [
+        64,
+        64
+      ],
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/tongue.vmat",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/tongue_color.png"
+    },
+    "upperteeth": {
+      "sourceMaterial": "materials/models/character/teeth/upperteeth.vmt",
+      "values": {
+        "basetexture": "models/character/teeth/upperteeth"
+      },
+      "sourceSize": [
+        128,
+        64
+      ],
+      "material": "materials/models/character/npc/common/sabbat_henchman/native_import/upperteeth.vmat",
+      "color": "materials/models/character/npc/common/sabbat_henchman/native_import/upperteeth_color.png"
+    }
+  },
+  "sources": {
+    "models/character/npc/common/sabbat_henchman/sabbat_henchman.mdl": {
+      "path": "models/character/npc/common/sabbat_henchman/sabbat_henchman.mdl",
+      "source": "Unofficial_Patch/models/character/npc/common/sabbat_henchman/sabbat_henchman.mdl",
+      "bytes": 691192,
+      "sha256": "5876f63b2d86aa8dbd6b8d8b511896eb20b6131d1fda53bd33793ecec82d0c03"
+    },
+    "models/character/npc/common/sabbat_henchman/sabbat_henchman.dx80.vtx": {
+      "path": "models/character/npc/common/sabbat_henchman/sabbat_henchman.dx80.vtx",
+      "source": "Vampire/pack002.vpk:models/character/npc/common/sabbat_henchman/sabbat_henchman.dx80.vtx",
+      "bytes": 218088,
+      "sha256": "1bddbfa29a4b7a104a6e293eb4638dfe0452e7cca0ff6275edf5449e35ca3f03"
+    },
+    "materials/models/character/npc/common/sabbat_henchman/eyeball_l.vmt": {
+      "path": "materials/models/character/npc/common/sabbat_henchman/eyeball_l.vmt",
+      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/sabbat_henchman/eyeball_l.vmt",
+      "bytes": 130,
+      "sha256": "fee90dab04d37d9e592000aa81bb84ad5b18c7d34c647fff8ca76c5a62bde6af"
+    },
+    "materials/models/character/npc/common/sabbat_henchman/eyeball_r.vmt": {
+      "path": "materials/models/character/npc/common/sabbat_henchman/eyeball_r.vmt",
+      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/sabbat_henchman/eyeball_r.vmt",
+      "bytes": 130,
+      "sha256": "76ff16eb306a5af2ac3908f055a34c6bc87f67d74efb5710473c909f4d9d95ee"
+    },
+    "materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.vmt": {
+      "path": "materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.vmt",
+      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.vmt",
+      "bytes": 140,
+      "sha256": "34e1b55ec16052c137b0ce3615d9c3524bba00cf984339eacb14bf1c7ed65745"
+    },
+    "materials/models/character/teeth/lowerteeth.vmt": {
+      "path": "materials/models/character/teeth/lowerteeth.vmt",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/lowerteeth.vmt",
+      "bytes": 77,
+      "sha256": "c7ead3c29495a11ab78794177bcc93cbffa8d515a2d0ac1f2ce0371da5c873c2"
+    },
+    "materials/models/character/teeth/molar.vmt": {
+      "path": "materials/models/character/teeth/molar.vmt",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/molar.vmt",
+      "bytes": 74,
+      "sha256": "803d0e2cb3ca4196ec11b490e9eeac6dd02bdafa13c62a54f8ef643a3a847ab4"
+    },
+    "materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.vmt": {
+      "path": "materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.vmt",
+      "source": "Unofficial_Patch/materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.vmt",
+      "bytes": 135,
+      "sha256": "02e50d30194a76c684696d3e6dd7d6950b07c8bfcdcecf7bce33d73ef75a1670"
+    },
+    "materials/models/character/teeth/tongue.vmt": {
+      "path": "materials/models/character/teeth/tongue.vmt",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/tongue.vmt",
+      "bytes": 75,
+      "sha256": "7b476b06614a4c3bf344bd78510dd1e8064e09f8a3136e26c8b03e4baaa4859e"
+    },
+    "materials/models/character/teeth/upperteeth.vmt": {
+      "path": "materials/models/character/teeth/upperteeth.vmt",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/upperteeth.vmt",
+      "bytes": 77,
+      "sha256": "9e44f74ff7e06ecb27630f29aa9f1f1ab88e13736b3ce9a80bb87722abca9fdf"
+    },
+    "materials/models/character/eyes/eyeball.tth": {
+      "path": "materials/models/character/eyes/eyeball.tth",
+      "source": "Unofficial_Patch/materials/models/character/eyes/eyeball.tth",
+      "bytes": 268,
+      "sha256": "3c718186437e7f4cc35fc2e6a98418c06259cf0fed3e7b76426c47dba4fda449"
+    },
+    "materials/models/character/eyes/eyeball.ttz": {
+      "path": "materials/models/character/eyes/eyeball.ttz",
+      "source": "Unofficial_Patch/materials/models/character/eyes/eyeball.ttz",
+      "bytes": 1880,
+      "sha256": "7df00faa5d4e226303a3f8d3067b4b85a89cdab492882670ba23f5b5073c6562"
+    },
+    "materials/models/character/eyes/shovelhead_l_eye.tth": {
+      "path": "materials/models/character/eyes/shovelhead_l_eye.tth",
+      "source": "Vampire/pack002.vpk:materials/models/character/eyes/shovelhead_l_eye.tth",
+      "bytes": 316,
+      "sha256": "fbb26dd081b0fe6622b702142de4f911356035f887565c511cc86e38087da8a0"
+    },
+    "materials/models/character/eyes/shovelhead_l_eye.ttz": {
+      "path": "materials/models/character/eyes/shovelhead_l_eye.ttz",
+      "source": "Vampire/pack002.vpk:materials/models/character/eyes/shovelhead_l_eye.ttz",
+      "bytes": 1695,
+      "sha256": "a7f5b2c0d7b096410ce96de88cd1d430499ab9baf17224ad4db73f8b11885a5f"
+    },
+    "materials/models/character/eyes/shovelhead_r_eye.tth": {
+      "path": "materials/models/character/eyes/shovelhead_r_eye.tth",
+      "source": "Vampire/pack002.vpk:materials/models/character/eyes/shovelhead_r_eye.tth",
+      "bytes": 316,
+      "sha256": "6df3cf88688ef680cebe70a582aae52f7e6985d1a0c5edb486f71405f3f54658"
+    },
+    "materials/models/character/eyes/shovelhead_r_eye.ttz": {
+      "path": "materials/models/character/eyes/shovelhead_r_eye.ttz",
+      "source": "Vampire/pack002.vpk:materials/models/character/eyes/shovelhead_r_eye.ttz",
+      "bytes": 1697,
+      "sha256": "7bb12df1a68c4a617694f1a8dec64545ca7abc97407227fad601dd4953e141f6"
+    },
+    "materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.tth": {
+      "path": "materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.tth",
+      "source": "Unofficial_Patch/materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.tth",
+      "bytes": 228,
+      "sha256": "112eaae839f6624509dbb780fdb49fec2908ed679f0da6cd940541c39dc4e9d8"
+    },
+    "materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.ttz": {
+      "path": "materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.ttz",
+      "source": "Unofficial_Patch/materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.ttz",
+      "bytes": 60570,
+      "sha256": "82c1a626d7d19f72ffede6117f840f75bf6d116bb72e2cf4050b6df6549c79b0"
+    },
+    "materials/models/character/teeth/lowerteeth.tth": {
+      "path": "materials/models/character/teeth/lowerteeth.tth",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/lowerteeth.tth",
+      "bytes": 252,
+      "sha256": "529a2d4bd698e98a8ad9666bd9cfe0251018a23da4442805e00d2012b4c9f8cc"
+    },
+    "materials/models/character/teeth/lowerteeth.ttz": {
+      "path": "materials/models/character/teeth/lowerteeth.ttz",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/lowerteeth.ttz",
+      "bytes": 4774,
+      "sha256": "7625d88438aa592ec6d7e689e9359a94ff88ff89a1f46d2c37fac3fec4979e12"
+    },
+    "materials/models/character/teeth/molar.tth": {
+      "path": "materials/models/character/teeth/molar.tth",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/molar.tth",
+      "bytes": 292,
+      "sha256": "f38ee3ad838f78e1e0c0b1b2f8d85829e92a54b893d95bcf7267348ac21dc8b8"
+    },
+    "materials/models/character/teeth/molar.ttz": {
+      "path": "materials/models/character/teeth/molar.ttz",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/molar.ttz",
+      "bytes": 2422,
+      "sha256": "e9a40ab75bfbd41397bb62d3e8789577642432e2c539145a2a7927e8af93a186"
+    },
+    "materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.tth": {
+      "path": "materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.tth",
+      "source": "Unofficial_Patch/materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.tth",
+      "bytes": 236,
+      "sha256": "bc52c8168e9af3f0d0f45bda80f7fbd743cd09ed4d2736870937134a80704fd9"
+    },
+    "materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.ttz": {
+      "path": "materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.ttz",
+      "source": "Unofficial_Patch/materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.ttz",
+      "bytes": 234193,
+      "sha256": "3d08a436702de8417cfefb7b0f893537abca092868a3b173e1ce204bf33fdfbe"
+    },
+    "materials/models/character/teeth/tongue.tth": {
+      "path": "materials/models/character/teeth/tongue.tth",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/tongue.tth",
+      "bytes": 292,
+      "sha256": "ba4f46e9dbcb2ffe586bfe8f8229b29fc86a340b5a768c8ecd182024e6893340"
+    },
+    "materials/models/character/teeth/tongue.ttz": {
+      "path": "materials/models/character/teeth/tongue.ttz",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/tongue.ttz",
+      "bytes": 2404,
+      "sha256": "18395b773ca89e77c4df4dd7109ce5d457ad72c5825967d2cc9d6f4d6676a543"
+    },
+    "materials/models/character/teeth/upperteeth.tth": {
+      "path": "materials/models/character/teeth/upperteeth.tth",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/upperteeth.tth",
+      "bytes": 252,
+      "sha256": "d40b52fa0ff163563bf034fe9c70a5479b581e044571ec8d970346b347fc0968"
+    },
+    "materials/models/character/teeth/upperteeth.ttz": {
+      "path": "materials/models/character/teeth/upperteeth.ttz",
+      "source": "Vampire/pack001.vpk:materials/models/character/teeth/upperteeth.ttz",
+      "bytes": 4940,
+      "sha256": "5198c73e9a907caf9eb63d7c65f32ed1e976fe7a11a5f91b21410899fc654d91"
+    }
+  }
+}

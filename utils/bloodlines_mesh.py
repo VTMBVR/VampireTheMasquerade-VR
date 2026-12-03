@@ -53,7 +53,7 @@ def vertex_data(raw,model,offset,kind,index):
     return position+table[normal]+(u/65535,v/65535),[(0,1.0)]
 
 
-def reference_smd(assets, model_name, destination):
+def reference_smd(assets, model_name, destination, default_body=False):
     raw = assets.read(model_name)
     topology = assets.read(model_name[:-4]+'.dx80.vtx')
     if struct.unpack_from('<i',topology)[0] != 107:
@@ -93,8 +93,10 @@ def reference_smd(assets, model_name, destination):
         _, count, _, offset = struct.unpack_from('<4i',raw,at)
         vat = v_offset+b*8
         vcount, voffset = struct.unpack_from('<2i',topology,vat)
-        if count!=1 or vcount!=1:
+        if count!=vcount or count<1 or (count!=1 and not default_body):
             raise ValueError('Body alternatives require an explicit selection')
+        # An explicit default-body export uses model zero in each body part.
+        # Both MDL and VTX offsets already point at that first model.
         model = at+offset
         meshes, mesh_offset, vertices, vertex_offset, _, kind = struct.unpack_from('<6i',raw,model+136)
         if kind not in (0,1,2):

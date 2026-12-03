@@ -103,7 +103,7 @@ def main():
     generate_world_layout(checkout)
     audio = [node['audio'] for node in data['nodes'].values() if node.get('audio')]
     resources = audio + ['soundevents/vtmbvr_dialogue.vsndevts'] + list(ASSETS)
-    for filename in ('model_resources.json','crowd_resources.json','eye_resources.json','item_resources.json','location_resources.json'):
+    for filename in ('model_resources.json','crowd_resources.json','prop_resources.json','eye_resources.json','item_resources.json','location_resources.json'):
         model_list=checkout/'scripts/dialogue/asylum'/filename
         if model_list.exists(): resources=json.loads(model_list.read_text(encoding='utf8'))+resources
     for relative in dict.fromkeys(resources):

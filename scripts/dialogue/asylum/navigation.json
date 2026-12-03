@@ -1,5 +1,5 @@
 {
-  "navSha256": "f4b5fd7e68b3aea6aa55c166308fe07dcd790515fba47dbdb742378e8332cdb6",
+  "navSha256": "6432c4949fbbb71be96939ba511ce1a3e691b7ff972d86985b8987cabd96e74f",
   "hull": {
     "index": 1,
     "radius": 16.0,
@@ -7,8 +7,8 @@
     "enabled": true,
     "climb": 15.5
   },
-  "areas": 184,
-  "components": 2,
+  "areas": 302,
+  "components": 4,
   "activeCrowdPlaces": 36,
   "approachableCrowdPlaces": 36,
   "places": [
@@ -17,7 +17,7 @@
       "sourceId": 117,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 261,
+      "area": 407,
       "canApproach": true
     },
     {
@@ -25,7 +25,7 @@
       "sourceId": 118,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 261,
+      "area": 407,
       "canApproach": true
     },
     {
@@ -33,7 +33,7 @@
       "sourceId": 119,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 319,
+      "area": 515,
       "canApproach": true
     },
     {
@@ -41,7 +41,7 @@
       "sourceId": 120,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 319,
+      "area": 515,
       "canApproach": true
     },
     {
@@ -49,7 +49,7 @@
       "sourceId": 121,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 259,
+      "area": 404,
       "canApproach": true
     },
     {
@@ -57,7 +57,7 @@
       "sourceId": 121,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 214,
+      "area": 339,
       "canApproach": true
     },
     {
@@ -65,7 +65,7 @@
       "sourceId": 122,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 319,
+      "area": 515,
       "canApproach": true
     },
     {
@@ -73,7 +73,7 @@
       "sourceId": 122,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 319,
+      "area": 406,
       "canApproach": true
     },
     {
@@ -81,7 +81,7 @@
       "sourceId": 122,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 319,
+      "area": 406,
       "canApproach": true
     },
     {
@@ -89,7 +89,7 @@
       "sourceId": 123,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 261,
+      "area": 407,
       "canApproach": true
     },
     {
@@ -97,7 +97,7 @@
       "sourceId": 124,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 259,
+      "area": 404,
       "canApproach": true
     },
     {
@@ -105,7 +105,7 @@
       "sourceId": 165,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 292,
+      "area": 460,
       "canApproach": true
     },
     {
@@ -113,7 +113,7 @@
       "sourceId": 166,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 307,
+      "area": 504,
       "canApproach": true
     },
     {
@@ -121,7 +121,7 @@
       "sourceId": 167,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 306,
+      "area": 504,
       "canApproach": true
     },
     {
@@ -129,7 +129,7 @@
       "sourceId": 168,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 306,
+      "area": 491,
       "canApproach": true
     },
     {
@@ -137,7 +137,7 @@
       "sourceId": 169,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 305,
+      "area": 491,
       "canApproach": true
     },
     {
@@ -145,7 +145,7 @@
       "sourceId": 169,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 305,
+      "area": 491,
       "canApproach": true
     },
     {
@@ -153,7 +153,7 @@
       "sourceId": 169,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 307,
+      "area": 491,
       "canApproach": true
     },
     {
@@ -161,7 +161,7 @@
       "sourceId": 169,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 305,
+      "area": 491,
       "canApproach": true
     },
     {
@@ -169,7 +169,7 @@
       "sourceId": 173,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 307,
+      "area": 545,
       "canApproach": true
     },
     {
@@ -177,7 +177,7 @@
       "sourceId": 174,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 372,
+      "area": 605,
       "canApproach": true
     },
     {
@@ -185,7 +185,7 @@
       "sourceId": 177,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 333,
+      "area": 549,
       "canApproach": true
     },
     {
@@ -193,7 +193,7 @@
       "sourceId": 178,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 339,
+      "area": 559,
       "canApproach": true
     },
     {
@@ -201,7 +201,7 @@
       "sourceId": 179,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 256,
+      "area": 396,
       "canApproach": true
     },
     {
@@ -209,7 +209,7 @@
       "sourceId": 180,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 332,
+      "area": 536,
       "canApproach": true
     },
     {
@@ -217,7 +217,7 @@
       "sourceId": 181,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 332,
+      "area": 536,
       "canApproach": true
     },
     {
@@ -225,7 +225,7 @@
       "sourceId": 182,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 333,
+      "area": 549,
       "canApproach": true
     },
     {
@@ -233,7 +233,7 @@
       "sourceId": 212,
       "activeCrowdPlace": false,
       "distance": 0.0,
-      "area": 375,
+      "area": 612,
       "canApproach": true
     },
     {
@@ -241,23 +241,23 @@
       "sourceId": 213,
       "activeCrowdPlace": false,
       "distance": 0.0,
-      "area": 219,
+      "area": 344,
       "canApproach": true
     },
     {
       "place": "iplace_102840",
       "sourceId": 284,
       "activeCrowdPlace": false,
-      "distance": null,
-      "area": null,
-      "canApproach": false
+      "distance": 0.0,
+      "area": 437,
+      "canApproach": true
     },
     {
       "place": "iplace_103010",
       "sourceId": 301,
       "activeCrowdPlace": false,
       "distance": 0.0,
-      "area": 349,
+      "area": 569,
       "canApproach": true
     },
     {
@@ -265,7 +265,7 @@
       "sourceId": 319,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 261,
+      "area": 407,
       "canApproach": true
     },
     {
@@ -273,7 +273,7 @@
       "sourceId": 320,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 261,
+      "area": 406,
       "canApproach": true
     },
     {
@@ -281,7 +281,7 @@
       "sourceId": 321,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 259,
+      "area": 404,
       "canApproach": true
     },
     {
@@ -289,7 +289,7 @@
       "sourceId": 322,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 259,
+      "area": 404,
       "canApproach": true
     },
     {
@@ -297,7 +297,7 @@
       "sourceId": 323,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 319,
+      "area": 406,
       "canApproach": true
     },
     {
@@ -305,7 +305,7 @@
       "sourceId": 324,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 319,
+      "area": 406,
       "canApproach": true
     },
     {
@@ -313,7 +313,7 @@
       "sourceId": 325,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 261,
+      "area": 407,
       "canApproach": true
     },
     {
@@ -321,7 +321,7 @@
       "sourceId": 326,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 261,
+      "area": 407,
       "canApproach": true
     },
     {
@@ -329,7 +329,7 @@
       "sourceId": 327,
       "activeCrowdPlace": true,
       "distance": 0.0,
-      "area": 261,
+      "area": 407,
       "canApproach": true
     }
   ]

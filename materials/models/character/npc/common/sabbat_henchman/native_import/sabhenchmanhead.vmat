@@ -1,0 +1,10 @@
+Layer0
+{
+	shader "vr_complex.vfx"
+	TextureColor "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_color.png"
+	g_flRoughnessScaleFactor "0.800"
+	F_ALPHA_TEST "1"
+	TextureTranslucency "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_alpha.png"
+	g_flAlphaTestReference "0.5"
+	F_RENDER_BACKFACES "1"
+}
