@@ -25,3 +25,22 @@ NPC animation setup and Asylum interaction zones: [working notes](docs/npc_anima
 Jeanette dialogue, facial controls and the original Asylum source library:
 [setup and build commands](docs/dialogue.md).
 
+The `fight_box` map includes a Henchman enemy with bone-bound hitboxes, smooth
+hit reactions, pursuit and interruptible melee attacks. Build it with
+`python utils/build_fightbox.py --alyx-root "<Half-Life Alyx installation>"`.
+The shared male animation prefab is `models/character/shared/prefabs/male/enemy.vmdl_prefab`;
+its graph is `animgraphs/enemy.vanmgrph`. The target uses `prop_dynamic` for the
+native damage callback. Local steering checks walls, ground and line of sight;
+it is intended for the arena, rather than campaign navigation. Trigger `fightbox_reset`
+through Hammer I/O (or `ent_fire fightbox_reset Trigger`) to reset health and position.
+`EnemyAIDisable` and `EnemyAIEnable` are script functions for switching between
+shooting-range and combat modes. VR weapons use the same native damage receiver.
+
+To refresh the Sabbat Henchman and Shovelhead meshes and materials from Bloodlines,
+add `--bloodlines-root "<Bloodlines installation>"` to the build command.
+This preserves their graphs and hitboxes, restores native texture alpha and
+two-sided surfaces, and bakes the original eye projection for the imported rigs.
+Skin, hair, cloth and leather surfaces share the original color atlases but use
+separate materials. The surface split preserves all geometry and skin weights.
+The source textures keep their original resolution; this is not an HD texture pack.
+
