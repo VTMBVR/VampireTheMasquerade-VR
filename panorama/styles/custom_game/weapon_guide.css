@@ -1,0 +1,5 @@
+.WeaponGuide { width:384px; height:192px; }
+.WeaponGuide Label { visibility:collapse; width:100%; horizontal-align:center; text-align:center; color:#b9fff1; font-family:Arial; font-size:23px; font-weight:bold; text-shadow:2px 2px 3px #000000; }
+.GuideMagazine .Magazine,.GuideTank .Tank,.GuideRound .Round,.GuideBolt .Bolt,.GuideString .String,.GuideCycle .Cycle,.GuideCylinder .Cylinder,.GuideExtract .Extract { visibility:visible; }
+.WeaponGuide #Arrow { visibility:visible; margin-top:31px; font-size:40px; }
+#Socket { width:24px; height:24px; border:3px solid #70ffdc; border-radius:50%; horizontal-align:center; vertical-align:center; box-shadow:0px 0px 3px #000000; }

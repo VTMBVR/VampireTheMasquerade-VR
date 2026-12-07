@@ -20,27 +20,101 @@ You may add your work for this repository throught pull requests
 
 Source <3
 
+Build all prepared content with one command from this checkout:
+
+```powershell
+python utils/rebuild.py --alyx-root "E:\SteamLibrary\steamapps\common\Half-Life Alyx"
+```
+
+Use your own Alyx installation path. The checkout must be mounted under its
+`content/hlvr_addons` directory. The command builds Asylum voices, character
+models/graphs, dialogue UI, the weapon arsenal and the playable maps listed in
+`addoninfo.txt`, then copies the complete `scripts` directory into `game`.
+It does not launch Alyx or SteamVR. Keep the game closed during compilation.
+`--plan` previews coverage; `--no-maps` rebuilds only resources and scripts;
+`--scripts-only` installs scripts without compiling. Map lighting defaults to
+preview quality; use `--lighting full` for 2048-resolution lightmaps. Add
+`--force` to bypass the incremental cache. `--compile-log` and
+`--temp-directory` select the log and compiler scratch locations.
+Per-machine compiler input lists are generated beside the log, outside the
+repository by default.
+
 NPC animation setup and Asylum interaction zones: [working notes](docs/npc_animations.md).
 
 Jeanette dialogue, facial controls and the original Asylum source library:
 [setup and build commands](docs/dialogue.md).
 
-The `fight_box` map includes a Henchman enemy with bone-bound hitboxes, smooth
-hit reactions, pursuit and interruptible melee attacks. Build it with
+The `fight_box` map starts empty, with a world-space control panel on the left.
+**Spawn** creates a Henchman target (up to four); **Clear** removes the targets.
+**Combat** switches between stationary training and enemy pursuit/melee attacks.
+In VR, point an empty hand at a button and press/release the trigger.
+The panel uses the same raw trigger input as the dialogue UI.
+Build it with
 `python utils/build_fightbox.py --alyx-root "<Half-Life Alyx installation>"`.
 The shared male animation prefab is `models/character/shared/prefabs/male/enemy.vmdl_prefab`;
 its graph is `animgraphs/enemy.vanmgrph`. The target uses `prop_dynamic` for the
 native damage callback. Local steering checks walls, ground and line of sight;
 it is intended for the arena, rather than campaign navigation. Trigger `fightbox_reset`
-through Hammer I/O (or `ent_fire fightbox_reset Trigger`) to reset health and position.
+through Hammer I/O (or `ent_fire fightbox_reset Trigger`) to clear the arena.
 `EnemyAIDisable` and `EnemyAIEnable` are script functions for switching between
 shooting-range and combat modes. VR weapons use the same native damage receiver.
 
-To refresh the Sabbat Henchman and Shovelhead meshes and materials from Bloodlines,
+To refresh the Sabbat Henchman, Shovelhead and the weapon arsenal from Bloodlines,
 add `--bloodlines-root "<Bloodlines installation>"` to the build command.
 This preserves their graphs and hitboxes, restores native texture alpha and
 two-sided surfaces, and bakes the original eye projection for the imported rigs.
 Skin, hair, cloth and leather surfaces share the original color atlases but use
 separate materials. The surface split preserves all geometry and skin weights.
 The source textures keep their original resolution; this is not an HD texture pack.
+
+The armory offers 23 physical weapons from the base game and six restored patch
+items/variants, labelled **[PATCH]**. Use the arrows to select one, then **Get
+Weapon** to place it on the table. Replacement refuses to remove a held weapon.
+Original meshes, textures and sounds are imported by `utils/prepare_arsenal.py`;
+`scripts/weapons/arsenal.json` records the source definitions and asset hashes.
+Fists, discipline transformations, monster attacks and model-less cut entries
+are not physical armory items.
+
+Grip the handle and swing a melee weapon, or pull the trigger to fire a gun.
+Swept surface points account for weapon thickness and wrist rotation. A cold
+weapon must be held and exceed 90 units/second to deal damage, with a 0.45-second
+per-victim cooldown. The torch also has a small heat volume at its burning head.
+Bullets/pellets respect world obstruction; crossbow bolts travel with gravity.
+The flamethrower uses a short cone, and an armed grenade explodes after 3.5 seconds.
+This arena implementation damages training enemies, not the player.
+
+**Ammunition** supplies the selected gun's magazines, individual rounds, bolts or
+fuel tank. Loading uses physical parts and the chamber, rather than a timer:
+
+Nearby handles and open loading ports show a small world-space guide. Mechanism
+motion follows the tracked off hand relative to the receiver, including bolt
+rotation. Held weapons ignore the player's hand/tool colliders while retaining
+their collisions with the world and enemies.
+
+- Pistols and automatics: pull out the magazine, insert a compatible magazine,
+  then rack the slide if the chamber is empty. A chambered round survives a
+  magazine change; loose rounds can refill a detached magazine.
+- Revolvers: open the cylinder, use the ejector, insert individual rounds and
+  close it. The pump shotgun and bolt rifles need manual cycling between shots.
+- Crossbows: pull back the string, then insert a bolt. The flamethrower uses a
+  removable fuel tank.
+- Grenade: pull out the pin with the other hand. The 3.5-second fuse starts when
+  the holding hand releases the lever. A removed pin can be reinserted before
+  that release.
+
+**Mode** switches the Anaconda, Uzi and Jaegerspas fire modes. On the AUG and
+scoped rifles it enables a magnified camera image in the lens; move the scope
+near your eye to reveal it. A single retained camera target is parked out of
+view when unused. It does not change the player's overall FOV.
+**Grip** cycles three hand-pose presets for the selected weapon. Support grips
+on long guns reduce spread. Release a weapon beside a hip to store it; squeeze
+an empty hand beside that hip to retrieve it with its ammunition state intact.
+The nearby help board shows the selected mechanism, next action and test checks.
+Engine saves preserve chamber, magazine, mechanism and holster state.
+
+All 29 items share the arena damage system; RPG skills and disciplines are not
+implemented. Final controller comfort, physical part selection and hip reach
+still need headset acceptance. Builds can optionally bake the arena's reflection
+probe with `--bake-cubemaps`; this launches its own tools session and refuses to
+interrupt an existing game.
 

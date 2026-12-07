@@ -7,6 +7,16 @@
 			"soundevents/vtmbvr_dialogue.vsndevts",
 			"soundevents/vtmbvr_asylum.vsndevts",
 			"soundevents/vtmbvr_asylum_location.vsndevts",
+			"soundevents/vtmbvr_weapons.vsndevts",
+			"models/character/npc/common/sabbat_henchman/sabbat_henchman.vmdl",
+			"models/weapons/vr_katana/katana.vmdl",
+			"panorama/layout/custom_game/fightbox.vxml",
+			"panorama/layout/custom_game/weapon_help.vxml",
+			"panorama/layout/custom_game/enemy_feedback.vxml",
+
+
+			"panorama/layout/custom_game/weapon_guide.vxml",
+
 		],
 	]
 }

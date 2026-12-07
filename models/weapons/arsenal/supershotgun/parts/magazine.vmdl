@@ -1,0 +1,179 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc28:version{fb63b6ca-f435-4aa0-a2c7-c66ddc651dca} -->
+{
+    rootNode = {
+        _class = "RootNode"
+        children = [
+            {
+                _class = "BoneMarkupList"
+                bone_cull_type = "None"
+                children = [
+
+                ]
+            },
+            {
+                _class = "RenderMeshList"
+                children = [
+                    {
+                        _class = "RenderMeshFile"
+                        filename = "models/weapons/arsenal/supershotgun/parts/magazine.smd"
+                    }
+                ]
+            },
+            {
+                _class = "MaterialGroupList"
+                children = [
+                    {
+                        _class = "DefaultMaterialGroup"
+                        remaps = [
+                            {
+                                from = "supershotgun_world.vmat"
+                                to = "models/weapons/arsenal/supershotgun/materials/supershotgun_world.vmat"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                _class = "AnimationList"
+                children = [
+                    {
+                        _class = "AnimFile"
+                        name = "interact"
+                        source_filename = "models/weapons/arsenal/supershotgun/parts/magazine_interact.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.0
+                        fade_out_time = 0.0
+                    }
+                ]
+            },
+            {
+                _class = "AttachmentList"
+                children = [
+                    {
+                        _class = "Attachment"
+                        name = "part_grip"
+                        parent_bone = "interact"
+                        relative_origin = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
+                        _class = "Attachment"
+                        name = "hand_attachment"
+                        parent_bone = "interact"
+                        relative_origin = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    }
+                ]
+            },
+            {
+                _class = "PhysicsShapeList"
+                children = [
+                    {
+                        _class = "PhysicsHullFile"
+                        name = "magazine"
+                        parent_bone = "interact"
+                        filename = "models/weapons/arsenal/supershotgun/parts/magazine.smd"
+                        surface_prop = "metal"
+                        import_mode = "SingleHull"
+                        maxHullVertices = 32
+                    }
+                ]
+            },
+            {
+                _class = "GameDataList"
+                children = [
+                    {
+                        _class = "GenericGameData"
+                        game_class = "prop_data"
+                        game_keys = {
+                            base = "Item.Small"
+                            health = -1.0
+                        }
+                    },
+                    {
+                        _class = "GenericGameData"
+                        game_class = "handpose_data"
+                        game_keys = {
+                            handpose_model = "models/props/max/handposes/handpose_grabbox.vmdl"
+                            handpose_bone = "interact"
+                            allow_procedural_handpose = false
+                            global_pose_template = false
+                        }
+                    },
+                    {
+                        _class = "GenericGameData"
+                        game_class = "hand_pose_pair"
+                        game_keys = {
+                            sequence = "interact"
+                            conform_fingers = true
+                            origin_left = [
+                                1.67617,
+                                -0.356001,
+                                0.0
+                            ]
+                            origin_right = [
+                                1.67617,
+                                0.356001,
+                                0.0
+                            ]
+                            angles_left = [
+                                -33.4747,
+                                113.155,
+                                -122.313
+                            ]
+                            angles_right = [
+                                -33.4747,
+                                -113.155,
+                                122.313
+                            ]
+                            max_distance = 3.2
+                            finger_thumb = 0.65
+                            finger_pinky = 0.88
+                            finger_ring = 0.85
+                            finger_middle = 0.8
+                            finger_index = 0.72
+                            has_extent = false
+                            has_rotation = false
+                            rotation_axis0 = [
+                                0.0,
+                                0.0,
+                                3.0
+                            ]
+                            rotation_axis1 = [
+                                0.0,
+                                0.0,
+                                -3.0
+                            ]
+                            rotation_min = 0.0
+                            rotation_max = 0.0
+                            allow_flip = false
+                            pivot_min = 0.0
+                            pivot_max = 0.0
+                            pose_special_type = "0"
+                        }
+                    }
+                ]
+            }
+        ]
+        model_archetype = "generic_prop_model"
+        primary_associated_entity = "prop_animinteractable"
+        anim_graph_name = ""
+    }
+}

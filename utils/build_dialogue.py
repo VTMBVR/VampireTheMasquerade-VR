@@ -80,6 +80,28 @@ def generate_world_layout(checkout):
     if not target.exists() or target.read_text(encoding='utf8')!=text:target.write_text(text,encoding='utf8')
 
 
+def resource_list(checkout, data=None):
+    if data is None:
+        data=json.loads((checkout/'scripts/dialogue/jeanette.json').read_text(encoding='utf8'))
+    resources=[node['audio'] for node in data['nodes'].values() if node.get('audio')]
+    resources+=['soundevents/vtmbvr_dialogue.vsndevts']+list(ASSETS)
+    for filename in ('model_resources.json','crowd_resources.json','prop_resources.json','eye_resources.json','item_resources.json','location_resources.json'):
+        model_list=checkout/'scripts/dialogue/asylum'/filename
+        if model_list.exists():resources=json.loads(model_list.read_text(encoding='utf8'))+resources
+    return list(dict.fromkeys(resources))
+
+
+def check_compiled_images(source, runtime):
+    # Dynamic glyph URLs are compiled through the build-only preload layout.
+    image_root=source/'panorama/images/custom_game/vtmbvr'
+    missing=[]
+    if image_root.exists():
+        for png in image_root.rglob('*.png'):
+            texture=runtime/png.relative_to(source).with_name(png.stem+'_png.vtex_c')
+            if not texture.is_file() or not texture.stat().st_size:missing.append(str(texture))
+    if missing:raise RuntimeError('Missing Panorama glyph/icon textures: '+str(missing[:10]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--alyx-root', required=True, type=Path,
@@ -101,12 +123,7 @@ def main():
         return
     data = generate_data(checkout)
     generate_world_layout(checkout)
-    audio = [node['audio'] for node in data['nodes'].values() if node.get('audio')]
-    resources = audio + ['soundevents/vtmbvr_dialogue.vsndevts'] + list(ASSETS)
-    for filename in ('model_resources.json','crowd_resources.json','prop_resources.json','eye_resources.json','item_resources.json','location_resources.json'):
-        model_list=checkout/'scripts/dialogue/asylum'/filename
-        if model_list.exists(): resources=json.loads(model_list.read_text(encoding='utf8'))+resources
-    for relative in dict.fromkeys(resources):
+    for relative in resource_list(checkout, data):
         target = runtime / compiled_relative(relative)
         before = target.stat().st_mtime_ns if target.exists() else None
         result = subprocess.run([str(compiler), '-i', str(source / relative),
@@ -123,13 +140,7 @@ def main():
     # Dynamic glyph URLs are compiled through the build-only preload layout.
     # Check the actual texture outputs: the SDK reports "0 failed" even when
     # an unsupported direct PNG invocation compiled nothing.
-    image_root=source/'panorama/images/custom_game/vtmbvr'
-    if image_root.exists():
-        missing=[]
-        for png in image_root.rglob('*.png'):
-            texture=runtime/png.relative_to(source).with_name(png.stem+'_png.vtex_c')
-            if not texture.is_file() or not texture.stat().st_size:missing.append(str(texture))
-        if missing:raise SystemExit('Missing Panorama glyph/icon textures: '+str(missing[:10]))
+    check_compiled_images(source, runtime)
     print('Dialogue assets compiled: ' + str(runtime / 'panorama'))
 
 if __name__ == '__main__':

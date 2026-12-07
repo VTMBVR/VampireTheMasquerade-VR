@@ -1,0 +1,11 @@
+<root>
+    <styles><include src="file://{resources}/styles/custom_game/enemy_feedback.css" /></styles>
+    <scripts><include src="file://{resources}/scripts/custom_game/enemy_feedback.js" /></scripts>
+    <ClientUIDialogPanel class="EnemyFeedback">
+        <Panel id="Health">
+            <Label id="HP" text="HP 120 / 120" />
+            <Panel id="Track"><Panel id="Fill" /></Panel>
+        </Panel>
+        <Label id="Damage" text="" />
+    </ClientUIDialogPanel>
+</root>

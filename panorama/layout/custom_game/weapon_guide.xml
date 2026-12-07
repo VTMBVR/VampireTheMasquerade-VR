@@ -1,0 +1,15 @@
+<root>
+ <styles><include src="file://{resources}/styles/custom_game/weapon_guide.css" /></styles>
+ <ClientUIDialogPanel class="WeaponGuide">
+  <Label class="Magazine" text="МАГАЗИН СЮДА" />
+  <Label class="Tank" text="БАЛЛОН СЮДА" />
+  <Label class="Round" text="ПАТРОН СЮДА" />
+  <Label class="Bolt" text="БОЛТ НА НАПРАВЛЯЮЩУЮ" />
+  <Label class="String" text="НАТЯНИ ТЕТИВУ" />
+  <Label class="Cycle" text="ОТВЕДИ НАЗАД И ВЕРНИ" />
+  <Label class="Cylinder" text="ОТКРОЙ БАРАБАН" />
+  <Label class="Extract" text="ВОЗЬМИ И ПОТЯНИ" />
+  <Label id="Arrow" text="↓" />
+  <Panel id="Socket" />
+ </ClientUIDialogPanel>
+</root>

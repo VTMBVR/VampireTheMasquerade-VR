@@ -2,6 +2,7 @@
 local data=require('enemy_data')
 local lastClip=nil
 local ai=nil
+local feedback=require('enemy_feedback')
 local function valid(e) return e and not e:IsNull() end
 local function attr(key,default) return thisEntity:Attribute_GetIntValue('enemy_'..key,default) end
 local function store(key,value) thisEntity:Attribute_SetIntValue('enemy_'..key,value) end
@@ -69,12 +70,19 @@ function Activate(activationType)
         thisEntity:SetHealth(10000);play('idle01')
         thisEntity:SetContextThink('EnemyAI',function() return ai:Tick() end,.03)
     end
+    feedback.Track(thisEntity)
 end
 function OnTakeDamage(hit)
     if attr('dead',0)==1 or not hit or (tonumber(hit.damage) or 0)<=0 then return end
+    -- This weapon supplies speed-gated slash damage itself. Suppress the
+    -- engine's independent prop-impact damage, including dropped-weapon hits.
+    if valid(hit.inflictor) and hit.inflictor:Attribute_GetIntValue('melee_weapon',0)==1
+        and hit.inflictor:Attribute_GetIntValue('melee_dispatch',0)~=1 then return end
     local group,name=regionAt(hit.damage_position)
-    local health=math.max(0,attr('health',120)-math.max(1,math.floor(hit.damage+.5)))
+    local amount=math.max(1,math.floor(hit.damage+.5))
+    local health=math.max(0,attr('health',120)-amount)
     store('health',health);store('hits',attr('hits',0)+1);store('group',group)
+    feedback.Hit(thisEntity,amount,group)
     -- The scripted death pose must finish before the native NPC dies/ragdolls.
     thisEntity:SetHealth(10000)
     local clip

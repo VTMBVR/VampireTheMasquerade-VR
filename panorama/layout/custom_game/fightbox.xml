@@ -1,0 +1,22 @@
+<root>
+    <styles><include src="s2r://panorama/styles/custom_game/fightbox.vcss_c" /></styles>
+    <scripts><include src="s2r://panorama/scripts/custom_game/weapon_names.vjs_c" /><include src="s2r://panorama/scripts/custom_game/fightbox.vjs_c" /></scripts>
+    <ClientUIDialogPanel class="FightboxRoot" hittest="true" hittestchildren="true">
+        <Label class="Title" text="FIGHT BOX" hittest="false" />
+        <Label class="Subtitle" text="BLOODLINES ARMORY" hittest="false" />
+        <Button id="Grip" class="MenuButton Grip" onactivate="FightboxUI.Action(9)"><Label id="GripLabel" text="GRIP: NATURAL" hittest="false" /></Button>
+        <Label id="MechanicStatus" class="MechanicStatus" text="READY" hittest="false" />
+        <Label id="TargetCount" class="Count" text="Targets: 0 / 4" hittest="false" />
+        <Button id="Spawn" class="MenuButton Spawn" onactivate="FightboxUI.Action(0)"><Label text="SPAWN" hittest="false" /></Button>
+        <Button id="Clear" class="MenuButton Clear" onactivate="FightboxUI.Action(1)"><Label text="CLEAR" hittest="false" /></Button>
+        <Button id="Combat" class="MenuButton Combat" onactivate="FightboxUI.Action(2)"><Label id="CombatLabel" text="COMBAT: OFF" hittest="false" /></Button>
+        <Button id="Weapon" class="MenuButton Weapon" onactivate="FightboxUI.Action(3)"><Label text="GET WEAPON" hittest="false" /></Button>
+        <Button id="Previous" class="MenuButton Previous" onactivate="FightboxUI.Action(5)"><Label text="&lt;" hittest="false" /></Button>
+        <Button id="Next" class="MenuButton Next" onactivate="FightboxUI.Action(6)"><Label text="&gt;" hittest="false" /></Button>
+        <Label id="WeaponName" class="WeaponName" text="Katana" hittest="false" />
+        <Button id="Ammo" class="MenuButton Ammo" onactivate="FightboxUI.Action(7)"><Label id="AmmoLabel" text="AMMUNITION" hittest="false" /></Button>
+        <Button id="Mode" class="MenuButton Mode" onactivate="FightboxUI.Action(8)"><Label id="WeaponMode" text="MODE 1" hittest="false" /></Button>
+        <Label id="MenuHint" class="Hint" text="Select a weapon, then GET WEAPON." hittest="false" />
+        <Panel id="Pointer" hittest="false" />
+    </ClientUIDialogPanel>
+</root>
