@@ -1,0 +1,832 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:generic:version{7412167c-06e9-4698-aff2-e63eb59037e7} -->
+{
+"VTMBVR.Weapon.knife.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/knife/fire0.vsnd",
+        "sounds/weapons/bloodlines/knife/fire1.vsnd",
+        "sounds/weapons/bloodlines/knife/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.knife.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/knife/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.baseball_bat.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/baseball_bat/fire0.vsnd",
+        "sounds/weapons/bloodlines/baseball_bat/fire1.vsnd",
+        "sounds/weapons/bloodlines/baseball_bat/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.baseball_bat.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/baseball_bat/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.baton.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/baton/fire0.vsnd",
+        "sounds/weapons/bloodlines/baton/fire1.vsnd",
+        "sounds/weapons/bloodlines/baton/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.baton.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/baton/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.tire_iron.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/tire_iron/fire0.vsnd",
+        "sounds/weapons/bloodlines/tire_iron/fire1.vsnd",
+        "sounds/weapons/bloodlines/tire_iron/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.tire_iron.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/tire_iron/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.fireaxe.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/fireaxe/fire0.vsnd",
+        "sounds/weapons/bloodlines/fireaxe/fire1.vsnd",
+        "sounds/weapons/bloodlines/fireaxe/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.fireaxe.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/fireaxe/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.sledgehammer.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/sledgehammer/fire0.vsnd",
+        "sounds/weapons/bloodlines/sledgehammer/fire1.vsnd",
+        "sounds/weapons/bloodlines/sledgehammer/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.sledgehammer.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/sledgehammer/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.bush_hook.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/bush_hook/fire0.vsnd",
+        "sounds/weapons/bloodlines/bush_hook/fire1.vsnd",
+        "sounds/weapons/bloodlines/bush_hook/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.bush_hook.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/bush_hook/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.katana.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/katana/fire0.vsnd",
+        "sounds/weapons/bloodlines/katana/fire1.vsnd",
+        "sounds/weapons/bloodlines/katana/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.katana.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/katana/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.occultblade.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/occultblade/fire0.vsnd",
+        "sounds/weapons/bloodlines/occultblade/fire1.vsnd",
+        "sounds/weapons/bloodlines/occultblade/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.occultblade.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/occultblade/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.severed_arm.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/severed_arm/fire0.vsnd",
+        "sounds/weapons/bloodlines/severed_arm/fire1.vsnd",
+        "sounds/weapons/bloodlines/severed_arm/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.severed_arm.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/severed_arm/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.torch.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/torch/fire0.vsnd",
+        "sounds/weapons/bloodlines/torch/fire1.vsnd",
+        "sounds/weapons/bloodlines/torch/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.torch.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/torch/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.thirtyeight.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/thirtyeight/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.thirtyeight.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/thirtyeight/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.thirtyeight.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/thirtyeight/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.thirtyeight.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/thirtyeight/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.colt_anaconda.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/colt_anaconda/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.colt_anaconda.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/colt_anaconda/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.colt_anaconda.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/colt_anaconda/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.colt_anaconda.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/colt_anaconda/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.glock_17c.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/glock_17c/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.glock_17c.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/glock_17c/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.glock_17c.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/glock_17c/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.glock_17c.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/glock_17c/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.deserteagle.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/deserteagle/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.deserteagle.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/deserteagle/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.deserteagle.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/deserteagle/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.deserteagle.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/deserteagle/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.mac_10.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/mac_10/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.mac_10.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/mac_10/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.mac_10.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/mac_10/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.mac_10.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/mac_10/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.uzi.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/uzi/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.uzi.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/uzi/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.uzi.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/uzi/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.uzi.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/uzi/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.ithaca_m_37.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/ithaca_m_37/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.ithaca_m_37.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/ithaca_m_37/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.ithaca_m_37.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/ithaca_m_37/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.ithaca_m_37.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/ithaca_m_37/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.supershotgun.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/supershotgun/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.supershotgun.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/supershotgun/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.supershotgun.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/supershotgun/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.supershotgun.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/supershotgun/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.steyr_aug.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/steyr_aug/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.steyr_aug.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/steyr_aug/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.steyr_aug.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/steyr_aug/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.steyr_aug.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/steyr_aug/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.remington_m_700.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/remington_m_700/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.remington_m_700.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/remington_m_700/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.remington_m_700.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/remington_m_700/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.remington_m_700.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/remington_m_700/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.crossbow.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/crossbow/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.crossbow.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/crossbow/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.crossbow.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/crossbow/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.crossbow.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/crossbow/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.flamethrower.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/flamethrower/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.flamethrower.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/flamethrower/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.flamethrower.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/flamethrower/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.flamethrower.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/flamethrower/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.avamp_blade.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/avamp_blade/fire0.vsnd",
+        "sounds/weapons/bloodlines/avamp_blade/fire1.vsnd",
+        "sounds/weapons/bloodlines/avamp_blade/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.avamp_blade.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/avamp_blade/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.chang_claw.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/chang_claw/fire0.vsnd",
+        "sounds/weapons/bloodlines/chang_claw/fire1.vsnd",
+        "sounds/weapons/bloodlines/chang_claw/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.chang_claw.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/chang_claw/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.sheriff_sword.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/sheriff_sword/fire0.vsnd",
+        "sounds/weapons/bloodlines/sheriff_sword/fire1.vsnd",
+        "sounds/weapons/bloodlines/sheriff_sword/fire2.vsnd"
+    ]
+}
+"VTMBVR.Weapon.crossbow_flaming.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/crossbow_flaming/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.crossbow_flaming.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/crossbow_flaming/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.crossbow_flaming.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/crossbow_flaming/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.crossbow_flaming.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/crossbow_flaming/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.rem_m_700_bach.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/rem_m_700_bach/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.rem_m_700_bach.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/rem_m_700_bach/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.rem_m_700_bach.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/rem_m_700_bach/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.rem_m_700_bach.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/rem_m_700_bach/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.grenade_frag.fire" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/grenade_frag/fire0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.grenade_frag.empty" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/grenade_frag/empty0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.grenade_frag.reload" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/grenade_frag/reload0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.grenade_frag.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/grenade_frag/pickup0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.grenade_frag.arm" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/grenade_frag/arm0.vsnd"
+    ]
+}
+"VTMBVR.Weapon.grenade_frag.explode" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/grenade_frag/explode0.vsnd"
+    ]
+}
+}

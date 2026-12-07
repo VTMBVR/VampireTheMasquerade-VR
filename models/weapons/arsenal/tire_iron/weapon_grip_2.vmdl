@@ -1,0 +1,756 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc28:version{fb63b6ca-f435-4aa0-a2c7-c66ddc651dca} -->
+{
+    rootNode = {
+        _class = "RootNode"
+        children = [
+            {
+                _class = "RenderMeshList"
+                children = [
+                    {
+                        _class = "RenderMeshFile"
+                        filename = "models/weapons/arsenal/tire_iron/reference.smd"
+                        import_scale = 1.0
+                    }
+                ]
+            },
+            {
+                _class = "MaterialGroupList"
+                children = [
+                    {
+                        _class = "DefaultMaterialGroup"
+                        remaps = [
+                            {
+                                from = "tireiron01.vmat"
+                                to = "models/weapons/arsenal/tire_iron/materials/tireiron01.vmat"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {_class="AttachmentList" children=[
+{
+                        _class = "Attachment"
+                        name = "hand_attachment"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "reload"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -1.0,
+                            0.0,
+                            -2.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "reload_front"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -1.0,
+                            0.0,
+                            -1.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "blade_base"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.0,
+                            0.0,
+                            2.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "blade_tip"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -1.395101520904853,
+                            0.30747755039517705,
+                            16.062689662783704
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_1"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.44038404274640536,
+                            0.49442203586127403,
+                            16.062689662783704
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_2"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -2.6464258101336116,
+                            -0.16617483659872467,
+                            3.1071367505126215
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_3"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -4.149405983751343,
+                            -0.4828467244875475,
+                            10.45384735294827
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_4"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.481664150112274,
+                            0.29776974818242047,
+                            14.00234270423329
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_5"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.597950757103329,
+                            -0.3651572263076003,
+                            11.997166880697694
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_6"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            1.3540263546396036,
+                            0.6881400251578962,
+                            14.871677029950547
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_7"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.8410620842188792,
+                            0.22180997351717593,
+                            15.035316745338125
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_8"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.4700073136601635,
+                            -0.3383217765673506,
+                            11.018797978146436
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_9"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.8887727480439457,
+                            1.3252425359242717,
+                            15.282970757725193
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_10"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.37584394950190164,
+                            -0.4152812393622047,
+                            14.62411606262553
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_11"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.905605053595699,
+                            -0.14266686008118062,
+                            15.65149188001356
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_12"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.6750187679070796,
+                            0.992711847598968,
+                            14.623594179320754
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_13"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.07769997329869605,
+                            -0.038138926285400804,
+                            13.958235287860909
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_14"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.10713577410577002,
+                            0.8320169364018254,
+                            13.957917680359696
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_15"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -2.0415172340905086,
+                            -0.03757420793216279,
+                            3.2397946785187774
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_16"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.2102567411762464,
+                            -0.2828770917647203,
+                            11.586959674618432
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_17"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.9816433503634707,
+                            -0.4469273000244683,
+                            11.241206212248699
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_18"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.596418919685467,
+                            -0.36539267567465455,
+                            10.424320067369823
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_19"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.8230370436616833,
+                            0.2253762438359328,
+                            14.447388413624866
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_20"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.5613922153658657,
+                            -0.6375903787215468,
+                            11.582262566358596
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_21"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.675288661291622,
+                            -0.10172366213915425,
+                            11.582063054012288
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_22"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.33816489814812717,
+                            -0.12233886565228023,
+                            14.22144360233359
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_23"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.5214711165750562,
+                            0.7399715573865656,
+                            14.221149654302636
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_24"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.8516099402754342,
+                            -0.6996104723803558,
+                            10.74477288629139
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_25"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -3.965452803069089,
+                            -0.1636611722732592,
+                            10.744584799000943
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_26"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            1.187984305653216,
+                            -0.08276289195784094,
+                            15.283400348275359
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_27"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            1.1742908050520824,
+                            1.104768526882499,
+                            14.985266440149589
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_28"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.4351713606548529,
+                            0.9480153968376435,
+                            15.94883988821537
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_29"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.6064294996731914,
+                            1.2653270202265097,
+                            15.65096753711216
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_30"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.07252481989306656,
+                            0.41544193213256364,
+                            13.844291387346274
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_31"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            1.3592029419416374,
+                            0.23455814073072706,
+                            14.985621638452624
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_32"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.6201202367485026,
+                            0.0777926697649403,
+                            15.949102793763794
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_33"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.6613252673059468,
+                            -0.1948195712413718,
+                            14.921728087446528
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "strike_34"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.8463276115627995,
+                            0.6753203749123315,
+                            14.921453774664794
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+    _class = "Attachment"
+    name = "vr_controller_held_left"
+    parent_bone = "static_prop"
+    relative_origin = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        98.0
+    ]
+},
+{
+    _class = "Attachment"
+    name = "vr_controller_held_right"
+    parent_bone = "static_prop"
+    relative_origin = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        98.0
+    ]
+}
+]},
+            {
+                _class = "PhysicsShapeList"
+                children = [
+                    {
+                        _class = "PhysicsHullFile"
+                        name = "weapon_hull"
+                        parent_bone = "static_prop"
+                        surface_prop = "metal"
+                        collision_prop = "default"
+                        recenter_on_parent_bone = false
+                        offset_origin = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        offset_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        filename = "models/weapons/arsenal/tire_iron/reference.smd"
+                        import_scale = 1.0
+                        import_mode = "SingleHull"
+                        maxHullVertices = 32
+                        qemError = 0.0
+                    }
+                ]
+            },
+            {
+                _class = "GameDataList"
+                children = [
+                    {
+                        _class = "GenericGameData"
+                        game_class = "prop_data"
+                        game_keys = {
+                            base = "Item.Small"
+                            health = -1.0
+                            spawn_motion_disabled = false
+                        }
+                    },
+                    {
+                        _class = "GenericGameData"
+                        game_class = "handpose_data"
+                        game_keys = {
+                            handpose_model = "models/props/max/handposes/handpose_grabpole.vmdl"
+                            handpose_bone = ""
+                            allow_procedural_handpose = false
+                            global_pose_template = false
+                        }
+                    },
+                    {
+                        _class = "GenericGameData"
+                        game_class = "hand_pose_pair"
+                        game_keys = {
+                            sequence = "idle"
+                            conform_fingers = true
+                            origin_left = [
+                                1.67617,
+                                -0.356001,
+                                -0.35
+                            ]
+                            origin_right = [
+                                1.67617,
+                                0.356001,
+                                -0.35
+                            ]
+                            angles_left = [
+                                -41.4747,
+                                113.155,
+                                -122.313
+                            ]
+                            angles_right = [
+                                -41.4747,
+                                -113.155,
+                                122.313
+                            ]
+                            max_distance = 3.2
+                            finger_thumb = 0.65
+                            finger_pinky = 0.88
+                            finger_ring = 0.85
+                            finger_middle = 0.8
+                            finger_index = 0.72
+                            has_extent = false
+                            has_rotation = false
+                            rotation_axis0 = [
+                                0.0,
+                                0.0,
+                                3.0
+                            ]
+                            rotation_axis1 = [
+                                0.0,
+                                0.0,
+                                -3.0
+                            ]
+                            rotation_min = 0.0
+                            rotation_max = 0.0
+                            allow_flip = false
+                            pivot_min = 0.0
+                            pivot_max = 0.0
+                            pose_special_type = "0"
+                        }
+                    }
+                ]
+            }
+        ]
+        model_archetype = "physics_prop_model"
+        primary_associated_entity = "prop_physics"
+        anim_graph_name = ""
+    }
+}

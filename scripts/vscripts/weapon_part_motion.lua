@@ -1,0 +1,81 @@
+-- Match the tracked off hand to the authored path in receiver space. A moving
+-- receiver must not be mistaken for movement of its magazine or bolt handle.
+local M={}
+local zero=Vector(0,0,0)
+local function detent(c)
+    -- Small endpoint capture absorbs tracking/physics drift at the hard stops.
+    if c<=.06 then return 0 end
+    if c>=.94 then return 1 end
+    return c
+end
+local function model(v)return Vector(-v[2],v[1],v[3])end
+local function source(v)return Vector(v.y,-v.x,v.z)end
+local function imported(v)return Vector(-v.y,v.x,v.z)end
+local function rotated(def,cycle,v)
+    local turn=def.role=='bolt'and math.min(1,cycle*3)or cycle
+    local r=def.rotation
+    return imported(RotatePosition(zero,QAngle(r[2]*turn,r[3]*turn,r[1]*turn),source(v)))
+end
+local function unrotated(def,cycle,v)
+    -- Inverse by transposing the orthonormal basis, not by negating Euler angles.
+    local x=rotated(def,cycle,Vector(1,0,0));local y=rotated(def,cycle,Vector(0,1,0));local z=rotated(def,cycle,Vector(0,0,1))
+    return Vector(v:Dot(x),v:Dot(y),v:Dot(z))
+end
+local function position(def,cycle)
+    local move=def.role=='bolt'and math.max(0,(cycle-1/3)/(2/3))or cycle
+    return model(def.pivot)+model(def.travel)*move
+end
+local function localFrame(host)
+    local a=host:GetAngles()
+    return {origin=host:GetAbsOrigin(),x=RotatePosition(zero,a,Vector(1,0,0)),
+        y=RotatePosition(zero,a,Vector(0,1,0)),z=RotatePosition(zero,a,Vector(0,0,1))}
+end
+local function localVector(frame,v)return Vector(v:Dot(frame.x),v:Dot(frame.y),v:Dot(frame.z))end
+local function handFrame(frame,hand)
+    return localVector(frame,hand:GetAbsOrigin()-frame.origin),
+        localVector(frame,hand:GetForwardVector()),localVector(frame,hand:GetUpVector())
+end
+function M.Begin(host,hand,definition,cycle)
+    local frame=localFrame(host);local p,f,u=handFrame(frame,hand)
+    local drag={hand=hand,definition=definition,cycle=cycle,
+        offset=unrotated(definition,cycle,p-position(definition,cycle)),
+        forward=unrotated(definition,cycle,f),up=unrotated(definition,cycle,u)}
+    local r=definition.rotation
+    if math.abs(r[1])+math.abs(r[2])+math.abs(r[3])>.001 then
+        drag.samples={}
+        for i=0,30 do
+            local c=i/30
+            drag.samples[#drag.samples+1]={point=position(definition,c)+rotated(definition,c,drag.offset),
+                forward=rotated(definition,c,drag.forward),up=rotated(definition,c,drag.up)}
+        end
+    end
+    return drag
+end
+function M.Update(host,drag)
+    local def=drag.definition;local p,f,u=handFrame(localFrame(host),drag.hand)
+    local rotating=math.abs(def.rotation[1])+math.abs(def.rotation[2])+math.abs(def.rotation[3])>.001
+    if not rotating then
+        local travel=model(def.travel);local length=travel:Dot(travel)
+        if length<.000001 then return drag.cycle,0 end
+        local delta=p-position(def,0)-drag.offset
+        local value=math.max(0,math.min(1,delta:Dot(travel)/length))
+        return detent(value),(delta-travel*value):Length()
+    end
+    -- Cache the authored path at grab time. Project onto its segments in a
+    -- combined position/orientation space, avoiding hundreds of native Euler
+    -- rotations and allocations on every VR frame.
+    local best,cost=0,math.huge
+    for i=1,30 do
+        local a,b=drag.samples[i],drag.samples[i+1]
+        local dp,df,du=b.point-a.point,b.forward-a.forward,b.up-a.up
+        local p0,f0,u0=p-a.point,f-a.forward,u-a.up
+        -- Four inches gives the unlocking turn of a bolt useful weight.
+        local denominator=dp:Dot(dp)+16*(df:Dot(df)+du:Dot(du))
+        local t=denominator>.000001 and math.max(0,math.min(1,(p0:Dot(dp)+16*(f0:Dot(df)+u0:Dot(du)))/denominator))or 0
+        local ep,ef,eu=p0-dp*t,f0-df*t,u0-du*t
+        local error=ep:Dot(ep)+16*(ef:Dot(ef)+eu:Dot(eu))
+        if error<cost then cost=error;best=(i-1+t)/30 end
+    end
+    return detent(best),math.sqrt(cost)
+end
+return M

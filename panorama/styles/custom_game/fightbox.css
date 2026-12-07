@@ -1,0 +1,29 @@
+ClientUIDialogPanel { width: 1024px; height: 768px; background-color: #101116f5; border: 3px solid #ba9b5c; }
+Label { font-family: Arial; color: #e5d6b7; }
+.Title { position: 96px 42px 0px; font-size: 48px; font-weight: bold; letter-spacing: 5px; }
+.Subtitle { position: 100px 119px 0px; font-size: 28px; color: #c0ad89; letter-spacing: 3px; }
+.Count { position: 100px 168px 0px; font-size: 28px; }
+.MenuButton { background-color: #29242a; border: 2px solid #8e7549; }
+.MenuButton Label { horizontal-align: center; vertical-align: center; font-size: 36px; font-weight: bold; }
+.MenuButton:hover, .HoverSpawn .Spawn, .HoverClear .Clear, .HoverCombat .Combat, .HoverWeapon .Weapon, .HoverPrevious .Previous, .HoverNext .Next, .HoverAmmo .Ammo, .HoverMode .Mode { background-color: #635030; border-color: #f4d18a; }
+.MenuButton:active { background-color: #8a6637; }
+.Spawn { position: 96px 228px 0px; width: 832px; height: 104px; }
+.Spawn Label { font-size: 48px; }
+.Clear { position: 96px 356px 0px; width: 402px; height: 96px; }
+.Combat { position: 526px 356px 0px; width: 402px; height: 96px; }
+.Weapon { position: 240px 476px 0px; width: 544px; height: 80px; }
+.Previous { position: 96px 476px 0px; width: 120px; height: 80px; }
+.Next { position: 808px 476px 0px; width: 120px; height: 80px; }
+.WeaponName { position: 96px 576px 0px; width: 832px; height: 42px; font-size: 30px; text-align: center; }
+.Ammo { position: 96px 632px 0px; width: 402px; height: 64px; }
+.Mode { position: 526px 632px 0px; width: 402px; height: 64px; }
+.Ammo Label, .Mode Label { font-size: 29px; }
+.Hint { position: 96px 716px 0px; width: 832px; height: 42px; font-size: 22px; white-space: normal; }
+#Pointer { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff4cc; background-color: #eac574; visibility: collapse; }
+.PointerVisible #Pointer { visibility: visible; }
+.Full .Spawn { saturation: 0.2; background-color: #262329; }
+.MenuButton.Unavailable { saturation: 0.1; opacity: 0.55; }
+.Grip { position: 688px 42px 0px; width: 240px; height: 104px; }
+.Grip Label { font-size: 25px; white-space: normal; text-align: center; }
+.Grip:hover, .HoverGrip .Grip { background-color: #635030; border-color: #f4d18a; }
+.MechanicStatus { position: 400px 168px 0px; width: 528px; font-size: 24px; text-align: right; color: #ebc679; }

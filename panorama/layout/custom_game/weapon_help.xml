@@ -1,0 +1,15 @@
+<root>
+    <styles><include src="s2r://panorama/styles/custom_game/weapon_help.vcss_c" /></styles>
+    <scripts><include src="s2r://panorama/scripts/custom_game/weapon_names.vjs_c" /><include src="s2r://panorama/scripts/custom_game/weapon_help.vjs_c" /></scripts>
+    <ClientUIDialogPanel hittest="false" hittestchildren="false">
+        <Label class="Kicker" text="BLOODLINES • VR RANGE" />
+        <Label id="Title" class="Title" text="WEAPON CHECKLIST" />
+        <Label id="Status" class="Status" text="READY" />
+        <Label id="Ammo" class="Ammo" text="" />
+        <Label id="Instructions" class="Instructions" text="Select a weapon at the control panel." />
+        <Label id="Checklist" class="Checklist" text="" />
+        <Label id="Progress" class="Progress" text="0 / 29 tested" />
+        <Label id="Holsters" class="Holsters" text="" />
+        <Label class="Footer" text="Store: release weapon at your hip. Draw: grip with an empty hand.&#10;GRIP on control panel compares poses without leaving VR." />
+    </ClientUIDialogPanel>
+</root>

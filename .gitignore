@@ -16,3 +16,4 @@ __pycache__/
 /asylum-build.log
 /asylum-build.inputs.txt
 build.log
+/build.inputs.txt

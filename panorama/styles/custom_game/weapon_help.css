@@ -1,0 +1,11 @@
+ClientUIDialogPanel { width: 1024px; height: 1024px; background-color: #101116f4; border: 3px solid #b89b61; }
+Label { color: #e8dfca; font-family: Arial; white-space: normal; }
+.Kicker { position: 64px 34px 0px; font-size: 25px; color: #b99e6c; letter-spacing: 3px; }
+.Title { position: 64px 90px 0px; width: 896px; font-size: 43px; font-weight: bold; }
+.Status { position: 64px 165px 0px; width: 896px; font-size: 36px; color: #efca79; }
+.Ammo { position: 64px 223px 0px; font-size: 29px; }
+.Instructions { position: 64px 294px 0px; width: 896px; height: 270px; font-size: 31px; line-height: 40px; }
+.Checklist { position: 64px 575px 0px; width: 896px; height: 100px; font-size: 28px; color: #b8d7aa; }
+.Progress { position: 64px 710px 0px; font-size: 36px; }
+.Holsters { position: 64px 780px 0px; width: 896px; font-size: 25px; }
+.Footer { position: 64px 890px 0px; width: 896px; font-size: 24px; color: #b9aa8b; }

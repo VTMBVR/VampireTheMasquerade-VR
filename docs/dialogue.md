@@ -42,6 +42,11 @@ physical, with one-handed carrying enabled.
 
 ## Prepare sources without launching anything
 
+To rebuild the already prepared mod, including its dialogue, UI, armory and
+active maps, use `python utils/rebuild.py --alyx-root "<Alyx installation>"`.
+This also installs the entire scripts tree; the commands below are for
+re-importing original Bloodlines data or building individual components.
+
 The installed Bloodlines files are read only. Its effective Unofficial Patch
 files take precedence over the base game. Pillow is required for texture/font
 conversion. From the checkout:

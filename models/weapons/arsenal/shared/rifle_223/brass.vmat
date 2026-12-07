@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "vr_complex.vfx"
+ TextureColor "[0.63 0.43 0.15 1]"
+ F_SPECULAR 1
+ g_flMetalness "0.55"
+ g_flRoughnessScaleFactor "0.48"
+}
