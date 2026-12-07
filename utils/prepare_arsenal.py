@@ -262,25 +262,31 @@ def prepare(root, assets):
     for index,identifier in enumerate(BASE+PATCH,1):
         definition='vdata/items/item_w_'+identifier+'.txt'
         node=blocks(parse(text(assets.read(definition),True)),'WeaponData')[0];v=values(node)
-        acts=blocks(node,'Activation');primary=next(n for n in acts if values(n).get('tag')=='Primary');attack=values(primary)
+        acts=blocks(node,'Activation');primary=next((n for n in acts if values(n).get('tag')=='Primary'),None)
+        if primary is None:
+            primary=next((n for n in acts if values(n).get('tag','').casefold()==v.get('activation0','').casefold()
+                          and values(n).get('type')=='Attack'),None)
+        if primary is None:raise ValueError(definition+': primary attack not found (activation0='+v.get('activation0','')+')')
+        attack=values(primary)
         category={'weapon_melee':'melee','weapon_firearm':'gun','weapon_thrown':'grenade'}[v['item_type']]
         mags=blocks(node,'Magazine');mag=values(mags[0]) if mags else {}
         row=dict(id=identifier,name=NAMES[identifier],nameRussian=v['printname'],index=index,
             edition='base' if identifier in BASE else 'patch',kind=category,twoHand=identifier in TWO_HAND,
             capacity=max(1,int(mag.get('size','1'))),ammoType=mag.get('type',identifier),
             reloadTime=float(mag.get('reloadtime','0')),interval=max(.08,float(attack.get('attack_rate','.5'))),
-            automatic=attack.get('allow_autofire')=='1',pellets=8 if 'DMG_BUCKSHOT' in attack.get('dmg','') else 1,
+            automatic=attack.get('allow_autofire')=='1',
+            pellets=max(1,int(attack.get('ammo_fired')or(8 if 'DMG_BUCKSHOT'in attack.get('dmg','')else 1))),
             spread=float(attack.get('spreadangle','0'))*.25,
             damage=max(8,min(65,float(attack.get('baselethality',attack.get('lethality','10')))*2)),
             sourceDefinition=definition,sourceAttack=attack)
         row['damageType']=128 if 'DMG_CLUB' in attack.get('dmg','') else (8 if 'DMG_BURN' in attack.get('dmg','') else (4 if category=='melee' else 2))
         if row['ammoType'] not in ammo_types:ammo_types[row['ammoType']]=len(ammo_types)+1
         row['ammoIndex']=ammo_types[row['ammoType']]
-        row['mechanism']='bolt' if identifier.startswith('crossbow') else ('flame' if identifier=='flamethrower' else category)
+        row['mechanism']=category
         row['reach']=220 if identifier=='flamethrower' else 8192
         row['secondary']=[values(n) for n in acts if values(n).get('tag') in ('PrimaryMode2','Secondary')]
         folder=FOLDER/identifier
-        source=v['wieldmodel_m'].lower()
+        source=v['wieldmodel_m'].lower().replace('\\','/')
         if identifier=='chang_claw':source=v['playermodel'].lower()
         # The claw wield model includes unused null-textured character geometry;
         # export_mesh drops it while retaining both real blades.
@@ -289,7 +295,10 @@ def prepare(root, assets):
         with tempfile.TemporaryDirectory(prefix='vtmbvr-weapon-parts-')as tmp:
             mesh,remaps=prepare_parts(root,assets,row,g,remaps,Path(tmp))
         parts=row['mechanics']['parts'];kind=row['mechanics']['kind']
-        caliber='9mm'if identifier in('glock_17c','mac_10','uzi')else('50'if identifier=='deserteagle'else('223'if identifier=='steyr_aug'else('12g'if identifier in('ithaca_m_37','supershotgun')else('308'if kind=='bolt'else('44'if identifier=='colt_anaconda'else('38'if identifier=='thirtyeight'else'other'))))))
+        row['mechanism']='bolt'if kind=='crossbow'else('flame'if kind=='tank'else category)
+        if kind=='pump'and identifier=='crossbow_flaming':row['name']="Dragon's Breath"
+        elif kind=='crossbow'and row['damageType']==8:row['name']='Pyro Crossbow'
+        caliber='9mm'if identifier in('glock_17c','mac_10','uzi')else('50'if identifier=='deserteagle'else('223'if identifier=='steyr_aug'else('12g'if kind=='pump'or identifier=='supershotgun'else('308'if kind=='bolt'else('44'if identifier=='colt_anaconda'else('38'if identifier=='thirtyeight'else'other'))))))
         row['mechanics']['caliberId']={'9mm':1,'50':2,'223':3,'12g':4,'308':5,'44':6,'38':7,'other':0}[caliber]
         if identifier in('remington_m_700','rem_m_700_bach','steyr_aug'):
             position={'remington_m_700':[.5,.5,4.], 'rem_m_700_bach':[1.02,.693,3.812], 'steyr_aug':[-2.96,.034,7.73]}[identifier]

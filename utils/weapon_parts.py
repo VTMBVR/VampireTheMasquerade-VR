@@ -22,12 +22,20 @@ ROLES={
  'colt_anaconda':{'Bone01':'cylinder','Bone02':'cylinder','Bone04':'cylinder','yoke':'cylinder','cylinder_release':'ejector','hammer':'hammer'}}
 
 
+def mechanism_kind(identifier,source):
+    # Plus repurposes item_w_crossbow_flaming for Dragon's Breath. Its M37
+    # receiver/pump is not a crossbow, despite the unchanged inventory ID.
+    if '/weapons/breath/'in source.replace('\\','/').casefold():return 'pump'
+    return KINDS.get(identifier,'magazine')
+
+
 def role_mapping(identifier,source):
     source=source.replace('\\','/').casefold()
-    if KINDS.get(identifier)=='crossbow':
+    if mechanism_kind(identifier,source)=='crossbow':
         # The original first-person bow uses different bone names: its 'bolt'
         # bone drives the receiver, while 'arm' actually drives the arrow.
         mapping={'arm':'loaded_bolt','Bone12':'cocking'}if '/view/'in source else ROLES['crossbow']
+    elif '/weapons/breath/'in source:mapping=ROLES['ithaca_m_37']
     else:mapping=ROLES.get(identifier,{})
     return {name.casefold():role for name,role in mapping.items()}
 
@@ -322,7 +330,7 @@ def prepare(root,assets,row,geometry,remaps,temporary):
         if row['id']=='mac_10'and 'clip'in raw[0].lower():role='magazine'
         if bone.lower()in('flash','shelleject','muzzleflash'):role='hidden'
         groups[role].append(converted)
-    kind=KINDS.get(row['id'],'magazine');parts=[]
+    kind=mechanism_kind(row['id'],geometry['source']);parts=[]
     if kind=='crossbow':
         recover_crossbow_parts(root,assets,row,geometry,verts,rawverts,rawtri,triangles,groups,remaps,temporary)
     for role,group in groups.items():
