@@ -9,7 +9,7 @@ function M.Bolt(host,source,owner,position,direction,profile)
     local visual=SpawnEntityFromTableSynchronous('prop_dynamic',{model=profile.projectileModel,origin=position,
         angles=angles,solid=0,disableshadows=true})
     local fire=nil
-    if profile.id=='crossbow_flaming'and valid(visual)then
+    if profile.damageType==8 and valid(visual)then
         fire=ParticleManager:CreateParticle('particles/fire_01/env_fire_tiny.vpcf',1,visual)
         ParticleManager:SetParticleControl(fire,0,position)
     end
