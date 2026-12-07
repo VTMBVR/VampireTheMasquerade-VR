@@ -313,7 +313,8 @@ def prepare(root, assets):
             row['ammoModel']=cartridge(root,caliber,length,radius,is_shell);row['mechanics']['ammoKind']='round'
             g['reloadPoint']=[4.,0.,-1.]if kind=='pump'else[3.,0.,1.5];g['reloadAxis']=[1.,0.,0.]
         elif kind=='crossbow':
-            bolt=next(p for p in parts if p['role']=='loaded_bolt')
+            bolt=next((p for p in parts if p['role']=='loaded_bolt'),None)
+            if not bolt:raise ValueError(identifier+': no loaded bolt exported from '+g['source'])
             row['mechanics']['ammoKind']='bolt';g['reloadPoint']=[p+t for p,t in zip(bolt['pivot'],bolt['tip'])];g['reloadAxis']=[1.,0.,0.]
         if kind=='magazine':
             row['mechanics']['looseRoundModel']=cartridge(root,'round_9mm'if identifier in('glock_17c','mac_10','uzi')else('round_50'if identifier=='deserteagle'else('shell_12g'if identifier=='supershotgun'else'rifle_223')),
@@ -354,7 +355,8 @@ def prepare(root, assets):
         print(identifier,category,g['sourceTriangles'],flush=True)
     for row in rows:
         if row['mechanism']=='bolt':
-            bolt=next(p for p in row['mechanics']['parts']if p['role']=='loaded_bolt')
+            bolt=next((p for p in row['mechanics']['parts']if p['role']=='loaded_bolt'),None)
+            if not bolt:raise ValueError(row['id']+': cannot build crossbow ammunition without an original loaded bolt')
             row['projectileModel']=bolt['looseModel'];row['ammoModel']=bolt['looseModel']
     manifest=dict(version=1,baseCount=len(BASE),patchCount=len(PATCH),weapons=rows,
         exclusions=['monster-only attacks','cut throwing stars without models','rocketlauncher vendor placeholder',

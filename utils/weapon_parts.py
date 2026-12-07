@@ -16,10 +16,90 @@ ROLES={
  'uzi':{'clip':'magazine','reload':'slide'},'steyr_aug':{'Object01':'magazine','Object02':'slide'},
  'ithaca_m_37':{'Box01':'pump'},'supershotgun':{'pump':'pump','reload':'slide','clip':'magazine'},
  'remington_m_700':{'bolt':'bolt'},'rem_m_700_bach':{'bolt':'bolt'},
- 'crossbow':{'bolt':'loaded_bolt','Bone13':'cocking'},'crossbow_flaming':{'bolt':'loaded_bolt','Bone13':'cocking'},
+ 'crossbow':{'bolt':'loaded_bolt','Bone13':'cocking'},
  'flamethrower':{'tank':'tank'},'grenade_frag':{'Grip':'spoon','Pin':'pin'},
  'thirtyeight':{'Bone01':'cylinder','Bone02':'cylinder','Bone04':'cylinder','cylinder_release':'ejector','hammer':'hammer'},
  'colt_anaconda':{'Bone01':'cylinder','Bone02':'cylinder','Bone04':'cylinder','yoke':'cylinder','cylinder_release':'ejector','hammer':'hammer'}}
+
+
+def role_mapping(identifier,source):
+    source=source.replace('\\','/').casefold()
+    if KINDS.get(identifier)=='crossbow':
+        # The original first-person bow uses different bone names: its 'bolt'
+        # bone drives the receiver, while 'arm' actually drives the arrow.
+        mapping={'arm':'loaded_bolt','Bone12':'cocking'}if '/view/'in source else ROLES['crossbow']
+    else:mapping=ROLES.get(identifier,{})
+    return {name.casefold():role for name,role in mapping.items()}
+
+
+def dominant_bone(bones,vertices,face):
+    scores=defaultdict(float)
+    for i in face:
+        for b,w in vertices[i][1][3]:scores[bones[b][1]]+=w
+    return max(scores,key=scores.get)
+
+
+def recover_crossbow_parts(root,assets,row,geometry,vertices,raw_vertices,raw_triangles,converted,groups,remaps,temporary):
+    """Recover omitted/rebound parts from the game's other bow presentations.
+
+    Registration uses receiver UV correspondences, so no hardcoded placement,
+    cached export, or substitute projectile mesh is needed.
+    """
+    missing={role for role in ('loaded_bolt','cocking')if not groups.get(role)}
+    if not missing:return
+    from bloodlines_assets import text
+    from bloodlines_kv import parse,blocks,values
+    from prepare_arsenal import import_materials
+    candidates=[]
+    for definition in dict.fromkeys([row['sourceDefinition'],'vdata/items/item_w_crossbow.txt']):
+        if definition not in assets.entries:continue
+        values_=values(blocks(parse(text(assets.read(definition))),'WeaponData')[0])
+        for key in ('wieldmodel_m','wieldmodel_f','viewmodel'):
+            model=values_.get(key,'').lower().replace('\\','/')
+            if model in assets.entries and model not in candidates:candidates.append(model)
+    def signature(verts,face):return tuple(sorted(tuple(round(x,5)for x in verts[i][1][2])for i in face))
+    by_uv=defaultdict(list)
+    for raw,target in zip(raw_triangles,converted):by_uv[signature(raw_vertices,raw[1])].append(target)
+    attempts=[]
+    for number,model in enumerate(candidates):
+        if model==geometry['source']:continue
+        file=temporary/('crossbow-parts-'+str(number)+'.smd')
+        reference_smd(assets,model,file,True);bones,_,source,triangles=read_smd(file)
+        mapping=role_mapping(row['id'],model);roles=defaultdict(list);counts=defaultdict(int)
+        for material,face in triangles:
+            if material.lower()in('null','transparent'):continue
+            bone=dominant_bone(bones,source,face);role=mapping.get(bone.casefold(),'body')
+            roles[role].append((material,face))
+            if role=='body':counts[bone]+=1
+        wanted=missing&roles.keys()
+        if not wanted or not counts:continue
+        try:rotation,scale,offset,registration=uv_registration(source,vertices,max(counts,key=counts.get),bones)
+        except ValueError as error:attempts.append(model+': '+str(error));continue
+        transformed=[(m,(tuple(np.array(v[0])@rotation*scale+offset),tuple(np.array(v[1])@rotation),v[2],v[3]))for m,v in source]
+        used=set();removed=set();added=0;materials=set()
+        for role in sorted(wanted):
+            for material,face in roles[role]:
+                centroid=np.mean([transformed[i][1][0]for i in face],axis=0)
+                matches=[t for t in by_uv[signature(source,face)]if tuple(t[1])not in used]
+                target=min(matches,key=lambda t:float(np.linalg.norm(np.mean([vertices[i][1][0]for i in t[1]],axis=0)-centroid)))if matches else None
+                if target and np.linalg.norm(np.mean([vertices[i][1][0]for i in target[1]],axis=0)-centroid)<.05:
+                    used.add(tuple(target[1]));removed.add(tuple(target[1]));groups[role].append(target)
+                else:
+                    indices=[]
+                    for i in face:indices.append(len(vertices));vertices.append(transformed[i])
+                    groups[role].append((material,indices));materials.add(material.lower());added+=1
+        groups['body']=[t for t in groups['body']if tuple(t[1])not in removed]
+        known={r['from'].lower()for r in remaps}
+        needed={m for m in materials if m+'.vmat'not in known}
+        if needed:
+            folder=Path('models/weapons/arsenal')/row['id']/'parts/recovered'
+            remaps.extend(import_materials(root,assets,assets.read(model),needed,folder,row['id']))
+        geometry.setdefault('recoveredParts',[]).append(dict(source=model,roles=sorted(wanted),addedTriangles=added,registration=registration))
+        print('Recovered '+row['id']+' '+', '.join(sorted(wanted))+' from '+model,flush=True)
+        missing-=wanted
+        if not missing:return
+    raise ValueError(row['id']+': missing crossbow parts '+', '.join(sorted(missing))+' in '+geometry['source']+
+                     '; no compatible original presentation could restore them. '+ '; '.join(attempts))
 
 
 def smd(path,vertices,triangles,origin=(0,0,0),interact=False,string_draw=0.):
@@ -236,16 +316,15 @@ def prepare(root,assets,row,geometry,remaps,temporary):
         remaps=import_materials(root,assets,assets.read(source),{m.lower()for m,_ in triangles},folder,row['id'])
         smd(root/mesh,verts,triangles)
     assert len(triangles)==len(rawtri),row['id']
-    groups=defaultdict(list);mapping=ROLES.get(row['id'],{})
+    groups=defaultdict(list);mapping=role_mapping(row['id'],geometry['source'])
     for raw,converted in zip(rawtri,triangles):
-        scores=defaultdict(float)
-        for i in raw[1]:
-            for b,w in rawverts[i][1][3]:scores[bones[b][1]]+=w
-        bone=max(scores,key=scores.get);role=mapping.get(bone,'body')
+        bone=dominant_bone(bones,rawverts,raw[1]);role=mapping.get(bone.casefold(),'body')
         if row['id']=='mac_10'and 'clip'in raw[0].lower():role='magazine'
         if bone.lower()in('flash','shelleject','muzzleflash'):role='hidden'
         groups[role].append(converted)
     kind=KINDS.get(row['id'],'magazine');parts=[]
+    if kind=='crossbow':
+        recover_crossbow_parts(root,assets,row,geometry,verts,rawverts,rawtri,triangles,groups,remaps,temporary)
     for role,group in groups.items():
         if role in('body','hidden'):continue
         travel={'magazine':[0.,0.,-5.],'tank':[0.,0.,-6.],'slide':[-1.8,0.,0.],
