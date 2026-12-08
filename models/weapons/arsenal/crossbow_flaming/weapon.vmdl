@@ -20,8 +20,8 @@
                         _class = "DefaultMaterialGroup"
                         remaps = [
                             {
-                                from = "crossbow.vmat"
-                                to = "models/weapons/arsenal/crossbow_flaming/materials/crossbow.vmat"
+                                from = "breath_super.vmat"
+                                to = "models/weapons/arsenal/crossbow_flaming/materials/breath_super.vmat"
                             }
                         ]
                     }
@@ -48,9 +48,9 @@
                         name = "reload"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            12.5786202,
-                            1.26102435,
-                            3.31564417
+                            4.0,
+                            0.0,
+                            -1.0
                         ]
                         relative_angles = [
                             0.0,
@@ -63,9 +63,9 @@
                         name = "reload_front"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            13.5786202,
-                            1.26102435,
-                            3.31564417
+                            5.0,
+                            0.0,
+                            -1.0
                         ]
                         relative_angles = [
                             0.0,
@@ -78,9 +78,9 @@
                         name = "muzzle"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            27.85081097715981,
-                            1.6656912386301201,
-                            1.0674779098364287
+                            20.856494296360637,
+                            -0.028852990979356,
+                            1.0572483409773499
                         ]
                         relative_angles = [
                             0.0,
@@ -93,7 +93,7 @@
                         name = "support_grip"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            13.825405488579905,
+                            10.328247148180319,
                             0.0,
                             0.0
                         ]
@@ -244,12 +244,12 @@
                             conform_fingers = true
                             origin_left = [
                                 1.67617,
-                                13.469404488579904,
+                                9.972246148180318,
                                 -1.0
                             ]
                             origin_right = [
                                 1.67617,
-                                14.181406488579906,
+                                10.68424814818032,
                                 -1.0
                             ]
                             angles_left = [

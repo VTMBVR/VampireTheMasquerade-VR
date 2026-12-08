@@ -44,43 +44,43 @@
                         ]
                     },
 {
-    _class = "Attachment"
-    name = "reload"
-    parent_bone = "static_prop"
-    relative_origin = [
-        4.778805171443177,
-        0.24030338227165682,
-        -9.80549531324569
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        0.0
-    ]
-},
+                        _class = "Attachment"
+                        name = "reload"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            4.778805171443177,
+                            0.24030338227165682,
+                            -9.80549531324569
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
 {
-    _class = "Attachment"
-    name = "reload_front"
-    parent_bone = "static_prop"
-    relative_origin = [
-        4.822555795544929,
-        0.314207152399719,
-        -8.809190081074561
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        0.0
-    ]
-},
+                        _class = "Attachment"
+                        name = "reload_front"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            4.822555795544929,
+                            0.314207152399719,
+                            -8.809190081074561
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
 {
                         _class = "Attachment"
                         name = "muzzle"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            28.061520158686143,
-                            0.8376459754130052,
-                            -1.414534163828571
+                            28.061520158686157,
+                            0.8376459754130047,
+                            -1.4145341638285946
                         ]
                         relative_angles = [
                             0.0,
@@ -93,7 +93,7 @@
                         name = "support_grip"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            13.930760079343072,
+                            13.930760079343079,
                             0.0,
                             0.0
                         ]
@@ -244,12 +244,12 @@
                             conform_fingers = true
                             origin_left = [
                                 1.67617,
-                                13.574759079343071,
+                                13.574759079343078,
                                 -1.0
                             ]
                             origin_right = [
                                 1.67617,
-                                14.286761079343073,
+                                14.28676107934308,
                                 -1.0
                             ]
                             angles_left = [

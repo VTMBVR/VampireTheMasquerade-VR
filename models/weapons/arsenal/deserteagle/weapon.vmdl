@@ -48,35 +48,35 @@
                         ]
                     },
 {
-    _class = "Attachment"
-    name = "reload"
-    parent_bone = "static_prop"
-    relative_origin = [
-        0.17518188614868924,
-        0.06872084418600787,
-        -2.1157905132054755
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        0.0
-    ]
-},
+                        _class = "Attachment"
+                        name = "reload"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.17518188614868946,
+                            0.06872084418600785,
+                            -2.1157905132054746
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
 {
-    _class = "Attachment"
-    name = "reload_front"
-    parent_bone = "static_prop"
-    relative_origin = [
-        0.32530415143544816,
-        0.04780998388527127,
-        -1.1273442367763238
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        0.0
-    ]
-},
+                        _class = "Attachment"
+                        name = "reload_front"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.32530415143544833,
+                            0.04780998388527126,
+                            -1.127344236776323
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
 {
                         _class = "Attachment"
                         name = "muzzle"

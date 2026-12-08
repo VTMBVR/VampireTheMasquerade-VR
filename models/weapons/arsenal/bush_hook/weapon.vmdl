@@ -93,8 +93,8 @@
                         name = "blade_tip"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.17639658063421804,
-                            -0.3095700636216936,
+                            0.17639658063422003,
+                            -0.30957006362169415,
                             45.864357679272416
                         ]
                         relative_angles = [
@@ -108,8 +108,8 @@
                         name = "strike_1"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -0.8715295974321517,
-                            -0.27015493813549063,
+                            -0.871529597432149,
+                            -0.2701549381354925,
                             45.864357679272416
                         ]
                         relative_angles = [
@@ -123,8 +123,8 @@
                         name = "strike_2"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            1.2734545340328232,
-                            -0.62348287485868,
+                            1.2734545340328252,
+                            -0.6234828748586815,
                             36.14536599598929
                         ]
                         relative_angles = [
@@ -138,9 +138,9 @@
                         name = "strike_3"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            3.5897400950167793,
-                            -0.5563434156211979,
-                            42.3107045571983
+                            3.5897400950167815,
+                            -0.5563434156211996,
+                            42.31070455719829
                         ]
                         relative_angles = [
                             0.0,
@@ -153,8 +153,8 @@
                         name = "strike_4"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -2.0664309683775763,
-                            -0.19353059593475044,
+                            -2.066430968377574,
+                            -0.19353059593475194,
                             36.04752742890647
                         ]
                         relative_angles = [
@@ -168,8 +168,8 @@
                         name = "strike_5"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.24419835971398576,
-                            -0.3416803432885823,
+                            0.2441983597139881,
+                            -0.3416803432885841,
                             42.42902856356157
                         ]
                         relative_angles = [
@@ -183,8 +183,8 @@
                         name = "strike_6"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -3.650403171059356,
-                            -0.09196696058843792,
+                            -3.6504031710593536,
+                            -0.09196696058843977,
                             44.580331922082586
                         ]
                         relative_angles = [
@@ -198,8 +198,8 @@
                         name = "strike_7"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            2.2457756769101826,
-                            -0.47011092199863663,
+                            2.2457756769101853,
+                            -0.47011092199863846,
                             44.61814853378706
                         ]
                         relative_angles = [
@@ -213,8 +213,8 @@
                         name = "strike_8"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -1.3227150923077637,
-                            -0.2411890679579479,
+                            -1.3227150923077613,
+                            -0.2411890679579497,
                             43.833005753383034
                         ]
                         relative_angles = [
@@ -228,8 +228,8 @@
                         name = "strike_9"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.6947710066387538,
-                            -0.6093920156865047,
+                            0.6947710066387563,
+                            -0.6093920156865066,
                             45.15257965170427
                         ]
                         relative_angles = [
@@ -243,8 +243,8 @@
                         name = "strike_10"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            1.1146788966147827,
-                            -0.6163331472084725,
+                            1.1146788966147851,
+                            -0.6163331472084742,
                             41.09524692448515
                         ]
                         relative_angles = [
@@ -258,8 +258,8 @@
                         name = "strike_11"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -2.2301881160032577,
-                            0.05572377235212735,
+                            -2.2301881160032555,
+                            0.05572377235212547,
                             45.38729058196528
                         ]
                         relative_angles = [
@@ -273,8 +273,8 @@
                         name = "strike_12"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -0.8173447861697535,
-                            0.19506100675422006,
+                            -0.8173447861697515,
+                            0.19506100675421856,
                             36.33265395519713
                         ]
                         relative_angles = [
@@ -288,8 +288,8 @@
                         name = "strike_13"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.10218381665749539,
-                            -0.7214936647660088,
+                            0.10218381665749737,
+                            -0.7214936647660104,
                             36.36082073130473
                         ]
                         relative_angles = [
@@ -303,8 +303,8 @@
                         name = "strike_14"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            3.407954605078546,
-                            -0.7634181743470836,
+                            3.4079546050785483,
+                            -0.7634181743470854,
                             41.16151453918999
                         ]
                         relative_angles = [
@@ -318,8 +318,8 @@
                         name = "strike_15"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -2.379545350041019,
-                            -0.17343163364878683,
+                            -2.3795453500410164,
+                            -0.17343163364878864,
                             44.27564794995247
                         ]
                         relative_angles = [
@@ -333,8 +333,8 @@
                         name = "strike_16"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            2.9326388977975455,
-                            -0.5141717591652099,
+                            2.9326388977975477,
+                            -0.5141717591652116,
                             43.77962871823732
                         ]
                         relative_angles = [
@@ -348,8 +348,8 @@
                         name = "strike_17"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -0.9097293906898393,
-                            -0.8228055413097938,
+                            -0.9097293906898372,
+                            -0.8228055413097952,
                             36.079192835769575
                         ]
                         relative_angles = [
@@ -363,8 +363,8 @@
                         name = "strike_18"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -0.37768132333534155,
-                            -0.3018381859192133,
+                            -0.377681323335339,
+                            -0.3018381859192151,
                             43.16538270368052
                         ]
                         relative_angles = [
@@ -378,8 +378,8 @@
                         name = "strike_19"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.3414612162825689,
-                            0.11250824383182968,
+                            0.34146121628257087,
+                            0.11250824383182818,
                             36.11353817794692
                         ]
                         relative_angles = [
@@ -393,8 +393,8 @@
                         name = "strike_20"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            2.886868492880507,
-                            -0.749963658871691,
+                            2.886868492880509,
+                            -0.7499636588716928,
                             42.95674075511385
                         ]
                         relative_angles = [
@@ -408,8 +408,8 @@
                         name = "strike_21"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.9574347482519965,
-                            -0.19998621139788256,
+                            0.9574347482519988,
+                            -0.1999862113978843,
                             41.81482524964114
                         ]
                         relative_angles = [
@@ -423,8 +423,8 @@
                         name = "strike_22"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -2.8605133535429594,
-                            -0.38134759344299446,
+                            -2.8605133535429568,
+                            -0.38134759344299635,
                             45.14993406297086
                         ]
                         relative_angles = [
@@ -438,8 +438,8 @@
                         name = "strike_23"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -1.6323923410859829,
-                            -0.4601146540439329,
+                            -1.6323923410859804,
+                            -0.4601146540439348,
                             45.522517851468784
                         ]
                         relative_angles = [
@@ -453,8 +453,8 @@
                         name = "strike_24"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -0.14612497617694767,
-                            -0.31663445194728,
+                            -0.14612497617694492,
+                            -0.3166344519472819,
                             45.7804826234128
                         ]
                         relative_angles = [
@@ -468,8 +468,8 @@
                         name = "strike_25"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -1.5314682315184256,
-                            -0.6166726074282735,
+                            -1.5314682315184234,
+                            -0.6166726074282749,
                             36.313560386357466
                         ]
                         relative_angles = [
@@ -483,8 +483,8 @@
                         name = "strike_26"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -1.475604656470857,
-                            0.1574910791756518,
+                            -1.475604656470855,
+                            0.1574910791756503,
                             36.098782717655816
                         ]
                         relative_angles = [
@@ -498,8 +498,8 @@
                         name = "strike_27"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            1.649850297213034,
-                            -0.670652781161958,
+                            1.6498502972130364,
+                            -0.6706527811619598,
                             44.546943190073094
                         ]
                         relative_angles = [
@@ -513,8 +513,8 @@
                         name = "strike_28"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -3.366949644507491,
-                            -0.11011653032044035,
+                            -3.3669496445074882,
+                            -0.1101165303204422,
                             45.13642479430545
                         ]
                         relative_angles = [
@@ -528,8 +528,8 @@
                         name = "strike_29"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -1.2879559390012205,
-                            -0.004696782271170488,
+                            -1.2879559390012179,
+                            -0.004696782271172369,
                             45.52428080910058
                         ]
                         relative_angles = [
@@ -543,8 +543,8 @@
                         name = "strike_30"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            2.4298597811108564,
-                            -0.7206434957762027,
+                            2.4298597811108587,
+                            -0.7206434957762045,
                             43.711123320902765
                         ]
                         relative_angles = [
@@ -558,8 +558,8 @@
                         name = "strike_31"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.7381205073001365,
-                            -0.5860880913105068,
+                            0.7381205073001385,
+                            -0.5860880913105083,
                             36.126189292318344
                         ]
                         relative_angles = [
@@ -573,8 +573,8 @@
                         name = "strike_32"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -0.5949703298972518,
-                            -0.5266451795324215,
+                            -0.5949703298972493,
+                            -0.5266451795324234,
                             45.50920373784567
                         ]
                         relative_angles = [
@@ -588,8 +588,8 @@
                         name = "strike_33"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            3.3484747991883244,
-                            -0.5408552172016087,
+                            3.348474799188327,
+                            -0.5408552172016104,
                             43.02405649502848
                         ]
                         relative_angles = [
@@ -603,8 +603,8 @@
                         name = "strike_34"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.07960404879274935,
-                            -0.1436972020441752,
+                            0.07960404879275174,
+                            -0.14369720204417696,
                             43.24796009951398
                         ]
                         relative_angles = [
@@ -618,8 +618,8 @@
                         name = "strike_35"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            1.0323724350502996,
-                            -0.3922714097654389,
+                            1.032372435050302,
+                            -0.3922714097654408,
                             45.41176744775068
                         ]
                         relative_angles = [
@@ -633,8 +633,8 @@
                         name = "strike_36"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            3.1665006041327604,
-                            -0.7679142693890091,
+                            3.1665006041327626,
+                            -0.7679142693890109,
                             42.24454318368863
                         ]
                         relative_angles = [
@@ -648,8 +648,8 @@
                         name = "strike_37"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -2.830070948831529,
-                            0.09421330904383382,
+                            -2.8300709488315263,
+                            0.09421330904383196,
                             45.14993253505124
                         ]
                         relative_angles = [
@@ -663,8 +663,8 @@
                         name = "strike_38"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.725348743299763,
-                            -0.13387735383349172,
+                            0.7253487432997655,
+                            -0.13387735383349358,
                             45.15255906786411
                         ]
                         relative_angles = [
@@ -678,8 +678,8 @@
                         name = "strike_39"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            3.1970759871755456,
-                            -0.2924013103140585,
+                            3.197075987175548,
+                            -0.29240131031406025,
                             42.24451955994252
                         ]
                         relative_angles = [
@@ -693,8 +693,8 @@
                         name = "strike_40"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            1.6804256802558168,
-                            -0.19513982208700917,
+                            1.6804256802558193,
+                            -0.195139822087011,
                             44.54691956632699
                         ]
                         relative_angles = [
@@ -708,8 +708,8 @@
                         name = "strike_41"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            2.4603524970230692,
-                            -0.24517121263063,
+                            2.4603524970230715,
+                            -0.2451712126306318,
                             43.71113724731368
                         ]
                         relative_angles = [
@@ -723,8 +723,8 @@
                         name = "strike_42"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -2.2606807901482013,
-                            -0.4197479743737535,
+                            -2.260680790148199,
+                            -0.4197479743737554,
                             45.387280528138696
                         ]
                         relative_angles = [
@@ -738,8 +738,8 @@
                         name = "strike_43"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -0.5644784377018981,
-                            -0.05117382731010983,
+                            -0.5644784377018955,
+                            -0.05117382731011171,
                             45.50921407331346
                         ]
                         relative_angles = [
@@ -753,8 +753,8 @@
                         name = "strike_44"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            2.917361176254894,
-                            -0.2744924228370087,
+                            2.917361176254896,
+                            -0.2744924228370104,
                             42.95674691798819
                         ]
                         relative_angles = [
@@ -768,8 +768,8 @@
                         name = "strike_45"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -1.9537773480043794,
-                            -0.013280450899152682,
+                            -1.953777348004377,
+                            -0.01328045089915452,
                             44.41530485993955
                         ]
                         relative_angles = [
@@ -783,8 +783,8 @@
                         name = "strike_46"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -0.8960876901134756,
-                            -0.08105775852147318,
+                            -0.8960876901134731,
+                            -0.08105775852147498,
                             43.944641138452475
                         ]
                         relative_angles = [
@@ -798,8 +798,8 @@
                         name = "strike_47"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.6417507540712689,
-                            -0.5546464315123433,
+                            0.6417507540712712,
+                            -0.554646431512345,
                             42.51061611507055
                         ]
                         relative_angles = [
@@ -813,8 +813,8 @@
                         name = "strike_48"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            0.7345743974515849,
-                            -0.3731577367669547,
+                            0.7345743974515871,
+                            -0.37315773676695635,
                             41.08384078943154
                         ]
                         relative_angles = [

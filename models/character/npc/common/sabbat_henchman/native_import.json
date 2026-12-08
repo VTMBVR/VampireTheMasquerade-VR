@@ -85,8 +85,8 @@
         "vampire": "1"
       },
       "sourceSize": [
-        64,
-        64
+        128,
+        128
       ],
       "triangles": 40,
       "uvPixels": 202452,
@@ -103,8 +103,8 @@
         "vampire": "1"
       },
       "sourceSize": [
-        64,
-        64
+        128,
+        128
       ],
       "triangles": 40,
       "uvPixels": 202452,
@@ -253,14 +253,14 @@
     "materials/models/character/eyes/eyeball.tth": {
       "path": "materials/models/character/eyes/eyeball.tth",
       "source": "Unofficial_Patch/materials/models/character/eyes/eyeball.tth",
-      "bytes": 268,
-      "sha256": "3c718186437e7f4cc35fc2e6a98418c06259cf0fed3e7b76426c47dba4fda449"
+      "bytes": 292,
+      "sha256": "74a8e6d84917d85fc125004eb9dd14519e84f59fc9a35ac5a4ba59fd6fe30aba"
     },
     "materials/models/character/eyes/eyeball.ttz": {
       "path": "materials/models/character/eyes/eyeball.ttz",
       "source": "Unofficial_Patch/materials/models/character/eyes/eyeball.ttz",
-      "bytes": 1880,
-      "sha256": "7df00faa5d4e226303a3f8d3067b4b85a89cdab492882670ba23f5b5073c6562"
+      "bytes": 6700,
+      "sha256": "9b2803b41d05cf52720cee695cd2c4f676a39eca62f5871e8f7d625336ce0039"
     },
     "materials/models/character/eyes/shovelhead_l_eye.tth": {
       "path": "materials/models/character/eyes/shovelhead_l_eye.tth",

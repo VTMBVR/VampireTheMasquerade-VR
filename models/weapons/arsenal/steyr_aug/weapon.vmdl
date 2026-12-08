@@ -48,43 +48,43 @@
                         ]
                     },
 {
-    _class = "Attachment"
-    name = "reload"
-    parent_bone = "static_prop"
-    relative_origin = [
-        -6.172732240406608,
-        0.11658327983686922,
-        -4.036176984121958
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        0.0
-    ]
-},
+                        _class = "Attachment"
+                        name = "reload"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -6.172732240406608,
+                            0.11658327983686922,
+                            -4.036176984121958
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
 {
-    _class = "Attachment"
-    name = "reload_front"
-    parent_bone = "static_prop"
-    relative_origin = [
-        -6.16602134004495,
-        0.11031885395540755,
-        -3.036219124617513
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        0.0
-    ]
-},
+                        _class = "Attachment"
+                        name = "reload_front"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -6.16602134004495,
+                            0.11031885395540755,
+                            -3.036219124617513
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
 {
                         _class = "Attachment"
                         name = "muzzle"
                         parent_bone = "static_prop"
                         relative_origin = [
                             23.172556965160535,
-                            0.06573821022913434,
-                            0.5735222417133703
+                            0.06573821022913456,
+                            0.573522241713371
                         ]
                         relative_angles = [
                             0.0,

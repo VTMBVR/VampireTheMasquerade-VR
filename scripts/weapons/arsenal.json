@@ -533,7 +533,7 @@
         "criminallevel": "3",
         "skillrequirement": "8",
         "baselethality": "12",
-        "dmg": "3 Aggravated Close_Combat_Melee DMG_SLASH"
+        "dmg": "3 Aggravated Close_Combat_Melee DMG_SUPERCLAWBITE"
       },
       "damageType": 4,
       "ammoIndex": 9,
@@ -551,7 +551,7 @@
           "criminallevel": "3",
           "skillrequirement": "8",
           "baselethality": "12",
-          "dmg": "3 Aggravated Close_Combat_Melee DMG_SLASH"
+          "dmg": "3 Aggravated Close_Combat_Melee DMG_SUPERCLAWBITE"
         }
       ],
       "mechanics": {
@@ -684,7 +684,7 @@
     {
       "id": "thirtyeight",
       "name": "Thirtyeight",
-      "nameRussian": "Тридцать восьмой",
+      "nameRussian": "Полицейский кольт",
       "index": 12,
       "edition": "base",
       "kind": "gun",
@@ -715,16 +715,16 @@
         "npc_attack_rate_min": "1.0",
         "npc_attack_rate_max": "2.5",
         "npc_attack_rate_base_range": "120",
-        "kickpitchmin": "0.0",
-        "kickpitchmax": "0.0",
-        "kickyawmin": "0.0",
-        "kickyawmax": "0.0",
-        "kicktime": "0.00",
+        "kickpitchmax": "-5.0",
+        "kickpitchmin": "-1.0",
+        "kickyawmax": "-0.5",
+        "kickyawmin": "-0.0",
+        "kicktime": "0.02",
         "crosshairminsize": "17",
         "crosshairfiresize": "48",
-        "crosshairfiresizemin": "48",
-        "crosshairwalksizemin": "25",
-        "crosshairwalksizemax": "30",
+        "crosshairfiresizemin": "40",
+        "crosshairwalksizemin": "17",
+        "crosshairwalksizemax": "17",
         "crosshairrunsizemin": "40",
         "crosshairrunsizemax": "48",
         "crosshairincspeedmin": "66",
@@ -747,9 +747,9 @@
             "model": "models/weapons/arsenal/thirtyeight/parts/hammer.vmdl",
             "looseModel": "models/weapons/arsenal/thirtyeight/parts/hammer_loose.vmdl",
             "pivot": [
-              2.8967154685351613,
-              0.08375221381011655,
-              1.3379856620756332
+              2.896715468535163,
+              0.08375221381011588,
+              1.3379856620756385
             ],
             "travel": [
               0.0,
@@ -762,24 +762,24 @@
               0.0
             ],
             "tip": [
-              0.08027463552002745,
-              0.041598528978838256,
-              0.49202190119589595
+              0.080274635520027,
+              0.04159852897883848,
+              0.49202190119589195
             ],
             "base": [
-              0.3419747185752451,
-              -0.07123786293321309,
-              -0.5555360094395254
+              0.34197471857524775,
+              -0.07123786293321396,
+              -0.5555360094395282
             ],
             "minimum": [
-              -0.540357099916756,
-              -0.15180808470391915,
-              -0.6662154470709911
+              -0.5403570999167577,
+              -0.15180808470391938,
+              -0.6662154470709929
             ],
             "maximum": [
-              0.540357099916756,
-              0.15180808470391915,
-              0.6662154470709911
+              0.5403570999167577,
+              0.15180808470391938,
+              0.6662154470709929
             ],
             "visualOnly": true,
             "return": true,
@@ -791,9 +791,9 @@
             "model": "models/weapons/arsenal/thirtyeight/parts/cylinder.vmdl",
             "looseModel": "models/weapons/arsenal/thirtyeight/parts/cylinder_loose.vmdl",
             "pivot": [
-              4.159063784967068,
-              0.37457016789259834,
-              2.932861438738728
+              4.15906378496707,
+              0.3745701678925979,
+              2.9328614387387297
             ],
             "travel": [
               0.0,
@@ -806,24 +806,24 @@
               0.0
             ],
             "tip": [
-              -0.7496401586916459,
-              -0.00484642343256797,
-              1.065438703165436
+              -0.7496401586916464,
+              -0.004846423432565972,
+              1.0654387031654386
             ],
             "base": [
-              0.7646794587877332,
-              -0.030079297569248986,
-              -1.1419985698918897
+              0.7646794587877368,
+              -0.03007929756925032,
+              -1.141998569891889
             ],
             "minimum": [
-              -2.344675814133253,
+              -2.3446758141332547,
               -0.9755142918276882,
-              -1.1989582580268578
+              -1.198958258026856
             ],
             "maximum": [
-              2.344675814133253,
+              2.3446758141332547,
               0.9755142918276882,
-              1.1989582580268578
+              1.198958258026856
             ],
             "visualOnly": false,
             "return": false,
@@ -835,8 +835,8 @@
             "model": "models/weapons/arsenal/thirtyeight/parts/ejector.vmdl",
             "looseModel": "models/weapons/arsenal/thirtyeight/parts/ejector_loose.vmdl",
             "pivot": [
-              1.5037215525849872,
-              0.24539505006435824,
+              1.5037215525849863,
+              0.2453950500643607,
               3.496305092050971
             ],
             "travel": [
@@ -850,23 +850,23 @@
               0.0
             ],
             "tip": [
-              -0.2863656954486471,
-              0.040152945842946985,
-              0.5066657898725797
+              -0.28636569544864576,
+              0.04015294584294754,
+              0.5066657898725815
             ],
             "base": [
-              -0.5595054477818447,
-              -0.12097576999760282,
+              -0.5595054477818441,
+              -0.12097576999760332,
               -0.47575153266610304
             ],
             "minimum": [
-              -0.8263315676065632,
-              -0.24228210069207812,
+              -0.8263315676065641,
+              -0.24228210069207923,
               -0.6569084063303663
             ],
             "maximum": [
-              0.8263315676065632,
-              0.24228210069207812,
+              0.8263315676065641,
+              0.24228210069207923,
               0.6569084063303663
             ],
             "visualOnly": false,
@@ -935,7 +935,7 @@
         "kicktime": "0.04",
         "crosshairminsize": "7",
         "crosshairfiresize": "40",
-        "crosshairfiresizemin": "40",
+        "crosshairfiresizemin": "20",
         "crosshairwalksizemin": "7",
         "crosshairwalksizemax": "7",
         "crosshairrunsizemin": "20",
@@ -977,7 +977,7 @@
           "kicktime": "0.04",
           "crosshairminsize": "10",
           "crosshairfiresize": "40",
-          "crosshairfiresizemin": "40",
+          "crosshairfiresizemin": "20",
           "crosshairwalksizemin": "10",
           "crosshairwalksizemax": "10",
           "crosshairrunsizemin": "20",
@@ -1004,9 +1004,9 @@
             "model": "models/weapons/arsenal/colt_anaconda/parts/ejector.vmdl",
             "looseModel": "models/weapons/arsenal/colt_anaconda/parts/ejector_loose.vmdl",
             "pivot": [
-              0.23544015673308838,
-              0.4422060119420421,
-              3.124543481288182
+              0.23544015673309016,
+              0.44220601194204257,
+              3.1245434812881854
             ],
             "travel": [
               -0.7,
@@ -1019,14 +1019,14 @@
               0.0
             ],
             "tip": [
-              -0.20343987231619748,
-              0.04729124998671558,
-              0.3824823237521917
+              -0.20343987231619892,
+              0.0472912499867163,
+              0.3824823237521904
             ],
             "base": [
-              -0.5131086558309599,
-              -0.11444893418608304,
-              -0.40209569529029743
+              -0.5131086558309612,
+              -0.11444893418608271,
+              -0.40209569529029876
             ],
             "minimum": [
               -0.7636035500500062,
@@ -1049,8 +1049,8 @@
             "looseModel": "models/weapons/arsenal/colt_anaconda/parts/cylinder_loose.vmdl",
             "pivot": [
               -8.392871639025511,
-              4.535280272313968,
-              -2.0946881219420384
+              4.535280272313972,
+              -2.09468812194204
             ],
             "travel": [
               0.0,
@@ -1063,24 +1063,24 @@
               0.0
             ],
             "tip": [
-              10.181263789679635,
-              -4.062872106295853,
-              5.430411068049674
+              10.181263789679637,
+              -4.062872106295856,
+              5.430411068049679
             ],
             "base": [
               -12.162230187347394,
-              4.046304741722204,
-              -5.454459524671563
+              4.046304741722207,
+              -5.454459524671565
             ],
             "minimum": [
-              -12.584561168676412,
-              -4.823520739492254,
-              -5.588107696348427
+              -12.584561168676416,
+              -4.823520739492256,
+              -5.588107696348429
             ],
             "maximum": [
-              12.584561168676414,
-              4.8235207394922535,
-              5.588107696348427
+              12.584561168676416,
+              4.823520739492257,
+              5.588107696348429
             ],
             "visualOnly": false,
             "return": false,
@@ -1092,9 +1092,9 @@
             "model": "models/weapons/arsenal/colt_anaconda/parts/hammer.vmdl",
             "looseModel": "models/weapons/arsenal/colt_anaconda/parts/hammer_loose.vmdl",
             "pivot": [
-              1.2141665442397747,
+              1.2141665442397755,
               0.12624019165127343,
-              1.115519665758688
+              1.1155196657586863
             ],
             "travel": [
               0.0,
@@ -1107,24 +1107,24 @@
               0.0
             ],
             "tip": [
-              0.20224857878230096,
-              0.07220419885639395,
-              0.4355696669649187
+              0.20224857878230007,
+              0.07220419885639412,
+              0.43556966696492116
             ],
             "base": [
-              0.26630675389571934,
-              -0.09062220082446815,
-              -0.4595947482803364
+              0.2663067538957202,
+              -0.09062220082446801,
+              -0.45959474828033464
             ],
             "minimum": [
-              -0.4270381372100003,
-              -0.15501159371288886,
-              -0.5762044118543148
+              -0.42703813721000117,
+              -0.1550115937128893,
+              -0.576204411854313
             ],
             "maximum": [
-              0.4270381372100003,
-              0.15501159371288886,
-              0.5762044118543148
+              0.42703813721000117,
+              0.1550115937128893,
+              0.576204411854313
             ],
             "visualOnly": true,
             "return": true,
@@ -1154,12 +1154,12 @@
     {
       "id": "glock_17c",
       "name": "Brokk 17c",
-      "nameRussian": "Брокк 17c",
+      "nameRussian": "Глокк 19",
       "index": 14,
       "edition": "base",
       "kind": "gun",
       "twoHand": false,
-      "capacity": 18,
+      "capacity": 15,
       "ammoType": "Glock_17cRound",
       "reloadTime": 3.5,
       "interval": 0.4,
@@ -1189,7 +1189,7 @@
         "kicktime": "0.03",
         "crosshairminsize": "12",
         "crosshairfiresize": "44",
-        "crosshairfiresizemin": "44",
+        "crosshairfiresizemin": "34",
         "crosshairwalksizemin": "12",
         "crosshairwalksizemax": "12",
         "crosshairrunsizemin": "34",
@@ -1324,19 +1324,19 @@
     {
       "id": "deserteagle",
       "name": "McLusky .50",
-      "nameRussian": "МакЛаски 50 калибра",
+      "nameRussian": "IMI Desert Eagle",
       "index": 15,
       "edition": "base",
       "kind": "gun",
       "twoHand": false,
-      "capacity": 12,
+      "capacity": 7,
       "ammoType": "DesertEagle_Round",
       "reloadTime": 3.5,
       "interval": 0.3,
       "automatic": false,
       "pellets": 1,
       "spread": 1.0,
-      "damage": 24.0,
+      "damage": 36.0,
       "sourceDefinition": "vdata/items/item_w_deserteagle.txt",
       "sourceAttack": {
         "tag": "Primary",
@@ -1346,10 +1346,10 @@
         "botch_table": "Pistols",
         "range": "20",
         "skillrequirement": "7",
-        "baselethality": "12",
+        "baselethality": "18",
         "dmg": "3 Lethal Ranged_Combat DMG_BULLET",
         "attack_rate": "0.3",
-        "npc_attack_rate_min": ".9",
+        "npc_attack_rate_min": "0.9",
         "npc_attack_rate_max": "2.4",
         "npc_attack_rate_base_range": "120",
         "kickpitchmax": "-14.00",
@@ -1357,11 +1357,11 @@
         "kickyawmax": "-0.0",
         "kickyawmin": "-0.0",
         "kicktime": "0.03",
-        "crosshairminsize": "0",
-        "crosshairfiresize": "38",
-        "crosshairfiresizemin": "38",
-        "crosshairwalksizemin": "0",
-        "crosshairwalksizemax": "0",
+        "crosshairminsize": "8",
+        "crosshairfiresize": "40",
+        "crosshairfiresizemin": "14",
+        "crosshairwalksizemin": "8",
+        "crosshairwalksizemax": "8",
         "crosshairrunsizemin": "14",
         "crosshairrunsizemax": "40",
         "crosshairincspeedmin": "55",
@@ -1437,9 +1437,9 @@
               0.10316712000000017
             ],
             "travel": [
-              -0.7506113264337948,
-              0.10455430150368297,
-              -4.942231382145759
+              -0.7506113264337945,
+              0.10455430150368296,
+              -4.942231382145758
             ],
             "rotation": [
               0.0,
@@ -1452,9 +1452,9 @@
               2.2805475066666667
             ],
             "base": [
-              -0.6881993888513107,
-              -0.02238424231399215,
-              -2.2189576332054757
+              -0.6881993888513105,
+              -0.022384242313992164,
+              -2.218957633205475
             ],
             "minimum": [
               -1.235156975,
@@ -1495,18 +1495,18 @@
     {
       "id": "mac_10",
       "name": "Braddock 9mm",
-      "nameRussian": "Брэддок 9mm",
+      "nameRussian": "Ингрэм MAC-10",
       "index": 16,
       "edition": "base",
       "kind": "gun",
       "twoHand": false,
-      "capacity": 30,
+      "capacity": 32,
       "ammoType": "Mac_10Round",
       "reloadTime": 2.5,
       "interval": 0.1,
       "automatic": true,
       "pellets": 1,
-      "spread": 1.25,
+      "spread": 3.75,
       "damage": 18.0,
       "sourceDefinition": "vdata/items/item_w_mac_10.txt",
       "sourceAttack": {
@@ -1520,29 +1520,29 @@
         "ammo_fired": "1",
         "skillrequirement": "5",
         "baselethality": "9",
-        "dmg": "1 Lethal Ranged_Combat DMG_BULLET",
+        "dmg": "2 Lethal Ranged_Combat DMG_BULLET",
         "attack_rate": "0.10",
         "npc_attack_rate_min": "0.6",
         "npc_attack_rate_max": "2.0",
         "npc_attack_rate_base_range": "100",
-        "kickpitchmin": "-6.0",
-        "kickpitchmax": "-7.00",
-        "kickyawmin": "-2.0",
-        "kickyawmax": "-3.0",
+        "kickpitchmin": "-3.0",
+        "kickpitchmax": "-15.0",
+        "kickyawmin": "-1.0",
+        "kickyawmax": "-10.0",
         "kicktime": "0.04",
         "crosshairminsize": "20",
         "crosshairfiresize": "99",
         "crosshairfiresizemin": "70",
-        "crosshairwalksizemin": "60",
-        "crosshairwalksizemax": "60",
-        "crosshairrunsizemin": "60",
-        "crosshairrunsizemax": "60",
+        "crosshairwalksizemin": "20",
+        "crosshairwalksizemax": "20",
+        "crosshairrunsizemin": "70",
+        "crosshairrunsizemax": "99",
         "crosshairincspeedmin": "18",
-        "crosshairincspeedmax": "18",
-        "crosshairdecspeedmin": "28",
+        "crosshairincspeedmax": "20",
+        "crosshairdecspeedmin": "8",
         "crosshairdecspeedmax": "28",
         "crosshairfirepercent": "0.08",
-        "spreadangle": "5.0",
+        "spreadangle": "15.0",
         "criminallevel": "3",
         "accuracy": "6",
         "burstmin": "3",
@@ -1669,12 +1669,12 @@
     {
       "id": "uzi",
       "name": "Lassiter Killmatic",
-      "nameRussian": "Ласситер Киллматик",
+      "nameRussian": "Узи",
       "index": 17,
       "edition": "base",
       "kind": "gun",
       "twoHand": false,
-      "capacity": 33,
+      "capacity": 32,
       "ammoType": "UziRound",
       "reloadTime": 2.5,
       "interval": 0.1,
@@ -1712,10 +1712,10 @@
         "crosshairminsize": "15",
         "crosshairfiresize": "90",
         "crosshairfiresizemin": "60",
-        "crosshairwalksizemin": "20",
-        "crosshairwalksizemax": "40",
-        "crosshairrunsizemin": "40",
-        "crosshairrunsizemax": "40",
+        "crosshairwalksizemin": "15",
+        "crosshairwalksizemax": "15",
+        "crosshairrunsizemin": "60",
+        "crosshairrunsizemax": "90",
         "crosshairincspeedmin": "24",
         "crosshairincspeedmax": "24",
         "crosshairdecspeedmin": "20",
@@ -1750,13 +1750,13 @@
           "crosshairminsize": "15",
           "crosshairfiresize": "90",
           "crosshairfiresizemin": "60",
-          "crosshairwalksizemin": "0",
+          "crosshairwalksizemin": "20",
           "crosshairwalksizemax": "20",
-          "crosshairrunsizemin": "40",
-          "crosshairrunsizemax": "40",
+          "crosshairrunsizemin": "60",
+          "crosshairrunsizemax": "90",
           "crosshairincspeedmin": "12",
-          "crosshairincspeedmax": "12",
-          "crosshairdecspeedmin": "28",
+          "crosshairincspeedmax": "16",
+          "crosshairdecspeedmin": "8",
           "crosshairdecspeedmax": "28",
           "crosshairfirepercent": "0.06",
           "spreadangle": "5.0",
@@ -1887,12 +1887,12 @@
     {
       "id": "ithaca_m_37",
       "name": "Utica M37",
-      "nameRussian": "Атика M37",
+      "nameRussian": "Итака M37",
       "index": 18,
       "edition": "base",
       "kind": "gun",
       "twoHand": true,
-      "capacity": 6,
+      "capacity": 5,
       "ammoType": "Ithica_M37Round",
       "reloadTime": 4.0,
       "interval": 1.0,
@@ -1926,8 +1926,8 @@
         "crosshairfiresizemin": "68",
         "crosshairwalksizemin": "23",
         "crosshairwalksizemax": "23",
-        "crosshairrunsizemin": "40",
-        "crosshairrunsizemax": "68",
+        "crosshairrunsizemin": "68",
+        "crosshairrunsizemax": "85",
         "crosshairincspeedmin": "80",
         "crosshairincspeedmax": "95",
         "crosshairdecspeedmin": "8",
@@ -2015,7 +2015,7 @@
     {
       "id": "supershotgun",
       "name": "Jaegerspas XV",
-      "nameRussian": "Джегерспас XV",
+      "nameRussian": "Франчи SPAS-15",
       "index": 19,
       "edition": "base",
       "kind": "gun",
@@ -2051,13 +2051,13 @@
         "kicktime": "0.04",
         "crosshairminsize": "18",
         "crosshairfiresize": "66",
-        "crosshairfiresizemin": "66",
+        "crosshairfiresizemin": "40",
         "crosshairwalksizemin": "18",
         "crosshairwalksizemax": "18",
         "crosshairrunsizemin": "40",
         "crosshairrunsizemax": "66",
         "crosshairincspeedmin": "40",
-        "crosshairincspeedmax": "40",
+        "crosshairincspeedmax": "60",
         "crosshairdecspeedmin": "8",
         "crosshairdecspeedmax": "20",
         "crosshairfirepercent": "0.8",
@@ -2093,12 +2093,12 @@
           "kickyawmax": "-4.0",
           "kicktime": "0.04",
           "crosshairminsize": "25",
-          "crosshairfiresize": "55",
-          "crosshairfiresizemin": "55",
-          "crosshairwalksizemin": "40",
-          "crosshairwalksizemax": "55",
+          "crosshairfiresize": "66",
+          "crosshairfiresizemin": "40",
+          "crosshairwalksizemin": "25",
+          "crosshairwalksizemax": "25",
           "crosshairrunsizemin": "40",
-          "crosshairrunsizemax": "55",
+          "crosshairrunsizemax": "66",
           "crosshairincspeedmin": "20",
           "crosshairincspeedmax": "20",
           "crosshairdecspeedmin": "8",
@@ -2276,7 +2276,7 @@
     {
       "id": "steyr_aug",
       "name": "Steyr AUG",
-      "nameRussian": "Штейр AUG",
+      "nameRussian": "Штейр AUG A1",
       "index": 20,
       "edition": "base",
       "kind": "gun",
@@ -2287,7 +2287,7 @@
       "interval": 0.1,
       "automatic": true,
       "pellets": 1,
-      "spread": 0.75,
+      "spread": 2.25,
       "damage": 28.0,
       "sourceDefinition": "vdata/items/item_w_steyr_aug.txt",
       "sourceAttack": {
@@ -2300,7 +2300,7 @@
         "allow_autofire": "1",
         "skillrequirement": "8",
         "baselethality": "14",
-        "dmg": "1 Lethal Ranged_Combat DMG_BULLET",
+        "dmg": "2 Lethal Ranged_Combat DMG_BULLET",
         "attack_rate": "0.10",
         "npc_attack_rate_min": "0.6",
         "npc_attack_rate_max": "2.2",
@@ -2312,17 +2312,17 @@
         "kicktime": "0.02",
         "crosshairminsize": "10",
         "crosshairfiresize": "40",
-        "crosshairfiresizemin": "15",
+        "crosshairfiresizemin": "20",
         "crosshairwalksizemax": "10",
         "crosshairwalksizemin": "10",
-        "crosshairrunsizemax": "60",
+        "crosshairrunsizemax": "40",
         "crosshairrunsizemin": "20",
         "crosshairincspeedmin": "10",
         "crosshairincspeedmax": "25",
         "crosshairdecspeedmin": "2",
         "crosshairdecspeedmax": "12",
         "crosshairfirepercent": "0.15",
-        "spreadangle": "3.0",
+        "spreadangle": "9.0",
         "criminallevel": "4",
         "accuracy": "6",
         "burstmin": "3",
@@ -2342,21 +2342,21 @@
           "allow_autofire": "1",
           "skillrequirement": "8",
           "baselethality": "14",
-          "dmg": "1 Lethal Ranged_Combat DMG_BULLET",
+          "dmg": "2 Lethal Ranged_Combat DMG_BULLET",
           "attack_rate": "0.10",
-          "npc_attack_rate_min": "0.6",
+          "npc_attack_rate_min": "1.6",
           "npc_attack_rate_max": "2.2",
           "npc_attack_rate_base_range": "100",
-          "kickpitchmin": "-0.1",
-          "kickpitchmax": "-11.00",
+          "kickpitchmin": "-0.2",
+          "kickpitchmax": "-3.5",
           "kickyawmin": "-0.1",
-          "kickyawmax": "-5.5",
+          "kickyawmax": "-2.5",
           "kicktime": "0.02",
           "crosshairminsize": "10",
           "crosshairfiresize": "40",
-          "crosshairfiresizemin": "12",
-          "crosshairwalksizemax": "15",
-          "crosshairwalksizemin": "15",
+          "crosshairfiresizemin": "20",
+          "crosshairwalksizemax": "10",
+          "crosshairwalksizemin": "10",
           "crosshairrunsizemin": "20",
           "crosshairrunsizemax": "60",
           "crosshairincspeedmin": "12",
@@ -2499,19 +2499,19 @@
     {
       "id": "remington_m_700",
       "name": "Jaime Sue",
-      "nameRussian": "\"Джейми Сью\"",
+      "nameRussian": "Ремингтон M700",
       "index": 21,
       "edition": "base",
       "kind": "gun",
       "twoHand": true,
-      "capacity": 4,
+      "capacity": 1,
       "ammoType": "Remington_M_700Round",
       "reloadTime": 3.5,
-      "interval": 0.8,
+      "interval": 1.0,
       "automatic": false,
       "pellets": 1,
       "spread": 0.75,
-      "damage": 20.0,
+      "damage": 40.0,
       "sourceDefinition": "vdata/items/item_w_remington_m_700.txt",
       "sourceAttack": {
         "tag": "Primary",
@@ -2519,28 +2519,29 @@
         "ammo_type": "Remington_M_700Round",
         "ammo_cost": "1",
         "botch_table": "Bolt_Rifles",
-        "attack_rate": "0.8",
+        "attack_rate": "1",
         "range": "200",
         "skillrequirement": "4",
-        "baselethality": "10",
+        "baselethality": "20",
         "dmg": "3 Lethal Ranged_Combat DMG_BULLET",
         "kickpitchmin": "-0.75",
         "kickpitchmax": "-10.00",
         "kickyawmin": "-0.2",
         "kickyawmax": "-1.5",
         "kicktime": "0.02",
-        "crosshairminsize": "18",
+        "crosshairminsize": "8",
         "crosshairfiresize": "72",
-        "crosshairfiresizemin": "60",
-        "crosshairwalksizemin": "60",
-        "crosshairwalksizemax": "72",
-        "crosshairrunsizemin": "60",
+        "crosshairfiresizemin": "30",
+        "crosshairwalksizemin": "8",
+        "crosshairwalksizemax": "8",
+        "crosshairrunsizemin": "30",
         "crosshairrunsizemax": "72",
         "crosshairincspeedmin": "50",
-        "crosshairincspeedmax": "50",
-        "crosshairdecspeedmin": "25",
+        "crosshairincspeedmax": "60",
+        "crosshairdecspeedmin": "5",
         "crosshairdecspeedmax": "25",
         "crosshairfirepercent": "0.9",
+        "minorknockbackdist": "1500.0",
         "spreadangle": "3.0",
         "criminallevel": "3",
         "accuracy": "6"
@@ -2549,37 +2550,7 @@
       "ammoIndex": 21,
       "mechanism": "gun",
       "reach": 8192,
-      "secondary": [
-        {
-          "tag": "Secondary",
-          "type": "Zoom_Out_Loop",
-          "ammo_type": "Remington_M_700Round",
-          "ammo_cost": "1",
-          "botch_table": "Bolt_Rifles",
-          "attack_rate": "0.5",
-          "skillrequirement": "5",
-          "baselethality": "5",
-          "dmg": "15 Lethal Ranged_Combat DMG_BULLET",
-          "kickpitchmin": "-0.25",
-          "kickpitchmax": "-5.00",
-          "kickyawmin": "-0.0",
-          "kickyawmax": "-3.0",
-          "kicktime": "0.02",
-          "crosshairminsize": "0",
-          "crosshairfiresize": "90",
-          "crosshairfiresizemin": "20",
-          "crosshairwalksizemin": "0",
-          "crosshairwalksizemax": "50",
-          "crosshairrunsizemin": "50",
-          "crosshairrunsizemax": "80",
-          "crosshairincspeedmin": "90",
-          "crosshairincspeedmax": "90",
-          "crosshairdecspeedmin": "20",
-          "crosshairdecspeedmax": "80",
-          "crosshairfirepercent": "0.9",
-          "minorknockbackdist": "1500.0"
-        }
-      ],
+      "secondary": [],
       "mechanics": {
         "kind": "bolt",
         "grip": "longgun",
@@ -2662,8 +2633,8 @@
     },
     {
       "id": "crossbow",
-      "name": "Crossbow",
-      "nameRussian": "Арбалет",
+      "name": "Pyro Crossbow",
+      "nameRussian": "Огненный арбалет",
       "index": 22,
       "edition": "base",
       "kind": "gun",
@@ -2684,12 +2655,12 @@
         "ammo_cost": "1",
         "skillrequirement": "8",
         "baselethality": "16",
-        "dmg": "2 Lethal Ranged_Combat DMG_BULLET",
+        "dmg": "2 Aggravated Ranged_Combat DMG_BURN",
         "botch_table": "Crossbow",
         "attack_rate": "0.25",
-        "npc_attack_rate_min": "0.8",
-        "npc_attack_rate_max": "2.25",
-        "npc_attack_rate_base_range": "100",
+        "npc_attack_rate_min": "1.8",
+        "npc_attack_rate_max": "2.8",
+        "npc_attack_rate_base_range": "120",
         "range": "45",
         "kickpitchmin": "-2.00",
         "kickpitchmax": "-10.00",
@@ -2697,13 +2668,13 @@
         "kickyawmax": "-1.00",
         "kicktime": "0.05",
         "spreadangle": "3.0",
-        "criminallevel": "3",
+        "criminallevel": "1",
         "accuracy": "6",
-        "crosshairminsize": "0",
-        "crosshairfiresize": "40",
-        "crosshairfiresizemin": "40",
-        "crosshairwalksizemin": "20",
-        "crosshairwalksizemax": "45",
+        "crosshairminsize": "10",
+        "crosshairfiresize": "60",
+        "crosshairfiresizemin": "30",
+        "crosshairwalksizemin": "10",
+        "crosshairwalksizemax": "10",
         "crosshairrunsizemin": "30",
         "crosshairrunsizemax": "60",
         "crosshairincspeedmin": "50",
@@ -2712,7 +2683,7 @@
         "crosshairdecspeedmax": "90",
         "crosshairfirepercent": "0.7"
       },
-      "damageType": 2,
+      "damageType": 8,
       "ammoIndex": 22,
       "mechanism": "bolt",
       "reach": 8192,
@@ -2838,8 +2809,8 @@
       "edition": "base",
       "kind": "gun",
       "twoHand": true,
-      "capacity": 150,
-      "ammoType": "FlameThrowerRound",
+      "capacity": 250,
+      "ammoType": "MediumRound",
       "reloadTime": 3.5,
       "interval": 0.2,
       "automatic": true,
@@ -2850,7 +2821,7 @@
       "sourceAttack": {
         "tag": "Primary",
         "type": "Attack",
-        "ammo_type": "FlameThrowerRound",
+        "ammo_type": "MediumRound",
         "ammo_cost": "1",
         "skillrequirement": "1",
         "baselethality": "110",
@@ -2955,7 +2926,7 @@
     {
       "id": "avamp_blade",
       "name": "Restored combat knife",
-      "nameRussian": "Боевой нож",
+      "nameRussian": "Син-Гунто",
       "index": 24,
       "edition": "patch",
       "kind": "melee",
@@ -2967,20 +2938,20 @@
       "automatic": false,
       "pellets": 1,
       "spread": 0.0,
-      "damage": 18.0,
+      "damage": 22.0,
       "sourceDefinition": "vdata/items/item_w_avamp_blade.txt",
       "sourceAttack": {
         "tag": "Primary",
         "type": "Attack",
         "ammo_type": "None",
         "ammo_cost": "0",
-        "skillrequirement": "4",
-        "baselethality": "9",
-        "dmg": "2 Lethal Close_Combat_Melee DMG_SLASH",
         "botch_table": "Melee_Weapons",
         "attack_rate": "1.0",
         "range": "0",
-        "criminallevel": "3"
+        "criminallevel": "3",
+        "skillrequirement": "5",
+        "baselethality": "11",
+        "dmg": "2 Lethal Close_Combat_Melee DMG_SLASH"
       },
       "damageType": 4,
       "ammoIndex": 24,
@@ -2992,13 +2963,13 @@
           "type": "Secondary_Attack",
           "ammo_type": "None",
           "ammo_cost": "0",
-          "skillrequirement": "4",
-          "baselethality": "9",
-          "dmg": "2 Lethal Close_Combat_Melee DMG_SLASH",
           "botch_table": "Melee_Weapons",
           "attack_rate": "1.0",
           "range": "0",
-          "criminallevel": "3"
+          "criminallevel": "3",
+          "skillrequirement": "5",
+          "baselethality": "11",
+          "dmg": "2 Lethal Close_Combat_Melee DMG_SLASH"
         }
       ],
       "mechanics": {
@@ -3014,7 +2985,7 @@
         "models/weapons/arsenal/avamp_blade/weapon_grip_2.vmdl"
       ],
       "model": "models/weapons/arsenal/avamp_blade/weapon.vmdl",
-      "strikeCount": 9,
+      "strikeCount": 31,
       "sounds": {
         "fire": "VTMBVR.Weapon.avamp_blade.fire",
         "pickup": "VTMBVR.Weapon.avamp_blade.pickup"
@@ -3042,7 +3013,7 @@
         "type": "Attack",
         "ammo_type": "None",
         "ammo_cost": "0",
-        "skillrequirement": "10",
+        "skillrequirement": "4",
         "baselethality": "13",
         "dmg": "2 Aggravated Close_Combat_Melee DMG_SUPERCLAWBITE",
         "botch_table": "Melee_Weapons",
@@ -3102,7 +3073,7 @@
         "criminallevel": "3",
         "skillrequirement": "6",
         "baselethality": "16",
-        "dmg": "1 Aggravated Close_Combat_Brawl DMG_SUPERCLAWBITE"
+        "dmg": "2 Aggravated Close_Combat_Melee DMG_SUPERCLAWBITE"
       },
       "damageType": 4,
       "ammoIndex": 26,
@@ -3119,8 +3090,8 @@
           "range": "0",
           "criminallevel": "3",
           "skillrequirement": "6",
-          "baselethality": "20",
-          "dmg": "1 Aggravated Close_Combat_Brawl DMG_SUPERCLAWBITE"
+          "baselethality": "16",
+          "dmg": "2 Aggravated Close_Combat_Melee DMG_SUPERCLAWBITE"
         }
       ],
       "mechanics": {
@@ -3138,81 +3109,85 @@
       "model": "models/weapons/arsenal/sheriff_sword/weapon.vmdl",
       "strikeCount": 48,
       "sounds": {
-        "fire": "VTMBVR.Weapon.sheriff_sword.fire"
+        "fire": "VTMBVR.Weapon.sheriff_sword.fire",
+        "pickup": "VTMBVR.Weapon.sheriff_sword.pickup"
       }
     },
     {
       "id": "crossbow_flaming",
-      "name": "Pyro Crossbow",
-      "nameRussian": "Огненный арбалет",
+      "name": "Dragon's Breath",
+      "nameRussian": "Дыхание дракона",
       "index": 27,
       "edition": "patch",
       "kind": "gun",
       "twoHand": true,
-      "capacity": 1,
-      "ammoType": "CrossbowBolt",
-      "reloadTime": 2.5,
-      "interval": 0.25,
+      "capacity": 2,
+      "ammoType": "FlameThrowerRound",
+      "reloadTime": 1.0,
+      "interval": 0.5,
       "automatic": false,
-      "pellets": 1,
-      "spread": 0.75,
-      "damage": 32.0,
+      "pellets": 18,
+      "spread": 1.25,
+      "damage": 40.0,
       "sourceDefinition": "vdata/items/item_w_crossbow_flaming.txt",
       "sourceAttack": {
         "tag": "Primary",
         "type": "Attack",
-        "ammo_type": "CrossbowBolt",
+        "ammo_type": "FlameThrowerRound",
         "ammo_cost": "1",
-        "skillrequirement": "8",
-        "baselethality": "16",
-        "dmg": "2 Aggravated Ranged_Combat DMG_BURN",
-        "botch_table": "Crossbow",
-        "attack_rate": "0.25",
-        "npc_attack_rate_min": "1.8",
-        "npc_attack_rate_max": "2.8",
+        "ammo_fired": "18",
+        "skillrequirement": "6",
+        "baselethality": "20",
+        "dmg": "4 Aggravated Ranged_Combat DMG_BUCKSHOT",
+        "botch_table": "Shotguns",
+        "attack_rate": "0.5",
+        "npc_attack_rate_min": "2.0",
+        "npc_attack_rate_max": "3.0",
         "npc_attack_rate_base_range": "120",
-        "range": "45",
-        "kickpitchmin": "-2.00",
-        "kickpitchmax": "-10.00",
-        "kickyawmin": "0",
-        "kickyawmax": "-1.00",
-        "kicktime": "0.05",
-        "spreadangle": "3.0",
-        "criminallevel": "3",
-        "accuracy": "6",
-        "crosshairminsize": "0",
-        "crosshairfiresize": "40",
-        "crosshairfiresizemin": "40",
-        "crosshairwalksizemin": "20",
-        "crosshairwalksizemax": "45",
-        "crosshairrunsizemin": "30",
-        "crosshairrunsizemax": "60",
-        "crosshairincspeedmin": "50",
-        "crosshairincspeedmax": "60",
-        "crosshairdecspeedmin": "10",
-        "crosshairdecspeedmax": "90",
-        "crosshairfirepercent": "0.7"
+        "range": "20",
+        "kickpitchmin": "-2.5",
+        "kickpitchmax": "-27.00",
+        "kickyawmin": "-5.0",
+        "kickyawmax": "-3.0",
+        "kicktime": "1.5",
+        "crosshairminsize": "23",
+        "crosshairfiresize": "85",
+        "crosshairfiresizemin": "68",
+        "crosshairwalksizemin": "23",
+        "crosshairwalksizemax": "23",
+        "crosshairrunsizemin": "68",
+        "crosshairrunsizemax": "85",
+        "crosshairincspeedmin": "80",
+        "crosshairincspeedmax": "95",
+        "crosshairdecspeedmin": "8",
+        "crosshairdecspeedmax": "18",
+        "crosshairfirepercent": "0.9",
+        "majorknockbackdist": "105.0",
+        "minorknockbackdist": "250.0",
+        "spreadangle": "5.0",
+        "criminallevel": "5",
+        "accuracy": "1"
       },
-      "damageType": 8,
-      "ammoIndex": 22,
-      "mechanism": "bolt",
+      "damageType": 2,
+      "ammoIndex": 27,
+      "mechanism": "gun",
       "reach": 8192,
       "secondary": [],
       "mechanics": {
-        "kind": "crossbow",
+        "kind": "pump",
         "grip": "longgun",
         "parts": [
           {
-            "role": "cocking",
-            "model": "models/weapons/arsenal/crossbow_flaming/parts/cocking.vmdl",
-            "looseModel": "models/weapons/arsenal/crossbow_flaming/parts/cocking_loose.vmdl",
+            "role": "pump",
+            "model": "models/weapons/arsenal/crossbow_flaming/parts/pump.vmdl",
+            "looseModel": "models/weapons/arsenal/crossbow_flaming/parts/pump_loose.vmdl",
             "pivot": [
-              17.6397972,
-              1.39170327,
-              4.00880441
+              14.185485450000002,
+              -0.07361880499999995,
+              1.032470414
             ],
             "travel": [
-              -12.31270139,
+              -3.0,
               0.0,
               0.0
             ],
@@ -3222,79 +3197,36 @@
               0.0
             ],
             "tip": [
-              -0.11195106666666632,
-              -14.55497267,
-              1.1310193800000006
+              -2.218735891666668,
+              -0.6530901963833334,
+              0.6838522409999999
             ],
             "base": [
-              -0.04833193333332986,
-              14.089704596666666,
-              -3.6124605303333333
+              1.4647890106060615,
+              0.10230560768787879,
+              -0.660896331848485
             ],
             "minimum": [
-              -12.31270139,
-              -14.561286370000001,
-              -3.651262444
+              -3.2357797500000007,
+              -1.083041055,
+              -0.850003606
             ],
             "maximum": [
-              0.0,
-              14.09700953,
-              1.1749058100000003
+              3.235779749999999,
+              1.083041055,
+              0.850003606
             ],
             "visualOnly": false,
             "return": false,
-            "triangles": 6,
-            "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
-          },
-          {
-            "role": "loaded_bolt",
-            "model": "models/weapons/arsenal/crossbow_flaming/parts/loaded_bolt.vmdl",
-            "looseModel": "models/weapons/arsenal/crossbow_flaming/parts/loaded_bolt_loose.vmdl",
-            "pivot": [
-              9.027488165,
-              1.417418815,
-              3.7465009149999995
-            ],
-            "travel": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "rotation": [
-              0.0,
-              0.0,
-              0.0
-            ],
-            "tip": [
-              3.551132035,
-              -0.15639446499999998,
-              -0.4308567449999994
-            ],
-            "base": [
-              -3.508020849782609,
-              -0.017795527608695627,
-              0.31133759217391166
-            ],
-            "minimum": [
-              -3.5511320349999993,
-              -0.324939455,
-              -0.5500495649999997
-            ],
-            "maximum": [
-              3.551132035,
-              0.324939455,
-              0.5500495650000001
-            ],
-            "visualOnly": true,
-            "return": true,
-            "triangles": 84,
+            "triangles": 178,
             "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
           }
         ],
-        "caliberId": 0,
-        "ammoKind": "bolt",
+        "caliberId": 4,
+        "ammoKind": "round",
         "support": true
       },
+      "ammoModel": "models/weapons/arsenal/shared/shell_12g/cartridge_loose.vmdl",
       "gripModels": [
         "models/weapons/arsenal/crossbow_flaming/weapon.vmdl",
         "models/weapons/arsenal/crossbow_flaming/weapon_grip_1.vmdl",
@@ -3307,14 +3239,12 @@
         "empty": "VTMBVR.Weapon.crossbow_flaming.empty",
         "reload": "VTMBVR.Weapon.crossbow_flaming.reload",
         "pickup": "VTMBVR.Weapon.crossbow_flaming.pickup"
-      },
-      "projectileModel": "models/weapons/arsenal/crossbow_flaming/parts/loaded_bolt_loose.vmdl",
-      "ammoModel": "models/weapons/arsenal/crossbow_flaming/parts/loaded_bolt_loose.vmdl"
+      }
     },
     {
       "id": "rem_m_700_bach",
       "name": "SWAT M24 SWS",
-      "nameRussian": "Ремингтон M24 SWS",
+      "nameRussian": "Ремингтон M700P",
       "index": 28,
       "edition": "patch",
       "kind": "gun",
@@ -3338,7 +3268,7 @@
         "range": "200",
         "skillrequirement": "6",
         "baselethality": "25",
-        "dmg": "1 Lethal Ranged_Combat DMG_BULLET",
+        "dmg": "3 Lethal Ranged_Combat DMG_BULLET",
         "kickpitchmin": "-0.75",
         "kickpitchmax": "-10.00",
         "kickyawmin": "-0.2",
@@ -3352,8 +3282,8 @@
         "crosshairrunsizemin": "30",
         "crosshairrunsizemax": "72",
         "crosshairincspeedmin": "50",
-        "crosshairincspeedmax": "50",
-        "crosshairdecspeedmin": "25",
+        "crosshairincspeedmax": "60",
+        "crosshairdecspeedmin": "5",
         "crosshairdecspeedmax": "25",
         "crosshairfirepercent": "0.9",
         "spreadangle": "3.0",
@@ -3375,7 +3305,7 @@
           "attack_rate": "1",
           "skillrequirement": "6",
           "baselethality": "25",
-          "dmg": "1 Lethal Ranged_Combat DMG_BULLET",
+          "dmg": "3 Lethal Ranged_Combat DMG_BULLET",
           "kickpitchmin": "-0.75",
           "kickpitchmax": "-10.00",
           "kickyawmin": "-0.2",
@@ -3392,7 +3322,11 @@
           "crosshairincspeedmax": "90",
           "crosshairdecspeedmin": "20",
           "crosshairdecspeedmax": "80",
-          "crosshairfirepercent": "0.9"
+          "crosshairfirepercent": "0.9",
+          "spreadangle": "3.0",
+          "criminallevel": "3",
+          "accuracy": "6",
+          "minorknockbackdist": "1500.0"
         }
       ],
       "mechanics": {
@@ -3487,13 +3421,13 @@
       "ammoType": "FragGrenade",
       "reloadTime": 3.5,
       "interval": 3.5,
-      "automatic": true,
+      "automatic": false,
       "pellets": 1,
-      "spread": 0.0,
-      "damage": 36.0,
+      "spread": 0.75,
+      "damage": 65,
       "sourceDefinition": "vdata/items/item_w_grenade_frag.txt",
       "sourceAttack": {
-        "tag": "Primary",
+        "tag": "Throw",
         "type": "Attack",
         "ammo_type": "FragGrenade",
         "ammo_cost": "1",
@@ -3501,29 +3435,36 @@
         "attack_rate": "3.5",
         "range": "20",
         "criminallevel": "5",
-        "allow_autofire": "1",
+        "allow_autofire": "0",
         "accuracy": "6",
-        "lethality": "18",
-        "dmg": "1 Lethal Throwing DMG_BLAST"
+        "skillrequirement": "1",
+        "lethality": "100",
+        "dmg": "100 Aggravated Throwing DMG_BLAST",
+        "kickpitchmin": "0.0",
+        "kickpitchmax": "0.0",
+        "kickyawmin": "0.0",
+        "kickyawmax": "0.0",
+        "kicktime": "0.0",
+        "crosshairminsize": "1.0",
+        "crosshairfiresize": "1",
+        "crosshairwalksizemin": "1",
+        "crosshairwalksizemax": "1",
+        "crosshairrunsizemin": "1",
+        "crosshairrunsizemax": "1",
+        "crosshairincspeedmin": "0",
+        "crosshairincspeedmax": "0",
+        "crosshairdecspeedmin": "99",
+        "crosshairdecspeedmax": "99",
+        "crosshairfirepercent": "0.01",
+        "spreadangle": "3.0",
+        "majorknockbackdist": "100.0",
+        "minorknockbackdist": "1000.0"
       },
       "damageType": 2,
-      "ammoIndex": 27,
+      "ammoIndex": 28,
       "mechanism": "grenade",
       "reach": 8192,
       "secondary": [
-        {
-          "tag": "PrimaryMode2",
-          "type": "Attack",
-          "ammo_type": "FragGrenade",
-          "ammo_cost": "1",
-          "dmg": "10 Lethal Throwing",
-          "botch_table": "Pistols",
-          "attack_rate": "3.5",
-          "range": "20",
-          "criminallevel": "5",
-          "allow_autofire": "1",
-          "accuracy": "6"
-        },
         {
           "tag": "Secondary",
           "type": "Toggle_Primary_Mode",
@@ -3653,18 +3594,18 @@
     "knife": {
       "minimum": [
         -2.0419428183301602,
-        0.16180942959452446,
-        -11.139347909729116
+        0.16180942959452463,
+        -11.139347909729118
       ],
       "maximum": [
-        0.4073760693552035,
-        0.8565610161828612,
-        3.330968803151064
+        0.40737606935520354,
+        0.8565610161828614,
+        3.3309688031510643
       ],
       "muzzle": [
         0.6073760693552035,
-        0.3567377614761531,
-        2.417434936625491
+        0.35673776147615327,
+        2.4174349366254915
       ],
       "bladeBase": [
         0.0,
@@ -3673,54 +3614,54 @@
       ],
       "bladeTip": [
         -0.8172833744874783,
-        0.5091852228886928,
-        3.330968803151064
+        0.5091852228886931,
+        3.3309688031510643
       ],
       "strikePoints": [
         [
-          -0.8328491676629078,
-          0.5100993154528797,
-          3.330968803151064
+          -0.832849167662908,
+          0.5100993154528795,
+          3.3309688031510643
         ],
         [
-          0.17150625293662342,
-          0.3423274351164922,
-          2.4720745582969967
+          0.17150625293662336,
+          0.3423274351164921,
+          2.472074558296997
         ],
         [
           -1.3680291864373721,
           0.5118436801526273,
-          2.126971131519941
+          2.1269711315199413
         ],
         [
-          -0.6269389850781233,
-          0.3416176377551302,
+          -0.6269389850781234,
+          0.34161763775513004,
           2.1359613368484194
         ],
         [
-          -0.9567045546837859,
-          0.8262682714321639,
+          -0.956704554683786,
+          0.8262682714321637,
           2.6148826369796367
         ],
         [
-          -0.2363391747653379,
-          0.8236128506829131,
-          2.6235967815798324
+          -0.23633917476533797,
+          0.823612850682913,
+          2.623596781579833
         ],
         [
           -1.1306167466608723,
-          0.22781972209259638,
+          0.22781972209259627,
           2.6131020469684003
         ],
         [
           -0.9499834606204735,
-          0.7993217823252171,
-          2.1319954084800687
+          0.799321782325217,
+          2.131995408480069
         ],
         [
-          -0.23875792518253694,
-          0.1918731348271346,
-          2.6237293537332818
+          -0.23875792518253702,
+          0.19187313482713442,
+          2.623729353733282
         ]
       ],
       "headCollision": null,
@@ -3730,17 +3671,17 @@
     "baseball_bat": {
       "minimum": [
         -1.3800475142253328,
-        -1.1958045718550632,
+        -1.195804571855063,
         -5.496779901889463
       ],
       "maximum": [
         1.2900096083783732,
-        1.4742788554892086,
+        1.4742788554892092,
         34.11487830885913
       ],
       "muzzle": [
         1.4900096083783732,
-        0.1585490778213854,
+        0.15854907782138555,
         -4.886743023144197
       ],
       "bladeBase": [
@@ -3750,214 +3691,214 @@
       ],
       "bladeTip": [
         -0.045018952923479794,
-        0.1392371418170727,
+        0.13923714181707314,
         34.11487830885913
       ],
       "strikePoints": [
         [
           -0.0449763060486076,
-          0.13934515287663485,
+          0.13934515287663543,
           34.11487830885913
         ],
         [
           0.2414131967719205,
-          0.6561319399924506,
-          6.546823205769291
+          0.6561319399924508,
+          6.546823205769292
         ],
         [
           -0.6511770710395574,
-          -0.9633698719313702,
-          18.05722869021066
+          -0.9633698719313701,
+          18.057228690210664
         ],
         [
           0.5612449204195966,
-          1.2383384954220449,
-          18.057011160159675
+          1.2383384954220453,
+          18.05701116015968
         ],
         [
           -1.1458322461480663,
-          0.7436444727009277,
+          0.743644472700928,
           18.057062119277628
         ],
         [
           1.0558488379374846,
-          -0.4687650981711445,
+          -0.4687650981711443,
           18.057172843109072
         ],
         [
           -0.6891673001364094,
-          -1.030434575049156,
+          -1.0304345750491557,
           33.09039020441214
         ],
         [
           -0.07204632984459712,
-          1.4742788554892086,
+          1.4742788554892092,
           33.09010483981512
         ],
         [
           1.1246666367977742,
-          -0.5049706736205376,
-          33.0903565893096
+          -0.504970673620537,
+          33.09035658930961
         ],
         [
           -1.3800475142253328,
-          0.11225682244516448,
+          0.11225682244516505,
           33.09032298429016
         ],
         [
           1.0976197906781975,
-          0.8301372192929959,
+          0.8301372192929964,
           33.09020629205873
         ],
         [
           -0.3313667416996986,
-          -0.3839011443316489,
-          6.547009510281782
+          -0.3839011443316488,
+          6.547009510281783
         ],
         [
           -0.5508500234224175,
-          0.9757535834870853,
-          33.709932412214876
+          0.9757535834870859,
+          33.70993241221488
         ],
         [
           0.46076052383809174,
-          -0.6972050898626686,
+          -0.6972050898626683,
           33.71012477717253
         ],
         [
           0.9323022205816656,
-          0.15908599690067737,
+          0.15908599690067782,
           33.71002386564461
         ],
         [
           0.42651496112741394,
-          0.9954991573761978,
-          33.709921776593056
+          0.9954991573761984,
+          33.70992177659306
         ],
         [
           -0.8814911982852149,
-          -0.3665122290360252,
-          33.71003769431872
+          -0.36651222903602465,
+          33.71003769431873
         ],
         [
           0.4750817075177934,
-          -0.15025231939944858,
-          6.546994751100344
+          -0.15025231939944847,
+          6.546994751100345
         ],
         [
           -0.5650266110857911,
-          0.4224792857612441,
+          0.4224792857612442,
           6.546939857614698
         ],
         [
           1.2900096083783732,
-          0.16620629463577663,
-          33.090309410673164
+          0.16620629463577707,
+          33.09030941067317
         ],
         [
           -0.017998034809238894,
-          -1.1958045718550632,
+          -1.195804571855063,
           33.0904291791252
         ],
         [
           0.599123119205813,
-          1.308908465513224,
+          1.3089084655132246,
           33.090147589665676
         ],
         [
           -1.1876659803735712,
-          -0.5516662664909452,
-          33.09032756946189
+          -0.5516662664909446,
+          33.0903275694619
         ],
         [
           -0.7358892768792724,
-          1.2818703121958348,
+          1.2818703121958355,
           33.0900971087109
         ],
         [
           0.6458450084400749,
-          -1.0033963742188776,
+          -1.0033963742188774,
           33.09044069457399
         ],
         [
           -1.2146706505972673,
-          0.7833064095162077,
+          0.7833064095162082,
           33.09015721150228
         ],
         [
           -0.6952072130276261,
-          1.2128627952192055,
-          18.057022797200947
+          1.2128627952192057,
+          18.05702279720095
         ],
         [
           0.6052256828480476,
-          -0.93798001282271,
+          -0.9379800128227099,
           18.057212428708148
         ],
         [
           1.211503859861283,
-          0.1628917902296646,
+          0.16289179022966485,
           18.057102229204656
         ],
         [
           -1.1203905072747646,
-          -0.5127597914253764,
+          -0.5127597914253762,
           18.057235506360783
         ],
         [
           1.030458085422966,
-          0.7877288555990093,
-          18.05700057807915
+          0.7877288555990096,
+          18.057000578079155
         ],
         [
           -0.019557699959838516,
-          -1.1190774809198325,
-          18.057282455484074
+          -1.1190774809198323,
+          18.057282455484078
         ],
         [
           -0.07042565526127868,
-          1.3939569324842334,
+          1.3939569324842338,
           18.056952613005333
         ],
         [
           -1.3014394938331566,
-          0.11207425610164219,
-          18.057139535456432
+          0.11207425610164244,
+          18.057139535456436
         ],
         [
           -1.0223489787834614,
-          0.11955974846904863,
-          33.70993769381936
+          0.1195597484690491,
+          33.70993769381937
         ],
         [
           -0.06482785343207688,
-          1.1165862605921875,
+          1.1165862605921881,
           33.709901167698774
         ],
         [
           -0.025263094125251226,
-          -0.8380248271428179,
-          33.71005376146027
+          -0.8380248271428176,
+          33.71005376146028
         ],
         [
           0.8112505293792577,
-          -0.3322183074077438,
-          33.710041517326175
+          -0.33221830740774344,
+          33.71004151732618
         ],
         [
           -0.5165224531590044,
-          -0.7169875223820451,
+          -0.7169875223820446,
           33.71002762906335
         ],
         [
           0.7914851900286068,
-          0.6450233441087947,
+          0.6450233441087952,
           33.70990786061132
         ],
         [
           -0.9012939354447145,
-          0.6108669614159682,
-          33.70991625624239
+          0.6108669614159687,
+          33.709916256242394
         ]
       ],
       "headCollision": null,
@@ -3966,19 +3907,19 @@
     },
     "baton": {
       "minimum": [
-        -0.9032789146213802,
-        -0.8918300741527357,
-        -2.9913082516275633
+        -0.9032789146213805,
+        -0.8918300741527353,
+        -2.991308251627563
       ],
       "maximum": [
-        1.1622488980006287,
+        1.1622488980006285,
         1.1736759031829755,
-        14.764616249931489
+        14.764616249931487
       ],
       "muzzle": [
-        1.3622488980006286,
-        0.2703263376551476,
-        2.316184290438132
+        1.3622488980006284,
+        0.2703263376551461,
+        2.3161842904381316
       ],
       "bladeBase": [
         0.0,
@@ -3986,220 +3927,220 @@
         2.0
       ],
       "bladeTip": [
-        0.12948499168962424,
-        0.1409229145151199,
-        14.764616249931489
+        0.12948499168962396,
+        0.14092291451512012,
+        14.764616249931487
       ],
       "strikePoints": [
         [
-          -0.008689880698799063,
-          0.8072819529140288,
-          14.764616249931489
+          -0.00868988069879786,
+          0.8072819529140273,
+          14.764616249931487
         ],
         [
-          0.278773389715945,
-          -0.5794056981804149,
+          0.2787733897159452,
+          -0.579405698180415,
           2.016109774165217
         ],
         [
-          0.3364552305570449,
-          -0.8580957921588164,
-          11.413004800469468
+          0.33645523055704585,
+          -0.8580957921588173,
+          11.413004800469466
         ],
         [
-          -0.07383614272840386,
-          1.122083694785142,
-          11.414286908744698
+          -0.07383614272840293,
+          1.1220836947851407,
+          11.414286908744696
         ],
         [
-          -0.06794418796408548,
-          1.0935379166952466,
-          2.31672714204875
+          -0.06794418796408534,
+          1.0935379166952461,
+          2.3167271420487494
         ],
         [
-          0.3156212869002528,
-          -0.7574837033246649,
-          14.367803307362156
+          0.315621286900254,
+          -0.7574837033246661,
+          14.367803307362154
         ],
         [
-          -0.8587241690947708,
-          -0.07319373390081128,
-          11.41356450710354
+          -0.8587241690947698,
+          -0.07319373390081241,
+          11.413564507103539
         ],
         [
-          1.1213384506448365,
-          0.3371921475111648,
-          11.413627670864772
+          1.1213384506448374,
+          0.3371921475111636,
+          11.41362767086477
         ],
         [
-          -0.8258274656151929,
-          -0.06044471408387149,
-          2.3161940260117757
+          -0.8258274656151928,
+          -0.06044471408387171,
+          2.3161940260117753
         ],
         [
-          1.0860850500444426,
-          0.33576806665853,
-          2.316184290438132
+          1.0860850500444428,
+          0.3357680666585297,
+          2.3161842904381316
         ],
         [
-          -0.7560134831613795,
-          -0.0538041478687034,
-          14.368327460580058
+          -0.7560134831613783,
+          -0.05380414786870476,
+          14.368327460580057
         ],
         [
-          1.0193496069805983,
-          0.3141819686253385,
-          14.368397254034587
+          1.0193496069805994,
+          0.3141819686253371,
+          14.368397254034585
         ],
         [
-          -0.09403784434603506,
-          -0.540966170138072,
-          2.6510652470361564
+          -0.09403784434603485,
+          -0.5409661701380721,
+          2.651065247036156
         ],
         [
-          0.6055718436670038,
-          -0.39599633298962594,
+          0.605571843667004,
+          -0.3959963329896261,
           2.651052110862252
         ],
         [
-          0.13178573646273337,
-          0.12992337597736817,
-          14.764142626888644
+          0.13178573646273456,
+          0.12992337597736672,
+          14.764142626888642
         ],
         [
-          0.41620300437903196,
-          0.9909140153394643,
-          14.368818731899069
+          0.4162030043790331,
+          0.9909140153394627,
+          14.368818731899067
         ],
         [
-          -0.5250848672584613,
-          0.34704980793803863,
-          14.764355682066594
+          -0.52508486725846,
+          0.34704980793803714,
+          14.764355682066592
         ],
         [
-          0.5920379225090987,
-          -0.386484908606496,
-          14.763718739184018
+          0.5920379225090999,
+          -0.38648490860649726,
+          14.763718739184016
         ],
         [
-          -0.38474723592484267,
-          -0.3303464841547715,
-          14.763884839004264
+          -0.38474723592484145,
+          -0.3303464841547728,
+          14.763884839004263
         ],
         [
-          -0.47140640229503844,
-          0.806930322456905,
-          14.368882113776484
+          -0.4714064022950372,
+          0.8069303224569034,
+          14.368882113776483
         ],
         [
-          0.6481759218915537,
-          0.5901658301233156,
-          14.764304749437974
+          0.6481759218915548,
+          0.590165830123314,
+          14.764304749437972
         ],
         [
-          -0.34518550838608864,
-          0.6707715967408675,
-          2.6518935511349815
+          -0.3451855083860884,
+          0.6707715967408672,
+          2.651893551134981
         ],
         [
-          0.3544242443704235,
-          0.8157414352857497,
+          0.35442424437042375,
+          0.8157414352857492,
           2.651879938824194
         ],
         [
-          0.6768724660708647,
-          0.6251552609634838,
+          0.6768724660708649,
+          0.6251552609634836,
           2.0168367462689973
         ],
         [
-          0.8255360812909018,
-          -0.09207915595893543,
-          2.0164186413820335
+          0.825536081290902,
+          -0.09207915595893558,
+          2.016418641382033
         ],
         [
-          -0.5653899594969214,
-          0.3677611049360528,
-          2.016844856345229
+          -0.5653899594969213,
+          0.3677611049360525,
+          2.0168448563452284
         ],
         [
-          -0.4167299721803996,
-          -0.349475770001913,
-          2.016426670986578
+          -0.41672997218039937,
+          -0.3494757700019131,
+          2.0164266709865775
         ],
         [
-          0.8040806035745357,
-          -0.6228496639231496,
-          11.41302228588046
+          0.8040806035745366,
+          -0.6228496639231506,
+          11.413022285880459
         ],
         [
-          -0.5414646281977921,
-          0.8868513582131528,
-          11.414170153032725
+          -0.5414646281977912,
+          0.8868513582131515,
+          11.414170153032723
         ],
         [
-          -0.8287403236863673,
-          0.4493730884101813,
-          11.413976446972235
+          -0.8287403236863664,
+          0.44937308841018003,
+          11.413976446972233
         ],
         [
-          1.0913594115150078,
-          -0.18538518578385577,
+          1.0913594115150087,
+          -0.1853851857838568,
           11.413315262241927
         ],
         [
-          -0.18601728995311692,
-          -0.8280687603646639,
-          11.413041595074771
+          -0.18601728995311598,
+          -0.8280687603646649,
+          11.41304159507477
         ],
         [
-          -0.6235255584995706,
-          -0.5406957610601176,
-          11.413335168239739
+          -0.6235255584995695,
+          -0.5406957610601186,
+          11.413335168239737
         ],
         [
-          0.4486315233588473,
-          1.0920670865916933,
-          11.414150576090757
+          0.44863152335884826,
+          1.092067086591692,
+          11.414150576090755
         ],
         [
-          0.8861446947755452,
-          0.8046835596584919,
-          11.413957534368123
+          0.8861446947755462,
+          0.8046835596584907,
+          11.413957534368121
         ],
         [
-          0.9924225803256936,
-          -0.1543451926660529,
-          14.368059746382952
+          0.9924225803256949,
+          -0.15434519266605423,
+          14.36805974638295
         ],
         [
-          -0.15278041777139192,
-          -0.7305871390089845,
-          14.367892605807794
+          -0.15278041777139076,
+          -0.7305871390089855,
+          14.367892605807793
         ],
         [
-          -0.05228685690771091,
-          1.0178582434016494,
+          -0.05228685690770974,
+          1.0178582434016479,
           14.368921146307612
         ],
         [
-          0.7348290809526175,
-          -0.5466036437795347,
-          14.367831111378404
+          0.7348290809526186,
+          -0.5466036437795361,
+          14.367831111378402
         ],
         [
-          -0.7289998047734492,
-          0.4146716632875229,
-          14.368655465559332
+          -0.728999804773448,
+          0.4146716632875214,
+          14.36865546555933
         ],
         [
-          0.8084003290870311,
-          0.7333044554200563,
-          14.368618801433502
+          0.8084003290870323,
+          0.7333044554200547,
+          14.3686188014335
         ],
         [
-          -0.5450643238474946,
-          -0.4729307702837205,
-          14.368105485883044
+          -0.5450643238474935,
+          -0.4729307702837219,
+          14.368105485883042
         ]
       ],
       "headCollision": null,
@@ -4208,19 +4149,19 @@
     },
     "tire_iron": {
       "minimum": [
-        -4.149405983751343,
-        -0.7102874351339176,
-        -4.051985450068101
+        -4.149405983751342,
+        -0.7102874351339181,
+        -4.0519854500681
       ],
       "maximum": [
-        1.3592029419416374,
-        1.3252425359242717,
+        1.359202941941639,
+        1.3252425359242708,
         16.062689662783704
       ],
       "muzzle": [
-        1.5592029419416373,
-        0.46134908294431165,
-        14.985444039301107
+        1.5592029419416389,
+        0.46134908294431076,
+        14.985444039301104
       ],
       "bladeBase": [
         0.0,
@@ -4228,180 +4169,180 @@
         2.0
       ],
       "bladeTip": [
-        -1.395101520904853,
-        0.30747755039517705,
+        -1.3951015209048516,
+        0.3074775503951763,
         16.062689662783704
       ],
       "strikePoints": [
         [
-          0.44038404274640536,
-          0.49442203586127403,
+          0.4403840427464071,
+          0.49442203586127303,
           16.062689662783704
         ],
         [
           -2.6464258101336116,
-          -0.16617483659872467,
-          3.1071367505126215
+          -0.16617483659872492,
+          3.107136750512621
         ],
         [
-          -4.149405983751343,
-          -0.4828467244875475,
-          10.45384735294827
+          -4.149405983751342,
+          -0.4828467244875482,
+          10.453847352948268
         ],
         [
-          -0.481664150112274,
-          0.29776974818242047,
-          14.00234270423329
+          -0.48166415011227326,
+          0.2977697481824197,
+          14.002342704233289
         ],
         [
-          -3.597950757103329,
-          -0.3651572263076003,
-          11.997166880697694
+          -3.597950757103328,
+          -0.365157226307601,
+          11.997166880697693
         ],
         [
-          1.3540263546396036,
-          0.6881400251578962,
-          14.871677029950547
+          1.3540263546396052,
+          0.6881400251578953,
+          14.871677029950545
         ],
         [
-          -0.8410620842188792,
-          0.22180997351717593,
+          -0.8410620842188784,
+          0.22180997351717502,
           15.035316745338125
         ],
         [
-          -3.4700073136601635,
-          -0.3383217765673506,
+          -3.4700073136601626,
+          -0.3383217765673513,
           11.018797978146436
         ],
         [
-          0.8887727480439457,
-          1.3252425359242717,
+          0.8887727480439465,
+          1.3252425359242708,
           15.282970757725193
         ],
         [
-          -0.37584394950190164,
-          -0.4152812393622047,
-          14.62411606262553
+          -0.3758439495019009,
+          -0.4152812393622055,
+          14.624116062625529
         ],
         [
-          0.905605053595699,
-          -0.14266686008118062,
-          15.65149188001356
+          0.9056050535957006,
+          -0.14266686008118148,
+          15.651491880013559
         ],
         [
-          -0.6750187679070796,
-          0.992711847598968,
+          -0.6750187679070779,
+          0.9927118475989672,
           14.623594179320754
         ],
         [
-          0.07769997329869605,
-          -0.038138926285400804,
-          13.958235287860909
+          0.07769997329869675,
+          -0.03813892628540163,
+          13.958235287860907
         ],
         [
-          -0.10713577410577002,
-          0.8320169364018254,
-          13.957917680359696
+          -0.10713577410576931,
+          0.8320169364018244,
+          13.957917680359694
         ],
         [
           -2.0415172340905086,
-          -0.03757420793216279,
-          3.2397946785187774
+          -0.03757420793216303,
+          3.239794678518777
         ],
         [
-          -3.2102567411762464,
-          -0.2828770917647203,
-          11.586959674618432
+          -3.2102567411762455,
+          -0.2828770917647211,
+          11.58695967461843
         ],
         [
-          -3.9816433503634707,
-          -0.4469273000244683,
-          11.241206212248699
+          -3.98164335036347,
+          -0.446927300024469,
+          11.241206212248697
         ],
         [
-          -3.596418919685467,
-          -0.36539267567465455,
+          -3.5964189196854663,
+          -0.3653926756746552,
           10.424320067369823
         ],
         [
-          -0.8230370436616833,
-          0.2253762438359328,
-          14.447388413624866
+          -0.8230370436616825,
+          0.22537624383593197,
+          14.447388413624864
         ],
         [
-          -3.5613922153658657,
-          -0.6375903787215468,
-          11.582262566358596
+          -3.561392215365865,
+          -0.6375903787215474,
+          11.582262566358594
         ],
         [
-          -3.675288661291622,
-          -0.10172366213915425,
-          11.582063054012288
+          -3.675288661291621,
+          -0.10172366213915503,
+          11.582063054012286
         ],
         [
-          -0.33816489814812717,
-          -0.12233886565228023,
+          -0.33816489814812645,
+          -0.12233886565228108,
           14.22144360233359
         ],
         [
-          -0.5214711165750562,
-          0.7399715573865656,
+          -0.5214711165750546,
+          0.7399715573865647,
           14.221149654302636
         ],
         [
-          -3.8516099402754342,
-          -0.6996104723803558,
-          10.74477288629139
+          -3.851609940275434,
+          -0.6996104723803565,
+          10.744772886291388
         ],
         [
-          -3.965452803069089,
-          -0.1636611722732592,
-          10.744584799000943
+          -3.965452803069088,
+          -0.1636611722732599,
+          10.744584799000942
         ],
         [
-          1.187984305653216,
-          -0.08276289195784094,
-          15.283400348275359
+          1.1879843056532176,
+          -0.08276289195784181,
+          15.283400348275357
         ],
         [
-          1.1742908050520824,
-          1.104768526882499,
-          14.985266440149589
+          1.1742908050520842,
+          1.1047685268824978,
+          14.985266440149587
         ],
         [
-          0.4351713606548529,
-          0.9480153968376435,
-          15.94883988821537
+          0.43517136065485457,
+          0.9480153968376422,
+          15.948839888215367
         ],
         [
-          0.6064294996731914,
-          1.2653270202265097,
-          15.65096753711216
+          0.606429499673193,
+          1.2653270202265086,
+          15.650967537112159
         ],
         [
-          0.07252481989306656,
-          0.41544193213256364,
-          13.844291387346274
+          0.07252481989306814,
+          0.41544193213256286,
+          13.844291387346273
         ],
         [
-          1.3592029419416374,
-          0.23455814073072706,
-          14.985621638452624
+          1.359202941941639,
+          0.23455814073072617,
+          14.985621638452622
         ],
         [
-          0.6201202367485026,
-          0.0777926697649403,
-          15.949102793763794
+          0.6201202367485042,
+          0.07779266976493934,
+          15.949102793763792
         ],
         [
-          -0.6613252673059468,
-          -0.1948195712413718,
+          -0.6613252673059451,
+          -0.1948195712413727,
           14.921728087446528
         ],
         [
-          -0.8463276115627995,
-          0.6753203749123315,
-          14.921453774664794
+          -0.8463276115627987,
+          0.6753203749123305,
+          14.921453774664792
         ]
       ],
       "headCollision": null,
@@ -4410,270 +4351,270 @@
     },
     "fireaxe": {
       "minimum": [
-        -5.5735037712712625,
-        -1.0613366271870468,
-        -5.339492104735256
+        -5.573503771271261,
+        -1.0613366271870475,
+        -5.339492104735257
       ],
       "maximum": [
-        6.560696699754334,
-        0.4685616459624602,
+        6.5606966997543354,
+        0.4685616459624599,
         36.15616139910624
       ],
       "muzzle": [
-        6.760696699754334,
-        -0.7301031481101505,
-        32.52446476039081
+        6.760696699754336,
+        -0.7301031481101472,
+        32.52446476039082
       ],
       "bladeBase": [
         0.0,
         0.0,
-        5.034421271225118
+        5.034421271225117
       ],
       "bladeTip": [
-        0.4935964642415356,
-        -0.2963874906122933,
+        0.49359646424153736,
+        -0.29638749061229375,
         36.15616139910624
       ],
       "strikePoints": [
         [
-          5.749144400595978,
-          -0.685782189733534,
+          5.749144400595981,
+          -0.6857821897335309,
           36.15616139910624
         ],
         [
-          -5.5735037712712625,
-          0.0401735575715239,
+          -5.573503771271261,
+          0.04017355757152671,
           33.29955819390256
         ],
         [
-          0.7461918558364474,
-          -0.36537192629632703,
-          28.49042145357946
+          0.746191855836449,
+          -0.36537192629632437,
+          28.490421453579465
         ],
         [
-          6.293704178430014,
-          -0.7209932207780023,
-          29.504291668403607
+          6.293704178430016,
+          -0.7209932207779991,
+          29.50429166840361
         ],
         [
-          0.30352548658895007,
-          -0.7149189290711332,
-          34.86057856830759
+          0.30352548658895195,
+          -0.7149189290711302,
+          34.860578568307595
         ],
         [
-          -1.748952654959466,
-          -0.20518777914460484,
-          31.605408093546245
+          -1.7489526549594643,
+          -0.20518777914460223,
+          31.60540809354625
         ],
         [
-          2.645117638535826,
-          -0.08554901289562392,
-          31.31007593965398
+          2.6451176385358273,
+          -0.08554901289562092,
+          31.310075939653984
         ],
         [
-          -2.6661749124055745,
-          0.30169694372819605,
-          34.76390076543436
+          -2.6661749124055723,
+          0.30169694372819944,
+          34.763900765434364
         ],
         [
-          3.3564858034408704,
-          -0.905381952272683,
-          35.13693610521825
+          3.3564858034408727,
+          -0.9053819522726801,
+          35.136936105218254
         ],
         [
-          -1.7049974961540666,
-          -0.2081879819222869,
-          28.44177430623065
+          -1.704997496154065,
+          -0.20818798192228422,
+          28.441774306230652
         ],
         [
-          6.506891107679048,
-          -0.7344760630559951,
-          33.89014581736173
+          6.506891107679051,
+          -0.7344760630559922,
+          33.890145817361734
         ],
         [
-          0.4108881239628651,
-          -0.7975630177889463,
-          31.21109550821515
+          0.41088812396286684,
+          -0.7975630177889429,
+          31.211095508215152
         ],
         [
-          -0.4911976842260972,
-          0.4563506182668288,
-          30.32146039998265
+          -0.49119768422609555,
+          0.45635061826683215,
+          30.321460399982655
         ],
         [
-          -3.901832244783795,
-          -0.47589363768221904,
-          33.30798705996131
+          -3.9018322447837934,
+          -0.4758936376822153,
+          33.30798705996132
         ],
         [
-          6.560696699754334,
-          -0.7380575849893004,
-          31.163389157809704
+          6.5606966997543354,
+          -0.7380575849892971,
+          31.163389157809707
         ],
         [
-          -1.289995926132677,
-          -0.6126773048343905,
+          -1.289995926132675,
+          -0.6126773048343866,
           35.037995195497004
         ],
         [
-          4.765259006266041,
-          -1.0244414391730774,
-          29.743231977875713
+          4.765259006266043,
+          -1.024441439173075,
+          29.743231977875716
         ],
         [
-          -2.630573024853303,
-          0.2993359319887912,
+          -2.6305730248533012,
+          0.29933593198879443,
           32.96163600562941
         ],
         [
-          -4.351056405743067,
-          0.3284451950841109,
-          34.426364664456486
+          -4.351056405743066,
+          0.3284451950841143,
+          34.42636466445649
         ],
         [
-          -1.8268544062672176,
-          -0.6542107127333231,
-          30.296587706168648
+          -1.8268544062672158,
+          -0.6542107127333205,
+          30.29658770616865
         ],
         [
-          -0.536904791584882,
-          -0.8302220767621292,
-          28.46564348375228
+          -0.5369047915848805,
+          -0.8302220767621261,
+          28.465643483752284
         ],
         [
-          -0.5860638726070486,
-          -1.0221973302796452,
-          30.321630791202068
+          -0.586063872607047,
+          -1.0221973302796428,
+          30.32163079120207
         ],
         [
-          4.701494020930986,
-          -0.21718568529387833,
+          4.701494020930988,
+          -0.21718568529387533,
           35.56659070906249
         ],
         [
-          -0.5556081704661587,
-          0.2581729918525885,
-          31.628369158678556
+          -0.555608170466157,
+          0.2581729918525915,
+          31.62836915867856
         ],
         [
-          3.442916970107855,
-          -0.9111526282499105,
-          30.764339682126508
+          3.4429169701078566,
+          -0.9111526282499081,
+          30.76433968212651
         ],
         [
-          1.7323391496206193,
-          -0.8763824642973195,
-          31.569641540386908
+          1.732339149620621,
+          -0.8763824642973169,
+          31.56964154038691
         ],
         [
-          6.3720185276372705,
-          -0.725730233164306,
-          35.094295248354996
+          6.372018527637272,
+          -0.7257302331643022,
+          35.094295248355
         ],
         [
-          5.589467353967655,
-          -0.9913279903239036,
-          28.586646870645744
+          5.589467353967656,
+          -0.9913279903239014,
+          28.586646870645747
         ],
         [
-          1.0205934745488443,
-          0.06511975175443467,
-          31.65973281390403
+          1.020593474548846,
+          0.06511975175443771,
+          31.659732813904032
         ],
         [
-          2.5721403016586537,
-          -0.08069706152116674,
-          35.002160556506254
+          2.5721403016586555,
+          -0.08069706152116378,
+          35.00216055650626
         ],
         [
-          -0.6183466180535125,
-          0.26237393879085874,
-          34.80444840444671
+          -0.6183466180535105,
+          0.2623739387908617,
+          34.80444840444672
         ],
         [
-          -0.46702535834935616,
-          0.25950364490939926,
-          28.465569278976336
+          -0.4670253583493546,
+          0.2595036449094019,
+          28.46556927897634
         ],
         [
-          -0.6245812406996729,
-          -0.8172551105027133,
-          31.628441877890413
+          -0.6245812406996712,
+          -0.8172551105027106,
+          31.628441877890417
         ],
         [
-          0.7610124726178864,
-          -0.3662340886966076,
-          30.34732151224689
+          0.7610124726178881,
+          -0.3662340886966051,
+          30.347321512246893
         ],
         [
-          0.9578571230511221,
-          0.0693131877388117,
+          0.957857123051124,
+          0.06931318773881465,
           34.835813506040026
         ],
         [
-          -4.636042203426473,
-          0.2993826828364189,
+          -4.636042203426471,
+          0.2993826828364221,
           33.45120404125912
         ],
         [
-          -3.9267473150783747,
-          -0.474169565319091,
-          34.568059123365316
+          -3.9267473150783725,
+          -0.4741695653190872,
+          34.56805912336532
         ],
         [
-          -1.768871249832149,
-          0.24988162109427586,
-          30.296479233444984
+          -1.7688712498321473,
+          0.24988162109427878,
+          30.296479233444987
         ],
         [
-          -2.687709671896049,
-          -0.5928983148940162,
-          32.961756587792706
+          -2.687709671896047,
+          -0.5928983148940136,
+          32.96175658779271
         ],
         [
-          -2.7233798572340056,
-          -0.5904787269566799,
-          34.76391729481534
+          -2.7233798572340038,
+          -0.590478726956676,
+          34.76391729481535
         ],
         [
-          -5.025510391636197,
-          -0.24918643059152334,
+          -5.025510391636195,
+          -0.24918643059152046,
           33.977190856826375
         ],
         [
-          -2.4798044341489907,
-          -0.6062565095677351,
-          31.59143021408718
+          -2.479804434148989,
+          -0.6062565095677325,
+          31.591430214087183
         ],
         [
-          -2.4225972324920053,
-          0.2859163211869827,
-          31.591415896384632
+          -2.4225972324920035,
+          0.28591632118698573,
+          31.59141589638464
         ],
         [
-          4.650300120405122,
-          -1.016793269962882,
-          35.56662019372322
+          4.650300120405124,
+          -1.0167932699628792,
+          35.566620193723224
         ],
         [
-          4.816585351446694,
-          -0.2248777193921024,
-          29.74317819578675
+          4.816585351446696,
+          -0.2248777193920996,
+          29.743178195786754
         ],
         [
-          2.59379102602512,
-          -0.8851085261802865,
-          31.310128695135223
+          2.5937910260251216,
+          -0.8851085261802839,
+          31.310128695135226
         ],
         [
-          2.520900135946268,
-          -0.88021340494046,
-          35.00217744049765
+          2.52090013594627,
+          -0.8802134049404561,
+          35.002177440497654
         ],
         [
-          -3.8496872552760024,
-          0.33838256326102867,
-          33.3079523986853
+          -3.8496872552760006,
+          0.33838256326103194,
+          33.30795239868531
         ]
       ],
       "headCollision": "models/weapons/arsenal/fireaxe/collision_head.smd",
@@ -4682,270 +4623,270 @@
     },
     "sledgehammer": {
       "minimum": [
-        -6.188936658611279,
-        -2.2281578237775297,
+        -6.18893665861128,
+        -2.2281578237775386,
         -5.333893642341359
       ],
       "maximum": [
-        5.734237146952788,
-        1.6888498980453548,
-        45.45839729137158
+        5.734237146952786,
+        1.6888498980453464,
+        45.45839729137159
       ],
       "muzzle": [
-        5.934237146952788,
-        0.12436880141409251,
-        44.49137815708031
+        5.934237146952786,
+        0.12436880141408373,
+        44.49137815708032
       ],
       "bladeBase": [
         0.0,
         0.0,
-        7.364179091086876
+        7.364179091086878
       ],
       "bladeTip": [
-        -0.22734975582924566,
-        -0.26965396286608745,
-        45.45839729137158
+        -0.227349755829247,
+        -0.2696539628660961,
+        45.45839729137159
       ],
       "strikePoints": [
         [
-          -1.3834676509436141,
-          -0.3971153793391257,
-          45.45839729137158
+          -1.3834676509436152,
+          -0.3971153793391354,
+          45.45839729137159
         ],
         [
-          5.603748302482233,
-          0.5184317186556676,
-          41.75187864599799
+          5.603748302482232,
+          0.5184317186556595,
+          41.751878645998
         ],
         [
-          -5.910654640710012,
-          1.2590094759029509,
-          41.760427726780534
+          -5.910654640710014,
+          1.2590094759029429,
+          41.76042772678054
         ],
         [
-          -0.17531860062104565,
-          0.5678575121477767,
+          -0.17531860062104676,
+          0.5678575121477681,
           40.07798231143254
         ],
         [
-          2.454067831248912,
-          1.23483373415712,
+          2.454067831248911,
+          1.2348337341571105,
           44.73109781972802
         ],
         [
-          2.229903594028768,
-          -2.118753897022696,
+          2.229903594028767,
+          -2.118753897022705,
           42.16497228911875
         ],
         [
-          -5.813292911004083,
-          -1.2230888150953774,
+          -5.813292911004084,
+          -1.223088815095387,
           44.86056207018612
         ],
         [
-          5.193931371219708,
-          -1.9310120592351911,
-          44.85239459293314
+          5.193931371219707,
+          -1.9310120592352007,
+          44.852394592933145
         ],
         [
-          -2.9017682678619643,
-          -1.7887400194783054,
+          -2.9017682678619656,
+          -1.7887400194783134,
           42.16872782848139
         ],
         [
-          -2.685128428445608,
-          1.5794759664905205,
+          -2.6851284284456094,
+          1.5794759664905118,
           42.168035457404635
         ],
         [
-          1.3574108131973681,
-          -2.046138378339102,
+          1.3574108131973668,
+          -2.046138378339111,
           45.1363340009971
         ],
         [
-          2.4493328660648186,
-          1.172858035256938,
+          2.4493328660648173,
+          1.172858035256929,
           41.59603628395253
         ],
         [
-          -5.627240885203771,
-          1.6104557240626474,
+          -5.627240885203772,
+          1.6104557240626378,
           44.563486134429006
         ],
         [
-          5.3719158905836375,
-          0.9030050108999207,
-          44.55531443681738
+          5.371915890583636,
+          0.9030050108999113,
+          44.55531443681739
         ],
         [
-          -0.3348818522120419,
-          -1.9289064511126848,
+          -0.3348818522120431,
+          -1.9289064511126937,
           41.41682462102176
         ],
         [
-          5.179920952234651,
-          -2.1143130094357936,
-          41.89892747778484
+          5.17992095223465,
+          -2.1143130094358025,
+          41.898927477784845
         ],
         [
-          -5.827351045635163,
-          -1.4063082393793467,
-          41.907081054475185
+          -5.827351045635164,
+          -1.4063082393793556,
+          41.90708105447519
         ],
         [
-          -2.690631047471424,
-          1.56579261431513,
-          44.73490948334089
+          -2.6906310474714252,
+          1.5657926143151204,
+          44.7349094833409
         ],
         [
-          -0.11045979977593347,
-          1.5184397049205078,
+          -0.1104597997759347,
+          1.5184397049204992,
           45.030228900190444
         ],
         [
-          -2.9053868576909925,
-          -1.7732878745217857,
-          44.735617068628
+          -2.905386857690994,
+          -1.773287874521795,
+          44.73561706862801
         ],
         [
-          -1.732151387555094,
-          -0.17302343450011773,
-          41.41941353998976
+          -1.7321513875550951,
+          -0.17302343450012658,
+          41.41941353998977
         ],
         [
-          -0.11240927090572693,
-          1.5244959523107409,
+          -0.1124092709057281,
+          1.5244959523107322,
           41.95484327594255
         ],
         [
-          0.9331024631208903,
-          -0.14106534548600633,
+          0.9331024631208891,
+          -0.14106534548601596,
           45.45666542351714
         ],
         [
-          1.275788127035845,
-          -0.3664713601147098,
-          41.41721219952218
+          1.275788127035844,
+          -0.3664713601147187,
+          41.41721219952219
         ],
         [
-          -0.34043702474354515,
-          -2.0567442608674282,
+          -0.34043702474354637,
+          -2.0567442608674376,
           45.03106125769501
         ],
         [
-          0.6581285648604834,
-          -0.9226506095931897,
+          0.6581285648604823,
+          -0.9226506095931982,
           40.077658823206015
         ],
         [
-          -1.1927461857828314,
-          -0.8035625439634351,
+          -1.1927461857828325,
+          -0.8035625439634436,
           40.079046535129294
         ],
         [
-          2.2933949542852297,
-          -1.10701982588017,
-          45.05551494032414
+          2.2933949542852283,
+          -1.1070198258801796,
+          45.055514940324144
         ],
         [
-          -1.0086620175607153,
-          0.6695547722647,
-          45.16637290447108
+          -1.0086620175607164,
+          0.6695547722646912,
+          45.16637290447109
         ],
         [
-          0.5580065093953198,
-          -1.207858467348448,
-          45.165478568903424
+          0.5580065093953186,
+          -1.2078584673484576,
+          45.16547856890343
         ],
         [
-          1.3570522816418118,
-          -2.009312027987759,
+          1.3570522816418107,
+          -2.009312027987768,
           41.42781657884603
         ],
         [
-          -2.0231948487233002,
-          -1.7920058068996134,
+          -2.023194848723301,
+          -1.7920058068996214,
           41.4303492083071
         ],
         [
-          -1.813393214764341,
-          1.4698585489523581,
-          41.429686439815534
+          -1.8133932147643421,
+          1.4698585489523495,
+          41.42968643981554
         ],
         [
-          -6.077271042482592,
-          0.5935053409876673,
+          -6.077271042482594,
+          0.5935053409876586,
           44.61964174032471
         ],
         [
-          5.687981219324059,
-          -0.16318103868364733,
+          5.687981219324058,
+          -0.1631810386836568,
           44.610998444278415
         ],
         [
-          -2.7443286152050597,
-          0.568623400534125,
-          45.05900588488433
+          -2.744328615205061,
+          0.5686234005341154,
+          45.059005884884336
         ],
         [
-          -2.8309356694840844,
-          -0.7774044961147041,
+          -2.8309356694840857,
+          -0.7774044961147136,
           45.05933242857783
         ],
         [
-          2.379973823209922,
-          0.2391247588611927,
-          45.05526168923915
+          2.379973823209921,
+          0.23912475886118403,
+          45.05526168923916
         ],
         [
-          1.0412888791066484,
-          0.38669053821174243,
-          40.75014301959261
+          1.0412888791066472,
+          0.3866905382117346,
+          40.75014301959262
         ],
         [
-          -1.4040869835582248,
-          0.5439278462271224,
+          -1.404086983558226,
+          0.5439278462271145,
           40.75192732661409
         ],
         [
-          -0.16566412737824196,
-          0.7028872163793474,
-          41.40958993925987
+          -0.1656641273782431,
+          0.7028872163793385,
+          41.409589939259874
         ],
         [
-          1.5773076456275636,
-          1.4044122836590052,
-          41.975668603537954
+          1.5773076456275625,
+          1.4044122836589963,
+          41.97566860353796
         ],
         [
-          1.5720044144790661,
-          1.290429665806435,
+          1.572004414479065,
+          1.2904296658064254,
           45.135602371258656
         ],
         [
-          2.2392652227781364,
-          -2.1041642623916164,
-          44.73179506323218
+          2.239265222778135,
+          -2.104164262391626,
+          44.731795063232184
         ],
         [
-          -1.808160162393317,
-          1.5077818367473559,
+          -1.8081601623933183,
+          1.507781836747347,
           45.1381018046843
         ],
         [
-          -2.022799652964176,
-          -1.8287027530003044,
+          -2.0227996529641774,
+          -1.828702753000314,
           45.13882665469439
         ],
         [
-          -0.28311178493449884,
-          -1.1078281448829188,
-          40.07843512753282
+          -0.28311178493449995,
+          -1.1078281448829264,
+          40.07843512753283
         ],
         [
-          -6.1395944242201494,
-          -0.37521837032000954,
-          44.61990780840467
+          -6.139594424220151,
+          -0.37521837032001903,
+          44.619907808404676
         ]
       ],
       "headCollision": "models/weapons/arsenal/sledgehammer/collision_head.smd",
@@ -4954,18 +4895,18 @@
     },
     "bush_hook": {
       "minimum": [
-        -3.650403171059356,
-        -1.098982395621686,
+        -3.6504031710593536,
+        -1.0989823956216858,
         -5.195781568054642
       ],
       "maximum": [
-        4.003196332327792,
-        0.47984226837829874,
+        4.003196332327794,
+        0.4798422683782974,
         45.864357679272416
       ],
       "muzzle": [
-        4.203196332327792,
-        -0.5828715420704509,
+        4.203196332327794,
+        -0.5828715420704522,
         32.957157813329395
       ],
       "bladeBase": [
@@ -4974,249 +4915,249 @@
         7.569253243777123
       ],
       "bladeTip": [
-        0.17639658063421804,
-        -0.3095700636216936,
+        0.17639658063422003,
+        -0.30957006362169415,
         45.864357679272416
       ],
       "strikePoints": [
         [
-          -0.8715295974321517,
-          -0.27015493813549063,
+          -0.871529597432149,
+          -0.2701549381354925,
           45.864357679272416
         ],
         [
-          1.2734545340328232,
-          -0.62348287485868,
+          1.2734545340328252,
+          -0.6234828748586815,
           36.14536599598929
         ],
         [
-          3.5897400950167793,
-          -0.5563434156211979,
-          42.3107045571983
+          3.5897400950167815,
+          -0.5563434156211996,
+          42.31070455719829
         ],
         [
-          -2.0664309683775763,
-          -0.19353059593475044,
+          -2.066430968377574,
+          -0.19353059593475194,
           36.04752742890647
         ],
         [
-          0.24419835971398576,
-          -0.3416803432885823,
+          0.2441983597139881,
+          -0.3416803432885841,
           42.42902856356157
         ],
         [
-          -3.650403171059356,
-          -0.09196696058843792,
+          -3.6504031710593536,
+          -0.09196696058843977,
           44.580331922082586
         ],
         [
-          2.2457756769101826,
-          -0.47011092199863663,
+          2.2457756769101853,
+          -0.47011092199863846,
           44.61814853378706
         ],
         [
-          -1.3227150923077637,
-          -0.2411890679579479,
+          -1.3227150923077613,
+          -0.2411890679579497,
           43.833005753383034
         ],
         [
-          0.6947710066387538,
-          -0.6093920156865047,
+          0.6947710066387563,
+          -0.6093920156865066,
           45.15257965170427
         ],
         [
-          1.1146788966147827,
-          -0.6163331472084725,
+          1.1146788966147851,
+          -0.6163331472084742,
           41.09524692448515
         ],
         [
-          -2.2301881160032577,
-          0.05572377235212735,
+          -2.2301881160032555,
+          0.05572377235212547,
           45.38729058196528
         ],
         [
-          -0.8173447861697535,
-          0.19506100675422006,
+          -0.8173447861697515,
+          0.19506100675421856,
           36.33265395519713
         ],
         [
-          0.10218381665749539,
-          -0.7214936647660088,
+          0.10218381665749737,
+          -0.7214936647660104,
           36.36082073130473
         ],
         [
-          3.407954605078546,
-          -0.7634181743470836,
+          3.4079546050785483,
+          -0.7634181743470854,
           41.16151453918999
         ],
         [
-          -2.379545350041019,
-          -0.17343163364878683,
+          -2.3795453500410164,
+          -0.17343163364878864,
           44.27564794995247
         ],
         [
-          2.9326388977975455,
-          -0.5141717591652099,
+          2.9326388977975477,
+          -0.5141717591652116,
           43.77962871823732
         ],
         [
-          -0.9097293906898393,
-          -0.8228055413097938,
+          -0.9097293906898372,
+          -0.8228055413097952,
           36.079192835769575
         ],
         [
-          -0.37768132333534155,
-          -0.3018381859192133,
+          -0.377681323335339,
+          -0.3018381859192151,
           43.16538270368052
         ],
         [
-          0.3414612162825689,
-          0.11250824383182968,
+          0.34146121628257087,
+          0.11250824383182818,
           36.11353817794692
         ],
         [
-          2.886868492880507,
-          -0.749963658871691,
+          2.886868492880509,
+          -0.7499636588716928,
           42.95674075511385
         ],
         [
-          0.9574347482519965,
-          -0.19998621139788256,
+          0.9574347482519988,
+          -0.1999862113978843,
           41.81482524964114
         ],
         [
-          -2.8605133535429594,
-          -0.38134759344299446,
+          -2.8605133535429568,
+          -0.38134759344299635,
           45.14993406297086
         ],
         [
-          -1.6323923410859829,
-          -0.4601146540439329,
+          -1.6323923410859804,
+          -0.4601146540439348,
           45.522517851468784
         ],
         [
-          -0.14612497617694767,
-          -0.31663445194728,
+          -0.14612497617694492,
+          -0.3166344519472819,
           45.7804826234128
         ],
         [
-          -1.5314682315184256,
-          -0.6166726074282735,
+          -1.5314682315184234,
+          -0.6166726074282749,
           36.313560386357466
         ],
         [
-          -1.475604656470857,
-          0.1574910791756518,
+          -1.475604656470855,
+          0.1574910791756503,
           36.098782717655816
         ],
         [
-          1.649850297213034,
-          -0.670652781161958,
+          1.6498502972130364,
+          -0.6706527811619598,
           44.546943190073094
         ],
         [
-          -3.366949644507491,
-          -0.11011653032044035,
+          -3.3669496445074882,
+          -0.1101165303204422,
           45.13642479430545
         ],
         [
-          -1.2879559390012205,
-          -0.004696782271170488,
+          -1.2879559390012179,
+          -0.004696782271172369,
           45.52428080910058
         ],
         [
-          2.4298597811108564,
-          -0.7206434957762027,
+          2.4298597811108587,
+          -0.7206434957762045,
           43.711123320902765
         ],
         [
-          0.7381205073001365,
-          -0.5860880913105068,
+          0.7381205073001385,
+          -0.5860880913105083,
           36.126189292318344
         ],
         [
-          -0.5949703298972518,
-          -0.5266451795324215,
+          -0.5949703298972493,
+          -0.5266451795324234,
           45.50920373784567
         ],
         [
-          3.3484747991883244,
-          -0.5408552172016087,
+          3.348474799188327,
+          -0.5408552172016104,
           43.02405649502848
         ],
         [
-          0.07960404879274935,
-          -0.1436972020441752,
+          0.07960404879275174,
+          -0.14369720204417696,
           43.24796009951398
         ],
         [
-          1.0323724350502996,
-          -0.3922714097654389,
+          1.032372435050302,
+          -0.3922714097654408,
           45.41176744775068
         ],
         [
-          3.1665006041327604,
-          -0.7679142693890091,
+          3.1665006041327626,
+          -0.7679142693890109,
           42.24454318368863
         ],
         [
-          -2.830070948831529,
-          0.09421330904383382,
+          -2.8300709488315263,
+          0.09421330904383196,
           45.14993253505124
         ],
         [
-          0.725348743299763,
-          -0.13387735383349172,
+          0.7253487432997655,
+          -0.13387735383349358,
           45.15255906786411
         ],
         [
-          3.1970759871755456,
-          -0.2924013103140585,
+          3.197075987175548,
+          -0.29240131031406025,
           42.24451955994252
         ],
         [
-          1.6804256802558168,
-          -0.19513982208700917,
+          1.6804256802558193,
+          -0.195139822087011,
           44.54691956632699
         ],
         [
-          2.4603524970230692,
-          -0.24517121263063,
+          2.4603524970230715,
+          -0.2451712126306318,
           43.71113724731368
         ],
         [
-          -2.2606807901482013,
-          -0.4197479743737535,
+          -2.260680790148199,
+          -0.4197479743737554,
           45.387280528138696
         ],
         [
-          -0.5644784377018981,
-          -0.05117382731010983,
+          -0.5644784377018955,
+          -0.05117382731011171,
           45.50921407331346
         ],
         [
-          2.917361176254894,
-          -0.2744924228370087,
+          2.917361176254896,
+          -0.2744924228370104,
           42.95674691798819
         ],
         [
-          -1.9537773480043794,
-          -0.013280450899152682,
+          -1.953777348004377,
+          -0.01328045089915452,
           44.41530485993955
         ],
         [
-          -0.8960876901134756,
-          -0.08105775852147318,
+          -0.8960876901134731,
+          -0.08105775852147498,
           43.944641138452475
         ],
         [
-          0.6417507540712689,
-          -0.5546464315123433,
+          0.6417507540712712,
+          -0.554646431512345,
           42.51061611507055
         ],
         [
-          0.7345743974515849,
-          -0.3731577367669547,
+          0.7345743974515871,
+          -0.37315773676695635,
           41.08384078943154
         ]
       ],
@@ -5227,18 +5168,18 @@
     "katana": {
       "minimum": [
         -1.1919499205823259,
-        -1.2118920839553347,
-        -6.37118275007308
+        -1.211892083955334,
+        -6.371182750073079
       ],
       "maximum": [
         1.8083570024204692,
-        0.6336576415076832,
-        26.27974513155822
+        0.6336576415076839,
+        26.279745131558215
       ],
       "muzzle": [
         2.0083570024204693,
-        0.04683580496825783,
-        3.1695019629016947
+        0.046835804968258385,
+        3.169501962901694
       ],
       "bladeBase": [
         0.0,
@@ -5247,198 +5188,198 @@
       ],
       "bladeTip": [
         0.30820354091907165,
-        -0.2891172212238257,
-        26.27974513155822
+        -0.28911722122382505,
+        26.279745131558215
       ],
       "strikePoints": [
         [
-          -0.269837928356676,
-          -0.4211078255030777,
-          26.27974513155822
+          -0.26983792835667536,
+          -0.4211078255030725,
+          26.279745131558215
         ],
         [
-          0.8850982605376543,
-          -0.1602535739820929,
+          0.8850982605376544,
+          -0.16025357398209242,
           2.613741279541559
         ],
         [
-          0.04289886409315261,
-          -0.3500347486738268,
-          14.21362536646243
+          0.042898864093153,
+          -0.350034748673824,
+          14.213625366462429
         ],
         [
-          0.9996942303975542,
-          -0.13586187404272737,
-          20.510290374297483
+          0.9996942303975548,
+          -0.13586187404272337,
+          20.51029037429748
         ],
         [
-          -0.04450218578749395,
-          -0.3692103589160025,
+          -0.04450218578749374,
+          -0.36921035891600096,
           8.03573599898107
         ],
         [
           -1.1869668163696598,
-          -0.6245716155297789,
-          3.360676410514481
+          -0.6245716155297781,
+          3.3606764105144804
         ],
         [
-          0.3808194758247184,
-          -0.23397988517448845,
-          24.59685079066376
+          0.3808194758247191,
+          -0.23397988517448362,
+          24.596850790663755
         ],
         [
-          0.05651779634922858,
-          -0.5113049353629308,
-          3.9066628638286494
+          0.05651779634922868,
+          -0.51130493536293,
+          3.906662863828649
         ],
         [
-          -0.3536573941352161,
-          0.017739108296400755,
-          2.6856293629182835
+          -0.353657394135216,
+          0.0177391082964013,
+          2.685629362918283
         ],
         [
-          1.1392380819919314,
-          -0.10366593518542792,
-          8.013284838927845
+          1.1392380819919317,
+          -0.10366593518542638,
+          8.013284838927843
         ],
         [
           1.8083570024204692,
-          0.047331113134965526,
-          3.3037367423894843
+          0.0473311131349661,
+          3.303736742389484
         ],
         [
-          1.1714223286455885,
-          -0.09697520013722363,
-          14.192243346742908
+          1.171422328645589,
+          -0.09697520013722088,
+          14.192243346742906
         ],
         [
-          0.501073807888101,
-          -1.1605037185189522,
+          0.5010738078881011,
+          -1.1605037185189517,
           3.0598718828436238
         ],
         [
-          -0.04792959597096681,
-          -0.3709189364126009,
-          20.530261665234345
+          -0.04792959597096626,
+          -0.3709189364125968,
+          20.53026166523434
         ],
         [
-          0.890302965714075,
-          0.6336576415076832,
-          3.318055959670015
+          0.8903029657140751,
+          0.6336576415076839,
+          3.3180559596700148
         ],
         [
-          1.0043370112580832,
-          -0.1336270138524153,
-          3.898441088221923
+          1.0043370112580834,
+          -0.13362701385241457,
+          3.8984410882219227
         ],
         [
-          1.228666518497553,
-          -0.87479735804125,
+          1.2286665184975532,
+          -0.8747973580412495,
           3.317970532196434
         ],
         [
-          -0.26895374322397647,
-          -1.210762485192002,
-          3.3463845594715362
+          -0.2689537432239764,
+          -1.2107624851920014,
+          3.346384559471536
         ],
         [
-          0.11035599660861535,
-          0.5812531304764913,
-          3.0599879353040818
+          0.11035599660861543,
+          0.5812531304764919,
+          3.0599879353040813
         ],
         [
-          -0.15919308169901414,
-          -0.8492210428770387,
-          2.685529293292212
+          -0.15919308169901406,
+          -0.8492210428770381,
+          2.6855292932922117
         ],
         [
-          -0.6073173427904596,
-          0.29769242696360443,
-          3.3464699737634787
+          -0.6073173427904595,
+          0.2976924269636051,
+          3.346469973763478
         ],
         [
-          0.8330077221108229,
-          -0.17364380774701016,
-          25.160660248563374
+          0.8330077221108235,
+          -0.17364380774700525,
+          25.16066024856337
         ],
         [
-          0.592395737663588,
-          -0.31780058194700644,
-          3.357345535828558
+          0.5923957376635881,
+          -0.3178005819470058,
+          3.3573455358285575
         ],
         [
-          -0.2516149641359603,
-          -0.2721779420310558,
-          3.3724085592156077
+          -0.2516149641359602,
+          -0.2721779420310551,
+          3.3724085592156072
         ],
         [
-          0.255613045007357,
-          -0.30321012174135575,
-          25.946256961801787
+          0.2556130450073577,
+          -0.30321012174135065,
+          25.946256961801783
         ],
         [
-          0.2360097466024059,
-          0.05250294277260559,
-          2.624585343485275
+          0.23600974660240598,
+          0.052502942772606094,
+          2.6245853434852746
         ],
         [
-          0.3890971228168329,
-          -0.6299485589074255,
-          2.6245764506182483
+          0.389097122816833,
+          -0.629948558907425,
+          2.624576450618248
         ],
         [
-          -1.089012713495725,
-          -0.14515714174705913,
-          3.084532746470284
+          -1.0890127134957248,
+          -0.1451571417470585,
+          3.0845327464702836
         ],
         [
           1.505075829783748,
-          0.4366955365760446,
-          3.0352671834139047
+          0.43669553657604515,
+          3.0352671834139042
         ],
         [
-          -0.8936091585667447,
-          -1.016056254067608,
-          3.0844682073695413
+          -0.8936091585667446,
+          -1.0160562540676072,
+          3.084468207369541
         ],
         [
-          1.7003918083387575,
-          -0.43416297049779035,
-          3.0352154240925597
+          1.7003918083387577,
+          -0.43416297049778985,
+          3.0352154240925593
         ],
         [
-          -0.5619337314484152,
-          -0.48426783642363197,
-          2.6913807993027796
+          -0.5619337314484151,
+          -0.4842678364236314,
+          2.691380799302779
         ],
         [
-          0.9572185127526734,
-          -0.5987864579878376,
-          3.0007066459811904
+          0.9572185127526736,
+          -0.598786457987837,
+          3.00070664598119
         ],
         [
-          0.7628399708838348,
-          0.268129851612807,
-          3.0007929734579006
+          0.7628399708838349,
+          0.26812985161280756,
+          3.0007929734579
         ],
         [
-          0.6730958765078116,
-          -0.2812795682049816,
-          8.02239463263393
+          0.6730958765078118,
+          -0.28127956820498007,
+          8.022394632633928
         ],
         [
-          1.0463403556000905,
-          -0.12417643617463409,
+          1.0463403556000908,
+          -0.12417643617463346,
           3.3483493685386923
         ],
         [
-          0.7306885582655127,
-          -0.2688872691065024,
-          14.20085307232937
+          0.7306885582655132,
+          -0.2688872691064996,
+          14.200853072329368
         ],
         [
-          0.5373578178880123,
-          -0.16359280602784546,
+          0.5373578178880124,
+          -0.1635928060278447,
           3.8965841123800216
         ]
       ],
@@ -5449,18 +5390,18 @@
     "occultblade": {
       "minimum": [
         -1.1919499205823259,
-        -1.2118920839553347,
-        -6.37118275007308
+        -1.211892083955334,
+        -6.371182750073079
       ],
       "maximum": [
         1.8083570024204692,
-        0.6336576415076832,
-        26.27974513155822
+        0.6336576415076839,
+        26.279745131558215
       ],
       "muzzle": [
         2.0083570024204693,
-        0.04683580496825783,
-        3.1695019629016947
+        0.046835804968258385,
+        3.169501962901694
       ],
       "bladeBase": [
         0.0,
@@ -5469,198 +5410,198 @@
       ],
       "bladeTip": [
         0.30820354091907165,
-        -0.2891172212238257,
-        26.27974513155822
+        -0.28911722122382505,
+        26.279745131558215
       ],
       "strikePoints": [
         [
-          -0.269837928356676,
-          -0.4211078255030777,
-          26.27974513155822
+          -0.26983792835667536,
+          -0.4211078255030725,
+          26.279745131558215
         ],
         [
-          0.8850982605376543,
-          -0.1602535739820929,
+          0.8850982605376544,
+          -0.16025357398209242,
           2.613741279541559
         ],
         [
-          0.04289886409315261,
-          -0.3500347486738268,
-          14.21362536646243
+          0.042898864093153,
+          -0.350034748673824,
+          14.213625366462429
         ],
         [
-          0.9996942303975542,
-          -0.13586187404272737,
-          20.510290374297483
+          0.9996942303975548,
+          -0.13586187404272337,
+          20.51029037429748
         ],
         [
-          -0.04450218578749395,
-          -0.3692103589160025,
+          -0.04450218578749374,
+          -0.36921035891600096,
           8.03573599898107
         ],
         [
           -1.1869668163696598,
-          -0.6245716155297789,
-          3.360676410514481
+          -0.6245716155297781,
+          3.3606764105144804
         ],
         [
-          0.3808194758247184,
-          -0.23397988517448845,
-          24.59685079066376
+          0.3808194758247191,
+          -0.23397988517448362,
+          24.596850790663755
         ],
         [
-          0.05651779634922858,
-          -0.5113049353629308,
-          3.9066628638286494
+          0.05651779634922868,
+          -0.51130493536293,
+          3.906662863828649
         ],
         [
-          -0.3536573941352161,
-          0.017739108296400755,
-          2.6856293629182835
+          -0.353657394135216,
+          0.0177391082964013,
+          2.685629362918283
         ],
         [
-          1.1392380819919314,
-          -0.10366593518542792,
-          8.013284838927845
+          1.1392380819919317,
+          -0.10366593518542638,
+          8.013284838927843
         ],
         [
           1.8083570024204692,
-          0.047331113134965526,
-          3.3037367423894843
+          0.0473311131349661,
+          3.303736742389484
         ],
         [
-          1.1714223286455885,
-          -0.09697520013722363,
-          14.192243346742908
+          1.171422328645589,
+          -0.09697520013722088,
+          14.192243346742906
         ],
         [
-          0.501073807888101,
-          -1.1605037185189522,
+          0.5010738078881011,
+          -1.1605037185189517,
           3.0598718828436238
         ],
         [
-          -0.04792959597096681,
-          -0.3709189364126009,
-          20.530261665234345
+          -0.04792959597096626,
+          -0.3709189364125968,
+          20.53026166523434
         ],
         [
-          0.890302965714075,
-          0.6336576415076832,
-          3.318055959670015
+          0.8903029657140751,
+          0.6336576415076839,
+          3.3180559596700148
         ],
         [
-          1.0043370112580832,
-          -0.1336270138524153,
-          3.898441088221923
+          1.0043370112580834,
+          -0.13362701385241457,
+          3.8984410882219227
         ],
         [
-          1.228666518497553,
-          -0.87479735804125,
+          1.2286665184975532,
+          -0.8747973580412495,
           3.317970532196434
         ],
         [
-          -0.26895374322397647,
-          -1.210762485192002,
-          3.3463845594715362
+          -0.2689537432239764,
+          -1.2107624851920014,
+          3.346384559471536
         ],
         [
-          0.11035599660861535,
-          0.5812531304764913,
-          3.0599879353040818
+          0.11035599660861543,
+          0.5812531304764919,
+          3.0599879353040813
         ],
         [
-          -0.15919308169901414,
-          -0.8492210428770387,
-          2.685529293292212
+          -0.15919308169901406,
+          -0.8492210428770381,
+          2.6855292932922117
         ],
         [
-          -0.6073173427904596,
-          0.29769242696360443,
-          3.3464699737634787
+          -0.6073173427904595,
+          0.2976924269636051,
+          3.346469973763478
         ],
         [
-          0.8330077221108229,
-          -0.17364380774701016,
-          25.160660248563374
+          0.8330077221108235,
+          -0.17364380774700525,
+          25.16066024856337
         ],
         [
-          0.592395737663588,
-          -0.31780058194700644,
-          3.357345535828558
+          0.5923957376635881,
+          -0.3178005819470058,
+          3.3573455358285575
         ],
         [
-          -0.2516149641359603,
-          -0.2721779420310558,
-          3.3724085592156077
+          -0.2516149641359602,
+          -0.2721779420310551,
+          3.3724085592156072
         ],
         [
-          0.255613045007357,
-          -0.30321012174135575,
-          25.946256961801787
+          0.2556130450073577,
+          -0.30321012174135065,
+          25.946256961801783
         ],
         [
-          0.2360097466024059,
-          0.05250294277260559,
-          2.624585343485275
+          0.23600974660240598,
+          0.052502942772606094,
+          2.6245853434852746
         ],
         [
-          0.3890971228168329,
-          -0.6299485589074255,
-          2.6245764506182483
+          0.389097122816833,
+          -0.629948558907425,
+          2.624576450618248
         ],
         [
-          -1.089012713495725,
-          -0.14515714174705913,
-          3.084532746470284
+          -1.0890127134957248,
+          -0.1451571417470585,
+          3.0845327464702836
         ],
         [
           1.505075829783748,
-          0.4366955365760446,
-          3.0352671834139047
+          0.43669553657604515,
+          3.0352671834139042
         ],
         [
-          -0.8936091585667447,
-          -1.016056254067608,
-          3.0844682073695413
+          -0.8936091585667446,
+          -1.0160562540676072,
+          3.084468207369541
         ],
         [
-          1.7003918083387575,
-          -0.43416297049779035,
-          3.0352154240925597
+          1.7003918083387577,
+          -0.43416297049778985,
+          3.0352154240925593
         ],
         [
-          -0.5619337314484152,
-          -0.48426783642363197,
-          2.6913807993027796
+          -0.5619337314484151,
+          -0.4842678364236314,
+          2.691380799302779
         ],
         [
-          0.9572185127526734,
-          -0.5987864579878376,
-          3.0007066459811904
+          0.9572185127526736,
+          -0.598786457987837,
+          3.00070664598119
         ],
         [
-          0.7628399708838348,
-          0.268129851612807,
-          3.0007929734579006
+          0.7628399708838349,
+          0.26812985161280756,
+          3.0007929734579
         ],
         [
-          0.6730958765078116,
-          -0.2812795682049816,
-          8.02239463263393
+          0.6730958765078118,
+          -0.28127956820498007,
+          8.022394632633928
         ],
         [
-          1.0463403556000905,
-          -0.12417643617463409,
+          1.0463403556000908,
+          -0.12417643617463346,
           3.3483493685386923
         ],
         [
-          0.7306885582655127,
-          -0.2688872691065024,
-          14.20085307232937
+          0.7306885582655132,
+          -0.2688872691064996,
+          14.200853072329368
         ],
         [
-          0.5373578178880123,
-          -0.16359280602784546,
+          0.5373578178880124,
+          -0.1635928060278447,
           3.8965841123800216
         ]
       ],
@@ -5670,18 +5611,18 @@
     },
     "severed_arm": {
       "minimum": [
-        -1.8920850401395937,
+        -1.892085040139593,
         -2.3690532723593307,
         -2.8693431842833808
       ],
       "maximum": [
-        2.8503304581567943,
-        2.428439375936259,
+        2.8503304581567948,
+        2.4284393759362586,
         27.479098574787525
       ],
       "muzzle": [
-        3.0503304581567945,
-        0.08489854084995159,
+        3.050330458156795,
+        0.08489854084995148,
         7.748990193737458
       ],
       "bladeBase": [
@@ -5690,209 +5631,209 @@
         4.717767255484345
       ],
       "bladeTip": [
-        0.4791227090086003,
-        0.029693051788464153,
+        0.4791227090086009,
+        0.02969305178846393,
         27.479098574787525
       ],
       "strikePoints": [
         [
-          0.7150236882352157,
-          0.7659183415892348,
+          0.7150236882352164,
+          0.7659183415892343,
           27.479098574787525
         ],
         [
-          -0.7484944251941927,
+          -0.7484944251941926,
           1.7127033431821603,
           4.1160024840497185
         ],
         [
-          2.2827854845371114,
-          -0.6449285170566282,
+          2.282785484537112,
+          -0.6449285170566283,
           15.207645522969452
         ],
         [
-          -0.6342949498063617,
-          1.6569575507403784,
+          -0.634294949806361,
+          1.6569575507403782,
           20.846969964809407
         ],
         [
-          2.229918601868328,
-          -1.0652576186588911,
+          2.2299186018683286,
+          -1.0652576186588913,
           8.857574880730299
         ],
         [
-          1.8334327733561304,
-          -1.3300561950649676,
+          1.8334327733561309,
+          -1.3300561950649679,
           22.917759160259887
         ],
         [
-          -0.36529696888896046,
+          -0.36529696888896024,
           1.4408630360504764,
           10.9725705157246
         ],
         [
           2.344513676627886,
-          -0.7859133425804986,
+          -0.7859133425804987,
           4.339770377237887
         ],
         [
-          -0.0052534520579530335,
-          -1.5012575218603597,
+          -0.005253452057952534,
+          -1.5012575218603599,
           18.161982323683613
         ],
         [
-          -1.8920850401395937,
-          2.171382399279804,
+          -1.892085040139593,
+          2.1713823992798034,
           24.37491088477866
         ],
         [
-          -1.435243587939,
+          -1.4352435879389998,
           -0.9516061474976815,
           6.347824415335481
         ],
         [
-          1.9756603424241295,
-          -0.18072012917662209,
+          1.9756603424241301,
+          -0.18072012917662236,
           20.06299440057972
         ],
         [
           2.4294200269392845,
-          0.7574557031095239,
+          0.7574557031095237,
           11.90978761172944
         ],
         [
-          -0.4432005402692546,
+          -0.4432005402692543,
           -1.6361333250709873,
           9.904124399984054
         ],
         [
-          0.3781913361864994,
+          0.37819133618649964,
           1.7401896176494946,
           8.191427447286994
         ],
         [
-          -1.0399458032123545,
-          -0.2803783665952953,
+          -1.0399458032123539,
+          -0.28037836659529564,
           22.92066777133406
         ],
         [
-          -0.5513687034200727,
-          -0.44735402962570847,
+          -0.5513687034200723,
+          -0.4473540296257087,
           14.886640371219427
         ],
         [
-          2.253101741759643,
-          -0.6584439944671432,
+          2.2531017417596435,
+          -0.6584439944671435,
           25.70015238589567
         ],
         [
-          1.6594279914303796,
+          1.6594279914303798,
           1.4754913055868164,
           5.820274022368673
         ],
         [
-          -0.16912304764086167,
-          -0.25750127252382227,
+          -0.16912304764086095,
+          -0.2575012725238226,
           25.230408375881556
         ],
         [
-          -0.4763865063674345,
+          -0.4763865063674344,
           -1.689456085060354,
           4.282851910101775
         ],
         [
-          1.6631363430878192,
-          1.093918075771951,
+          1.6631363430878194,
+          1.0939180757719509,
           9.881434516979066
         ],
         [
-          -0.3622219418068773,
-          0.43444898511064645,
+          -0.3622219418068767,
+          0.43444898511064617,
           19.072749278433445
         ],
         [
-          0.2152156633708809,
-          -1.2750043192670213,
+          0.2152156633708819,
+          -1.2750043192670215,
           20.674057497618133
         ],
         [
-          -0.8556975894602643,
-          1.6445661434405643,
+          -0.8556975894602641,
+          1.644566143440564,
           6.469720124236362
         ],
         [
-          -1.018129529814711,
-          0.2107165876953135,
+          -1.0181295298147108,
+          0.2107165876953134,
           9.161219894086482
         ],
         [
-          1.201589249660082,
+          1.2015892496600822,
           -1.9285843662304454,
           5.601645841753729
         ],
         [
-          -1.0358250109284624,
-          1.0919346263184915,
+          -1.0358250109284617,
+          1.091934626318491,
           26.42978183122796
         ],
         [
-          0.782185668703501,
-          0.41857615153716315,
+          0.7821856687035011,
+          0.4185761515371631,
           4.2279270441686085
         ],
         [
-          1.2804510884009492,
+          1.2804510884009497,
           -2.1708913474844698,
           14.458699165652227
         ],
         [
-          1.544366545432942,
-          -1.7657454737010863,
+          1.5443665454329423,
+          -1.7657454737010865,
           10.5623739820313
         ],
         [
-          1.799742558355584,
-          -0.9160653706266536,
+          1.7997425583555844,
+          -0.9160653706266538,
           17.712845965551168
         ],
         [
-          0.9022578653877903,
-          0.08337664193970046,
+          0.9022578653877908,
+          0.08337664193970015,
           22.103071848605452
         ],
         [
-          -1.6295572173715236,
-          1.7879705687797411,
+          -1.629557217371523,
+          1.7879705687797407,
           22.609032634204002
         ],
         [
-          -0.49956967493491816,
-          -0.17110195335758543,
+          -0.4995696749349177,
+          -0.17110195335758566,
           17.051942765969414
         ],
         [
-          1.0697433359730473,
-          -1.9470954108157377,
+          1.0697433359730475,
+          -1.947095410815738,
           7.8488981866834155
         ],
         [
-          1.8077503315004502,
-          0.6709148940399773,
+          1.8077503315004504,
+          0.6709148940399772,
           8.186703019023557
         ],
         [
-          0.7601930201068301,
-          0.6146268291809713,
+          0.7601930201068304,
+          0.6146268291809711,
           15.265718599290969
         ],
         [
-          0.7347016239005472,
-          -0.3744229779341396,
+          0.7347016239005478,
+          -0.3744229779341399,
           23.684117280996585
         ],
         [
-          1.1698105993911114,
-          -1.7771660840480759,
+          1.169810599391112,
+          -1.777166084048076,
           19.259225083415984
         ],
         [
@@ -5901,38 +5842,38 @@
           4.318334629089036
         ],
         [
-          -0.19599245661032333,
+          -0.19599245661032316,
           -1.917414640332421,
           6.157069316920911
         ],
         [
           2.6526098842118353,
-          0.3715352319537515,
+          0.37153523195375143,
           5.24634055474548
         ],
         [
-          1.8694205199602507,
-          -1.1985984886578265,
+          1.8694205199602514,
+          -1.198598488657827,
           24.36866775622437
         ],
         [
-          -0.9959532155173436,
-          0.6910630585476101,
+          -0.9959532155173431,
+          0.6910630585476099,
           21.915331058045105
         ],
         [
-          -1.5994736943545456,
-          0.8408522753219507,
+          -1.5994736943545453,
+          0.8408522753219506,
           4.799674238494395
         ],
         [
-          -1.5869174006999924,
-          0.46046212600371106,
+          -1.5869174006999922,
+          0.46046212600371095,
           6.4822826065700045
         ],
         [
-          2.3322540630863107,
-          -0.5718370610186868,
+          2.332254063086311,
+          -0.5718370610186871,
           21.92373204256039
         ]
       ],
@@ -5943,18 +5884,18 @@
     "torch": {
       "minimum": [
         -2.1546499037855145,
-        -2.5773020701217244,
+        -2.577302070121723,
         -10.40390663377243
       ],
       "maximum": [
         2.4274755963132946,
-        2.0045395302391653,
+        2.0045395302391666,
         20.037439509292174
       ],
       "muzzle": [
         2.6274755963132947,
-        -0.3889062169775088,
-        17.437615054971502
+        -0.38890621697750755,
+        17.4376150549715
       ],
       "bladeBase": [
         0.0,
@@ -5963,249 +5904,249 @@
       ],
       "bladeTip": [
         0.13641284626389005,
-        -0.28638126994127955,
+        -0.2863812699412782,
         20.037439509292174
       ],
       "strikePoints": [
         [
           1.381119853858295,
-          -0.6893274828547107,
+          -0.6893274828547094,
           20.037439509292174
         ],
         [
-          -0.7865567051860177,
-          0.0076238427201021095,
-          12.845245064273211
+          -0.7865567051860178,
+          0.007623842720103001,
+          12.84524506427321
         ],
         [
           -1.79421464637513,
-          0.9510125598067555,
-          17.196700059581993
+          0.9510125598067566,
+          17.19670005958199
         ],
         [
           1.7065022187645227,
-          -1.090014609128424,
-          15.670520296668204
+          -1.0900146091284229,
+          15.670520296668203
         ],
         [
-          1.3736099021705692,
-          1.6446112811527387,
+          1.373609902170569,
+          1.6446112811527398,
           17.67279956997897
         ],
         [
           -1.101261913996745,
-          -2.2170641732259937,
+          -2.2170641732259924,
           17.671810232962805
         ],
         [
-          -1.101920227427589,
-          0.11590198234407699,
+          -1.1019202274275892,
+          0.11590198234407835,
           20.03469487741687
         ],
         [
           -0.6789878657235217,
-          -0.3830995896161057,
-          15.30921772232402
+          -0.3830995896161046,
+          15.309217722324018
         ],
         [
           1.270344013236807,
-          -1.0095195966559831,
-          13.298053982462292
+          -1.009519596655982,
+          13.29805398246229
         ],
         [
           1.1896289222275722,
-          -2.3233039848359796,
-          17.674124375565068
+          -2.3233039848359778,
+          17.674124375565064
         ],
         [
           2.4270253080955166,
-          -0.3924441598782712,
+          -0.3924441598782699,
           17.67463390805981
         ],
         [
-          1.0923334643641718,
-          0.9499775335755359,
-          15.685601896433507
+          1.0923334643641716,
+          0.9499775335755369,
+          15.685601896433505
         ],
         [
-          -0.03081307036048324,
-          1.5272258365131155,
-          19.084693637976095
+          -0.030813070360483304,
+          1.5272258365131168,
+          19.08469363797609
         ],
         [
-          0.8676700559809568,
-          0.8297608351539791,
-          13.296903283013098
+          0.8676700559809567,
+          0.8297608351539799,
+          13.296903283013096
         ],
         [
-          0.2309104561582293,
-          -2.0423736723725807,
-          15.669439719700694
+          0.23091045615822925,
+          -2.0423736723725794,
+          15.669439719700692
         ],
         [
           1.6261147853388858,
-          0.7684870918187516,
+          0.7684870918187529,
           19.08664741240595
         ],
         [
           -1.3450097984202545,
-          -1.342563085650002,
-          19.084562023942425
+          -1.3425630856500004,
+          19.08456202394242
         ],
         [
-          0.3118936580313672,
-          -2.1012902080479523,
-          19.086422309715555
+          0.31189365803136715,
+          -2.101290208047951,
+          19.08642230971555
         ],
         [
-          -0.4964232806121061,
-          1.3446765243021441,
-          15.667444032132584
+          -0.49642328061210617,
+          1.3446765243021452,
+          15.667444032132583
         ],
         [
           -0.5698170164971962,
-          -1.4118502909585502,
-          14.08043456404129
+          -1.411850290958549,
+          14.080434564041289
         ],
         [
-          -0.46302944116866585,
-          0.8917579201844364,
-          14.079677866232934
+          -0.4630294411686659,
+          0.8917579201844373,
+          14.079677866232933
         ],
         [
           -1.3644881047926143,
-          -1.2538221174713182,
-          16.61103165566905
+          -1.253822117471317,
+          16.611031655669045
         ],
         [
-          -0.5816316987746266,
-          1.6736091672281515,
-          17.859692914037865
+          -0.5816316987746267,
+          1.6736091672281526,
+          17.85969291403786
         ],
         [
-          0.7496511158724793,
-          -0.2158759799020893,
-          15.117408683268891
+          0.7496511158724792,
+          -0.2158759799020882,
+          15.11740868326889
         ],
         [
           -1.181417994377737,
-          -0.22921841917937788,
-          14.0794861168716
+          -0.22921841917937685,
+          14.079486116871598
         ],
         [
-          -0.15037083358474118,
-          -1.222598632610032,
+          -0.15037083358474124,
+          -1.2225986326100309,
           12.84636178968193
         ],
         [
           -2.1546499037855145,
-          -0.1800219268507491,
-          17.67007429842121
+          -0.18002192685074786,
+          17.670074298421206
         ],
         [
           2.0674655322107345,
-          -1.5237960792852383,
+          -1.523796079285237,
           17.20139044747915
         ],
         [
           2.1736616029150166,
-          0.766992272132318,
-          17.200648797252406
+          0.7669922721323192,
+          17.200648797252402
         ],
         [
-          0.03045144000989431,
-          -2.5773020701217244,
-          17.19986828832733
+          0.03045144000989425,
+          -2.577302070121723,
+          17.199868288327327
         ],
         [
           -1.4187601359555173,
-          0.5133171197882263,
-          15.666821340789806
+          0.5133171197882274,
+          15.666821340789804
         ],
         [
           0.6701447076147136,
-          -1.3448957181463892,
-          14.739579936788198
+          -1.344895718146388,
+          14.739579936788196
         ],
         [
           -1.9009093265358774,
-          -1.3396999031618366,
-          17.670703553063326
+          -1.3396999031618355,
+          17.670703553063323
         ],
         [
-          0.015929085582628906,
-          1.7029637412059442,
-          16.598515246144107
+          0.015929085582628847,
+          1.702963741205945,
+          16.598515246144103
         ],
         [
-          -0.8046079823791267,
-          -1.5266814114308733,
-          15.684608957527784
+          -0.8046079823791268,
+          -1.526681411430872,
+          15.684608957527782
         ],
         [
           1.171987876711113,
-          -0.16946754524398702,
-          14.01201019292224
+          -0.16946754524398602,
+          14.012010192922238
         ],
         [
           0.8010685200128517,
-          -1.950526125700169,
+          -1.9505261257001676,
           16.613474193975556
         ],
         [
           -1.6257978148359846,
-          -0.02659460883019682,
+          -0.02659460883019566,
           16.610368749814977
         ],
         [
           1.9117886656740868,
-          -0.549359654496359,
-          16.613942210564286
+          -0.5493596544963578,
+          16.613942210564282
         ],
         [
           1.7784475406230458,
-          -0.5918505565861554,
+          -0.5918505565861539,
           19.018077642349173
         ],
         [
           -1.4971836152622002,
-          0.017727535451653703,
-          19.014606036781625
+          0.017727535451655018,
+          19.014606036781622
         ],
         [
-          0.1461412536981936,
-          -0.28923052350397965,
-          13.342337261828995
+          0.14614125369819359,
+          -0.28923052350397865,
+          13.342337261828993
         ],
         [
-          -0.13255055202861996,
-          0.989801996024638,
+          -0.13255055202862004,
+          0.9898019960246394,
           20.03524878662521
         ],
         [
-          1.1090476380200587,
-          0.587203509857431,
-          20.036651488272096
+          1.1090476380200585,
+          0.5872035098574323,
+          20.036651488272092
         ],
         [
-          0.41172581405084724,
-          -1.5632160084723516,
-          20.03679208372158
+          0.4117258140508472,
+          -1.5632160084723503,
+          20.036792083721576
         ],
         [
-          -0.8298244587819169,
-          -1.1605262456430425,
-          20.03538638684929
+          -0.829824458781917,
+          -1.1605262456430407,
+          20.035386386849286
         ],
         [
           1.1033280316893723,
-          -0.07999169045409059,
-          12.847164770562491
+          -0.07999169045408967,
+          12.84716477056249
         ],
         [
           -1.0333224271673265,
-          -0.9027152037609524,
-          13.295713551777684
+          -0.9027152037609513,
+          13.295713551777682
         ]
       ],
       "headCollision": null,
@@ -6245,9 +6186,9 @@
       "mechanicalSource": "models/weapons/thirtyeight/view/v_thirtyeight.mdl",
       "registration": {
         "matches": 364,
-        "medianError": 0.0006726868052144147,
-        "maximumError": 0.0225845150879157,
-        "scale": 0.5553998569330878
+        "medianError": 0.0006726868052156125,
+        "maximumError": 0.022584515087912826,
+        "scale": 0.555399856933088
       },
       "reloadPoint": [
         3.0,
@@ -6293,9 +6234,9 @@
       "mechanicalSource": "models/weapons/anaconda/view/v_anaconda.mdl",
       "registration": {
         "matches": 246,
-        "medianError": 5.76438747460487e-05,
-        "maximumError": 0.0022649202343320673,
-        "scale": 0.479772498273512
+        "medianError": 5.7643874747350276e-05,
+        "maximumError": 0.002264920234332721,
+        "scale": 0.47977249827351204
       },
       "reloadPoint": [
         3.0,
@@ -6384,12 +6325,12 @@
       "mechanicalSource": "models/weapons/desert_eagle/wield/w_m_deserteagle.mdl",
       "registration": null,
       "reloadPoint": [
-        0.17518188614868924,
-        0.06872084418600787,
-        -2.1157905132054755
+        0.17518188614868946,
+        0.06872084418600785,
+        -2.1157905132054746
       ],
       "reloadAxis": [
-        0.15012226528675893,
+        0.1501222652867589,
         -0.020910860300736592,
         0.9884462764291516
       ]
@@ -6488,12 +6429,12 @@
       ],
       "maximum": [
         30.32594954752419,
-        1.3310046222296132,
+        1.331004622229613,
         2.6113113207963776
       ],
       "muzzle": [
         30.52594954752419,
-        0.43081429149424316,
+        0.4308142914942425,
         0.6475949120976084
       ],
       "bladeBase": [
@@ -6503,7 +6444,7 @@
       ],
       "bladeTip": [
         9.746051979526367,
-        0.14079175590386805,
+        0.14079175590386794,
         2.6113113207963776
       ],
       "strikePoints": [],
@@ -6525,19 +6466,19 @@
     },
     "supershotgun": {
       "minimum": [
-        -13.285870092794454,
-        -0.2730077946864986,
-        -9.726523761463346
+        -13.285870092794461,
+        -0.273007794686499,
+        -9.726523761463351
       ],
       "maximum": [
-        27.861520158686144,
-        2.0078333242307815,
-        3.7922897941975
+        27.861520158686158,
+        2.007833324230782,
+        3.7922897941974996
       ],
       "muzzle": [
-        28.061520158686143,
-        0.8376459754130052,
-        -1.414534163828571
+        28.061520158686157,
+        0.8376459754130047,
+        -1.4145341638285946
       ],
       "bladeBase": [
         0.0,
@@ -6545,9 +6486,9 @@
         2.0
       ],
       "bladeTip": [
-        7.287825032945845,
+        7.2878250329458485,
         0.8674127647721415,
-        3.7922897941975
+        3.7922897941974996
       ],
       "strikePoints": [],
       "headCollision": null,
@@ -6569,8 +6510,8 @@
     "steyr_aug": {
       "minimum": [
         -14.553011990772928,
-        -0.8823541200334227,
-        -4.063379570005714
+        -0.8823541200334226,
+        -4.063379570005713
       ],
       "maximum": [
         22.972556965160535,
@@ -6579,8 +6520,8 @@
       ],
       "muzzle": [
         23.172556965160535,
-        0.06573821022913434,
-        0.5735222417133703
+        0.06573821022913456,
+        0.573522241713371
       ],
       "bladeBase": [
         0.0,
@@ -6589,7 +6530,7 @@
       ],
       "bladeTip": [
         4.209772487193804,
-        0.397927954597638,
+        0.3979279545976381,
         8.307205286765052
       ],
       "strikePoints": [],
@@ -6612,17 +6553,17 @@
     "remington_m_700": {
       "minimum": [
         -10.614176194589751,
-        -0.7212999673032191,
+        -0.7212999673032192,
         -2.9146482159426994
       ],
       "maximum": [
         32.03400252637077,
-        1.504920054347105,
+        1.5049200543471055,
         2.937150275848782
       ],
       "muzzle": [
         32.23400252637077,
-        0.5217052165626687,
+        0.5217052165626669,
         0.6082378266875442
       ],
       "bladeBase": [
@@ -6632,7 +6573,7 @@
       ],
       "bladeTip": [
         10.709913165890509,
-        0.391810043521943,
+        0.39181004352194315,
         2.937150275848782
       ],
       "strikePoints": [],
@@ -6655,18 +6596,18 @@
     "crossbow": {
       "minimum": [
         -14.41835210654297,
-        -14.495135816711908,
+        -14.49513581671191,
         -2.328419907844129
       ],
       "maximum": [
         27.65081097715981,
-        16.77340638332614,
-        6.054911770512305
+        16.773406383326147,
+        6.054911770512306
       ],
       "muzzle": [
         27.85081097715981,
-        1.6656912386301201,
-        1.0674779098364287
+        1.6656912386301228,
+        1.067477909836428
       ],
       "bladeBase": [
         0.0,
@@ -6675,8 +6616,8 @@
       ],
       "bladeTip": [
         6.61622943530842,
-        1.139135283307116,
-        6.054911770512305
+        1.1391352833071187,
+        6.054911770512306
       ],
       "strikePoints": [],
       "headCollision": null,
@@ -6703,7 +6644,7 @@
       ],
       "maximum": [
         20.415015544963858,
-        1.5012446093452365,
+        1.5012446093452367,
         4.675426013057855
       ],
       "muzzle": [
@@ -6718,7 +6659,7 @@
       ],
       "bladeTip": [
         4.5227696358996115,
-        -0.2571295146663338,
+        -0.2571295146663337,
         4.675426013057855
       ],
       "strikePoints": [],
@@ -6740,19 +6681,19 @@
     },
     "avamp_blade": {
       "minimum": [
-        -2.0419428183301602,
-        0.16180942959452446,
-        -11.139347909729116
+        -1.3362966558190845,
+        -1.6341412641619506,
+        -7.0214333024033735
       ],
       "maximum": [
-        0.4073760693552035,
-        0.8565610161828612,
-        3.330968803151064
+        1.7360925445690734,
+        0.9423874971004766,
+        28.581815616915726
       ],
       "muzzle": [
-        0.6073760693552035,
-        0.3567377614761531,
-        2.417434936625491
+        1.9360925445690733,
+        0.020828274286923548,
+        3.1844295356450196
       ],
       "bladeBase": [
         0.0,
@@ -6760,76 +6701,186 @@
         2.0
       ],
       "bladeTip": [
-        -0.8172833744874783,
-        0.5091852228886928,
-        3.330968803151064
+        0.19989794437499442,
+        -0.345876883530737,
+        28.581815616915726
       ],
       "strikePoints": [
         [
-          -0.8328491676629078,
-          0.5100993154528797,
-          3.330968803151064
+          -0.6671268895097158,
+          -0.516249678362983,
+          28.581815616915726
         ],
         [
-          0.17150625293662342,
-          0.3423274351164922,
-          2.4720745582969967
+          1.7251455024983369,
+          0.019551880306930426,
+          3.0348145451070545
         ],
         [
-          -1.3680291864373721,
-          0.5118436801526273,
-          2.126971131519941
+          -0.07897504085300988,
+          -0.39701329680242214,
+          14.425894296948863
         ],
         [
-          -0.6269389850781233,
-          0.3416176377551302,
-          2.1359613368484194
+          0.8524620961388437,
+          -0.1983916459947261,
+          20.943787638487077
         ],
         [
-          -0.9567045546837859,
-          0.8262682714321639,
-          2.6148826369796367
+          -0.17240982869312726,
+          -0.4113873591129043,
+          8.175127416139473
         ],
         [
-          -0.2363391747653379,
-          0.8236128506829131,
-          2.6235967815798324
+          -1.3253456837625126,
+          -0.6632796615294116,
+          3.4512735483479204
         ],
         [
-          -1.1306167466608723,
-          0.22781972209259638,
-          2.6131020469684003
+          0.47970714879637083,
+          -1.6321439813433098,
+          3.100020094161888
         ],
         [
-          -0.9499834606204735,
-          0.7993217823252171,
-          2.1319954084800687
+          0.4205063442737879,
+          -0.29782781129181035,
+          26.86462973419587
         ],
         [
-          -0.23875792518253694,
-          0.1918731348271346,
-          2.6237293537332818
+          -0.08924436708258768,
+          0.9368434676938902,
+          3.0965317504165477
+        ],
+        [
+          0.4534849520499491,
+          -0.34096742984589284,
+          3.882972230511689
+        ],
+        [
+          1.011743458656785,
+          -0.14730947354387,
+          8.157784251102955
+        ],
+        [
+          1.049941206846866,
+          -0.14535311534983314,
+          14.409382466379482
+        ],
+        [
+          -0.19552577762959586,
+          -0.4321483580376776,
+          20.95923971480075
+        ],
+        [
+          -0.18423941981576714,
+          -0.4078925372650772,
+          3.0612306896563535
+        ],
+        [
+          1.2417336630042384,
+          -1.2438756824098667,
+          3.357835144787842
+        ],
+        [
+          0.683764005313988,
+          0.14762953017038688,
+          3.1942098698324277
+        ],
+        [
+          -0.3260319245482304,
+          -1.6314381151384323,
+          3.4211272352802933
+        ],
+        [
+          -0.79870880398739,
+          0.5896413779370699,
+          3.418152731023582
+        ],
+        [
+          -0.3857835094424053,
+          -0.45341737537480126,
+          3.90835102747535
+        ],
+        [
+          0.7294810236819422,
+          0.9423874971004766,
+          3.3548305968458623
+        ],
+        [
+          -0.09506124127318273,
+          -0.39624175296329034,
+          28.027987888497563
+        ],
+        [
+          -0.9943588304459675,
+          -1.2853476992661759,
+          3.153897953785521
+        ],
+        [
+          -1.2940998197763585,
+          0.010294364997679507,
+          3.1520947922923956
+        ],
+        [
+          1.6705014521576271,
+          -0.7016531619507568,
+          3.0442909069443544
+        ],
+        [
+          1.3741739967436502,
+          0.6228871087957268,
+          3.3321762762470506
+        ],
+        [
+          0.8329798235916934,
+          -0.5216906352278106,
+          3.193292159354973
+        ],
+        [
+          0.9396085706430706,
+          -0.15778769654165015,
+          3.8505708344027587
+        ],
+        [
+          0.17325265188334268,
+          0.11825983601941831,
+          3.2014920673882186
+        ],
+        [
+          0.35838071968828156,
+          -0.7119752298044001,
+          3.2003766760952104
+        ],
+        [
+          0.5453453586483452,
+          -0.324343822361341,
+          8.16472337276227
+        ],
+        [
+          0.6089629742426442,
+          -0.3167177930734108,
+          14.415930209387133
         ]
       ],
       "headCollision": null,
-      "sourceTriangles": 250,
-      "source": "models/weapons/knife/wield/w_m_knife.mdl"
+      "sourceTriangles": 420,
+      "source": "models/weapons/shingunto/wield/w_m_shingunto.mdl"
     },
     "chang_claw": {
       "minimum": [
         -3.7756880708634775,
         -2.6594145474638786,
-        -1.1850378733789313
+        -1.1850378733789304
       ],
       "maximum": [
         2.9821125772855,
-        2.143167436113082,
-        10.603146779967243
+        2.1431674361130817,
+        10.603146779967242
       ],
       "muzzle": [
         3.1821125772855003,
-        0.3936873833292554,
-        0.5410969474861151
+        0.39368738332925535,
+        0.5410969474861147
       ],
       "bladeBase": [
         0.0,
@@ -6838,114 +6889,114 @@
       ],
       "bladeTip": [
         -0.39678774678898865,
-        -0.25812355567539824,
-        10.603146779967243
+        -0.25812355567539846,
+        10.603146779967242
       ],
       "strikePoints": [
         [
-          1.2389653152091973,
-          0.01557149444107471,
-          10.603146779967243
+          1.2389653152091988,
+          0.015571494441074496,
+          10.603146779967242
         ],
         [
-          -2.830217221371839,
+          -2.8302172213718384,
           -1.7787969973091011,
           4.379037925150157
         ],
         [
-          2.0069513677505264,
+          2.0069513677505273,
           -1.8796800889798269,
-          5.129366752722046
+          5.129366752722044
         ],
         [
-          -2.8909996572331536,
-          -0.31669909325667145,
+          -2.890999657233152,
+          -0.3166990932566716,
           9.336248498079998
         ],
         [
-          -0.2033141644689762,
+          -0.20331416446897507,
           -1.2485330160870494,
-          7.69536359754447
+          7.695363597544469
         ],
         [
-          -0.24246776347964222,
+          -0.2424677634796415,
           -0.8110424233541704,
           5.077729078362433
         ],
         [
-          -2.4181773611166912,
+          -2.4181773611166903,
           -1.0208294572653915,
-          7.402167908005692
+          7.4021679080056915
         ],
         [
-          -0.5704963716987497,
-          -0.1101206104817621,
-          9.52356660513315
+          -0.5704963716987482,
+          -0.11012061048176229,
+          9.523566605133148
         ],
         [
-          1.5458409310651255,
-          -0.5564659100825036,
-          7.788374774621044
+          1.5458409310651267,
+          -0.5564659100825037,
+          7.788374774621043
         ],
         [
-          -2.5368122678072287,
-          -0.6847857411017013,
+          -2.5368122678072282,
+          -0.6847857411017014,
           4.6306107984219445
         ],
         [
-          0.14834049353709688,
+          0.14834049353709758,
           -1.857908043982023,
-          4.78405082759532
+          4.784050827595318
         ],
         [
-          1.6858100720837705,
+          1.6858100720837712,
           -0.7877296030290429,
           4.978737625364402
         ],
         [
-          -2.834153324684823,
-          0.1816635713380907,
+          -2.834153324684822,
+          0.18166357133809044,
           10.176237844284548
         ],
         [
-          -0.6525806555977769,
-          0.08123026412400647,
+          -0.6525806555977753,
+          0.08123026412400614,
           10.478240617807158
         ],
         [
-          1.1866482222045553,
-          -0.48984886223575047,
-          9.800356005079653
+          1.186648222204557,
+          -0.4898488622357506,
+          9.800356005079651
         ],
         [
-          -0.4122082406655608,
-          -0.47631463136416213,
-          7.741933178657578
+          -0.4122082406655596,
+          -0.4763146313641623,
+          7.741933178657577
         ],
         [
-          -2.7100214026806646,
-          -0.29338608296359286,
-          7.424657069114548
+          -2.7100214026806633,
+          -0.29338608296359303,
+          7.424657069114547
         ],
         [
-          1.2788505556889667,
+          1.2788505556889678,
           -1.288005730431582,
-          7.870082204298843
+          7.870082204298841
         ],
         [
-          -2.1354700408143548,
+          -2.135470040814354,
           -1.7637523825438832,
-          4.449426231094345
+          4.449426231094344
         ],
         [
-          -0.499257680631738,
+          -0.4992576806317372,
           -1.8734460004454445,
           4.710503403455812
         ],
         [
-          1.4014143677483346,
-          -1.8965016358029871,
-          4.975844617331974
+          1.4014143677483355,
+          -1.896501635802987,
+          4.9758446173319735
         ]
       ],
       "headCollision": null,
@@ -6955,17 +7006,17 @@
     "sheriff_sword": {
       "minimum": [
         -11.222777423121533,
-        -3.0808552173212735,
-        -18.402478016691656
+        -3.080855217321274,
+        -18.40247801669166
       ],
       "maximum": [
         11.109670781053234,
         4.939107021280511,
-        75.31486066469841
+        75.31486066469843
       ],
       "muzzle": [
         11.309670781053233,
-        1.9062613906773036,
+        1.906261390677304,
         4.987204162565782
       ],
       "bladeBase": [
@@ -6975,14 +7026,14 @@
       ],
       "bladeTip": [
         -0.05655332103414956,
-        0.9291259019796185,
-        75.31486066469841
+        0.9291259019796183,
+        75.31486066469843
       ],
       "strikePoints": [
         [
-          -8.051865615655393,
-          -0.7385144707366544,
-          75.31486066469841
+          -8.051865615655394,
+          -0.738514470736656,
+          75.31486066469843
         ],
         [
           10.857001310471425,
@@ -6990,38 +7041,38 @@
           4.188942781709676
         ],
         [
-          9.741457600517371,
-          3.220576203901522,
-          58.3438957749347
+          9.74145760051737,
+          3.2205762039015218,
+          58.34389577493471
         ],
         [
           -11.222777423121533,
-          -0.10530514100039243,
-          5.403923532639253
+          -0.1053051410003926,
+          5.403923532639254
         ],
         [
-          -2.4902134505332665,
-          -0.09138409985998378,
-          60.92292286162053
+          -2.4902134505332683,
+          -0.091384099859985,
+          60.922922861620535
         ],
         [
-          -0.3384572307177214,
-          2.2435802148803146,
+          -0.33845723071772155,
+          2.243580214880315,
           4.6797743382491035
         ],
         [
-          2.224227464169877,
-          1.5513106158644667,
-          69.65035305636944
+          2.224227464169875,
+          1.551310615864465,
+          69.65035305636945
         ],
         [
-          7.2342102662222745,
-          2.665985498789933,
+          7.234210266222273,
+          2.665985498789931,
           64.8095392214394
         ],
         [
-          -2.657343322715193,
-          -0.12388504511396761,
+          -2.6573433227151946,
+          -0.12388504511396899,
           66.81468802474406
         ],
         [
@@ -7030,193 +7081,193 @@
           5.76120488517394
         ],
         [
-          5.370071702702211,
-          1.6593553049540546,
-          55.59536461173232
+          5.37007170270221,
+          1.659355304954054,
+          55.59536461173233
         ],
         [
-          2.5816596111787464,
-          2.2080415418399806,
-          62.14797661023806
+          2.5816596111787447,
+          2.20804154183998,
+          62.14797661023807
         ],
         [
-          -3.6740175122663707,
-          -0.34636858596793213,
+          -3.6740175122663725,
+          -0.34636858596793363,
           72.45896588577172
         ],
         [
           -6.179340228882928,
-          -0.9598701777285653,
-          5.660894346800632
+          -0.9598701777285656,
+          5.6608943468006325
         ],
         [
-          0.3821679276857519,
-          1.7138165595363375,
-          58.26543782834249
+          0.38216792768575036,
+          1.713816559536336,
+          58.2654378283425
         ],
         [
-          1.0563519892582118,
-          0.7043174595746107,
-          65.67964240974467
+          1.05635198925821,
+          0.7043174595746093,
+          65.67964240974469
         ],
         [
-          -6.710654617336566,
-          0.13966519638371336,
-          70.06623562496715
+          -6.7106546173365675,
+          0.1396651963837119,
+          70.06623562496716
         ],
         [
-          4.268729411440389,
-          2.5885195439310076,
+          4.268729411440387,
+          2.588519543931006,
           66.82824546510409
         ],
         [
-          6.042555047767569,
-          2.9779507858211627,
-          58.70730672375131
+          6.042555047767567,
+          2.977950785821162,
+          58.707306723751316
         ],
         [
           10.17283267637092,
-          4.938657431294647,
-          5.521117351634067
+          4.938657431294648,
+          5.521117351634068
         ],
         [
-          7.973173653117026,
-          3.4114094127241583,
-          61.60685235419032
+          7.973173653117025,
+          3.4114094127241574,
+          61.60685235419033
         ],
         [
           -10.285938203908193,
-          -3.0804099890520638,
-          4.333350799923152
+          -3.080409989052064,
+          4.333350799923153
         ],
         [
-          -6.808233607652916,
-          -1.0458641766380252,
-          72.8287082338102
+          -6.808233607652918,
+          -1.0458641766380268,
+          72.82870823381022
         ],
         [
           1.7032668538595477,
           0.44857956247517766,
-          4.690071307989408
+          4.690071307989409
         ],
         [
-          -1.4227015194287866,
-          -0.24939319343253397,
+          -1.4227015194287869,
+          -0.2493931934325341,
           4.672865034111128
         ],
         [
-          -0.029017201811123876,
-          0.465903540326018,
-          70.47867061505221
+          -0.029017201811125777,
+          0.4659035403260161,
+          70.47867061505222
         ],
         [
-          -1.2662819799363756,
-          1.3508308322474976,
-          64.62901721399655
+          -1.2662819799363774,
+          1.3508308322474958,
+          64.62901721399656
         ],
         [
-          0.6683145400977123,
-          0.6157407178812053,
-          63.23170685400709
+          0.6683145400977105,
+          0.6157407178812041,
+          63.2317068540071
         ],
         [
-          -0.7782408330232172,
-          1.4616936767260278,
-          66.86365140354032
+          -0.778240833023219,
+          1.4616936767260267,
+          66.86365140354033
         ],
         [
-          -2.2578503587116026,
-          1.1350521684029984,
+          -2.2578503587116043,
+          1.1350521684029964,
           71.50166042437104
         ],
         [
-          7.9538506530199875,
-          2.2394113001539924,
-          59.524198150848974
+          7.953850653019987,
+          2.2394113001539906,
+          59.52419815084898
         ],
         [
-          2.237376444674999,
-          2.1329106498079238,
+          2.237376444674997,
+          2.132910649807922,
           64.29940656260301
         ],
         [
-          -0.8103199612178846,
-          1.4489856777638668,
-          60.04883443736265
+          -0.8103199612178862,
+          1.448985677763866,
+          60.04883443736266
         ],
         [
-          -5.554148741250717,
-          -0.18184640200162994,
-          74.12180654867143
+          -5.554148741250719,
+          -0.18184640200163152,
+          74.12180654867144
         ],
         [
-          5.205592354085725,
-          2.789882356228064,
-          57.13002060451461
+          5.205592354085724,
+          2.7898823562280635,
+          57.13002060451462
         ],
         [
-          -0.5913049856838983,
-          0.33073755927114,
-          58.5731931159162
+          -0.5913049856839,
+          0.33073755927113885,
+          58.573193115916204
         ],
         [
-          -1.8193792977945868,
-          1.5267916745563679,
+          -1.819379297794587,
+          1.526791674556368,
           4.671476183748405
         ],
         [
-          0.22241862777833848,
-          -0.26827294707204186,
+          0.22241862777833837,
+          -0.268272947072042,
           4.68175594605036
         ],
         [
           1.3066600898266745,
-          2.224726181079281,
-          4.688568423865538
+          2.2247261810792813,
+          4.688568423865539
         ],
         [
           10.848445424278076,
-          1.9062613906773036,
-          5.7839109794807575
+          1.906261390677304,
+          5.783910979480758
         ],
         [
-          -1.7394290526954699,
-          0.07989781989978531,
+          -1.7394290526954717,
+          0.07989781989978353,
           65.37160695753819
         ],
         [
-          3.0786665855234103,
-          1.1542030518309416,
-          63.542673089071464
+          3.078666585523409,
+          1.1542030518309407,
+          63.54267308907147
         ],
         [
-          -2.221240392772641,
-          1.1337104235228161,
-          59.747423458344976
+          -2.2212403927726423,
+          1.1337104235228146,
+          59.74742345834498
         ],
         [
-          -2.3316360072369777,
-          1.1153596001448032,
+          -2.33163600723698,
+          1.1153596001448014,
           67.52199545528303
         ],
         [
-          -6.924014465902204,
-          0.09353784474040878,
-          71.94728626477877
+          -6.924014465902205,
+          0.09353784474040724,
+          71.94728626477878
         ],
         [
-          8.569487260338333,
-          3.542846254802771,
-          59.4560155857736
+          8.569487260338331,
+          3.542846254802769,
+          59.456015585773606
         ],
         [
-          -7.60940393099059,
-          -0.05771994715450833,
-          74.13624022909123
+          -7.6094039309905925,
+          -0.05771994715450994,
+          74.13624022909124
         ],
         [
-          -2.515491561677875,
-          1.073117453112834,
+          -2.5154915616778766,
+          1.0731174531128322,
           66.0449247757154
         ]
       ],
@@ -7226,19 +7277,19 @@
     },
     "crossbow_flaming": {
       "minimum": [
-        -14.41835210654297,
-        -14.495135816711908,
-        -2.328419907844129
+        -11.592111632328713,
+        -1.4411458348843003,
+        -2.213439878201428
       ],
       "maximum": [
-        27.65081097715981,
-        16.77340638332614,
-        6.054911770512305
+        20.656494296360638,
+        1.5414785249941985,
+        3.499581777893871
       ],
       "muzzle": [
-        27.85081097715981,
-        1.6656912386301201,
-        1.0674779098364287
+        20.856494296360637,
+        -0.028852990979356,
+        1.0572483409773499
       ],
       "bladeBase": [
         0.0,
@@ -7246,20 +7297,20 @@
         2.0
       ],
       "bladeTip": [
-        6.61622943530842,
-        1.139135283307116,
-        6.054911770512305
+        4.532191332015962,
+        0.0501663450549491,
+        3.499581777893871
       ],
       "strikePoints": [],
       "headCollision": null,
-      "sourceTriangles": 1368,
-      "source": "models/weapons/crossbow/wield/w_m_crossbow.mdl",
-      "mechanicalSource": "models/weapons/crossbow/wield/w_m_crossbow.mdl",
+      "sourceTriangles": 3744,
+      "source": "models/weapons/breath/wield/w_m_dragonbreath.mdl",
+      "mechanicalSource": "models/weapons/breath/wield/w_m_dragonbreath.mdl",
       "registration": null,
       "reloadPoint": [
-        12.5786202,
-        1.26102435,
-        3.31564417
+        4.0,
+        0.0,
+        -1.0
       ],
       "reloadAxis": [
         1.0,
@@ -7280,7 +7331,7 @@
       ],
       "muzzle": [
         32.20566157506912,
-        0.6113476543702921,
+        0.6113476543702931,
         1.2941008152391191
       ],
       "bladeBase": [
@@ -7862,8 +7913,8 @@
     "vdata/items/item_w_occultblade.txt": {
       "path": "vdata/items/item_w_occultblade.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_occultblade.txt",
-      "bytes": 4019,
-      "sha256": "84b625cf24d74693b5554b116cb5e799bb40e83b2281d015817dcfc15b691c3a"
+      "bytes": 4073,
+      "sha256": "b55f516ae2f76572faf344e63970f0487b9357b368edbf0f66b806a8808bcc6a"
     },
     "models/weapons/katano/wield/w_m_katano.mdl": {
       "path": "models/weapons/katano/wield/w_m_katano.mdl",
@@ -8054,8 +8105,8 @@
     "vdata/items/item_w_thirtyeight.txt": {
       "path": "vdata/items/item_w_thirtyeight.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_thirtyeight.txt",
-      "bytes": 7712,
-      "sha256": "beabf22c5f621060fccc91f1e12efd8da221e01ef57d2f9b686207641ff3d4d7"
+      "bytes": 7980,
+      "sha256": "2f39e818cb498ba14d82dbed9b5305b259f036d7e18db798488561821a57b615"
     },
     "models/weapons/thirtyeight/wield/w_m_thirtyeight.mdl": {
       "path": "models/weapons/thirtyeight/wield/w_m_thirtyeight.mdl",
@@ -8126,8 +8177,8 @@
     "vdata/items/item_w_colt_anaconda.txt": {
       "path": "vdata/items/item_w_colt_anaconda.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_colt_anaconda.txt",
-      "bytes": 13031,
-      "sha256": "bb2e390da69406f8abd30f58fcc13ac74216f2d56a6951a1a61769724f30841d"
+      "bytes": 13078,
+      "sha256": "07e5ed63897b6b65139d97753fae7929c92551bde8330beb13d09abee0975327"
     },
     "models/weapons/anaconda/wield/w_m_anaconda.mdl": {
       "path": "models/weapons/anaconda/wield/w_m_anaconda.mdl",
@@ -8216,8 +8267,8 @@
     "vdata/items/item_w_glock_17c.txt": {
       "path": "vdata/items/item_w_glock_17c.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_glock_17c.txt",
-      "bytes": 8504,
-      "sha256": "caa377fed3ffeb414e4208934c2cb86858bbfdbd3c2d2e2e7a5074910c8d5ea4"
+      "bytes": 8608,
+      "sha256": "547fcf2fa48205f60f81d1fac286075187aab8465d9b0e300cf486b760059256"
     },
     "models/weapons/pistol_glock/wield/w_m_pistol_glock.mdl": {
       "path": "models/weapons/pistol_glock/wield/w_m_pistol_glock.mdl",
@@ -8294,8 +8345,8 @@
     "vdata/items/item_w_deserteagle.txt": {
       "path": "vdata/items/item_w_deserteagle.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_deserteagle.txt",
-      "bytes": 8482,
-      "sha256": "e9e94d3494a9fb722e41e3ae907b2c5b573fd8985a3796b3e7a4ba2a356bd20f"
+      "bytes": 8856,
+      "sha256": "cc886dc60cf79340c9db57f30cd50436287e2e7d37d9780d1553cc07fc5701a7"
     },
     "models/weapons/desert_eagle/wield/w_m_deserteagle.mdl": {
       "path": "models/weapons/desert_eagle/wield/w_m_deserteagle.mdl",
@@ -8372,8 +8423,8 @@
     "vdata/items/item_w_mac_10.txt": {
       "path": "vdata/items/item_w_mac_10.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_mac_10.txt",
-      "bytes": 7511,
-      "sha256": "fe919006b92f91e69ddf0f38ee5a89d6911ad55e3d2b66f43d9f3bf23fe56419"
+      "bytes": 7695,
+      "sha256": "6e0e4b57af6f2ec33f2cfa0cc0270edfcbf33a6b39ab64d04de0deec4d794d57"
     },
     "models/weapons/submachine_mac10/wield/w_m_submachine_mac10.mdl": {
       "path": "models/weapons/submachine_mac10/wield/w_m_submachine_mac10.mdl",
@@ -8450,8 +8501,8 @@
     "vdata/items/item_w_uzi.txt": {
       "path": "vdata/items/item_w_uzi.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_uzi.txt",
-      "bytes": 12771,
-      "sha256": "89adb012aca46b81a78e4692257159255744a14be497577f7f1bef778868a509"
+      "bytes": 13250,
+      "sha256": "3d09aa54ea3d72501f487fb49399b7195ef7becdb0fa4fc435147402fe90154b"
     },
     "models/weapons/submachine_uzi/wield/w_m_submachine_uzi.mdl": {
       "path": "models/weapons/submachine_uzi/wield/w_m_submachine_uzi.mdl",
@@ -8510,8 +8561,8 @@
     "vdata/items/item_w_ithaca_m_37.txt": {
       "path": "vdata/items/item_w_ithaca_m_37.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_ithaca_m_37.txt",
-      "bytes": 8021,
-      "sha256": "db5c6c18882538fe6c83fb83cd58f96654de0f2fef1ee98f27d41b8f43098b1b"
+      "bytes": 8181,
+      "sha256": "653c9ee57f99f47bf1dde23de3647e87eb61bc01c03b321d2d949741132bc9e5"
     },
     "models/weapons/m37/wield/w_m_m37.mdl": {
       "path": "models/weapons/m37/wield/w_m_m37.mdl",
@@ -8570,8 +8621,8 @@
     "vdata/items/item_w_supershotgun.txt": {
       "path": "vdata/items/item_w_supershotgun.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_supershotgun.txt",
-      "bytes": 11999,
-      "sha256": "ed12ff37cff99a263eaeffbbf0aaa5d61bc828f93ba8c02bc1af5ffadc96267c"
+      "bytes": 12359,
+      "sha256": "435425c177651b31d6dc87fc45725cb5d6437b82b86dd81eca1524184eae5fe0"
     },
     "models/weapons/supershotgun/wield/w_m_supershotgun.mdl": {
       "path": "models/weapons/supershotgun/wield/w_m_supershotgun.mdl",
@@ -8630,8 +8681,8 @@
     "vdata/items/item_w_steyr_aug.txt": {
       "path": "vdata/items/item_w_steyr_aug.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_steyr_aug.txt",
-      "bytes": 11183,
-      "sha256": "9627cd3ad3232f8ffcdb2474894b5593544ac3f90f93c807641c778d4edeaab9"
+      "bytes": 11501,
+      "sha256": "c21fc35615c5873f03a135cd8b9e8adde72bb855dc757498050a19a5ef718384"
     },
     "models/weapons/rifle_steyraug/wield/w_m_rifle_steyraug.mdl": {
       "path": "models/weapons/rifle_steyraug/wield/w_m_rifle_steyraug.mdl",
@@ -8708,8 +8759,8 @@
     "vdata/items/item_w_remington_m_700.txt": {
       "path": "vdata/items/item_w_remington_m_700.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_remington_m_700.txt",
-      "bytes": 10704,
-      "sha256": "4d4afa129c51f86d6a8ebf915705f9646216271f70c4cfe1d2ade63548c2d96f"
+      "bytes": 7618,
+      "sha256": "3c1c684da6746d8ea59f56ff9bb7c91f2fe07a6949b56cdf61666b409cf8e406"
     },
     "models/weapons/rifle_rem700/wield/w_m_rifle_rem700.mdl": {
       "path": "models/weapons/rifle_rem700/wield/w_m_rifle_rem700.mdl",
@@ -8774,8 +8825,8 @@
     "vdata/items/item_w_crossbow.txt": {
       "path": "vdata/items/item_w_crossbow.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_crossbow.txt",
-      "bytes": 7294,
-      "sha256": "5661df7d45cfe10ff18e65cf54a0802d7d0a720067cd53b56d37ac846a534acf"
+      "bytes": 7424,
+      "sha256": "c8416ded674688d0028fec7e07cabea580f648d93dd67a28f0ee102414665264"
     },
     "models/weapons/crossbow/wield/w_m_crossbow.mdl": {
       "path": "models/weapons/crossbow/wield/w_m_crossbow.mdl",
@@ -8834,8 +8885,8 @@
     "vdata/items/item_w_flamethrower.txt": {
       "path": "vdata/items/item_w_flamethrower.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_flamethrower.txt",
-      "bytes": 6360,
-      "sha256": "8a78b24e4c0306e6ab40ba2782cdc816c0d14e7f87847f3f31a6b1d58d358418"
+      "bytes": 6426,
+      "sha256": "8804eca57214d6914bd00e5a1d26fb0266dbfa7d521f4b0f4549334aa644680f"
     },
     "models/weapons/flamethrower/wield/w_m_flamethrower.mdl": {
       "path": "models/weapons/flamethrower/wield/w_m_flamethrower.mdl",
@@ -8912,14 +8963,98 @@
     "vdata/items/item_w_avamp_blade.txt": {
       "path": "vdata/items/item_w_avamp_blade.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_avamp_blade.txt",
-      "bytes": 3973,
-      "sha256": "d9521f9c392b95a7461f24291d95eaae10be07780d1d75de55af9c2225df7914"
+      "bytes": 4445,
+      "sha256": "f87d69eef8a884763d151febf6d99829fee61e8cff4d20db5bd23110a0df8c18"
+    },
+    "models/weapons/shingunto/wield/w_m_shingunto.mdl": {
+      "path": "models/weapons/shingunto/wield/w_m_shingunto.mdl",
+      "source": "Unofficial_Patch/models/weapons/shingunto/wield/w_m_ShinGunto.mdl",
+      "bytes": 25377,
+      "sha256": "d2a3869f84f9fd72e8b6249333ea3f3cab95fd2248918062c4d78c220082aa01"
+    },
+    "models/weapons/shingunto/wield/w_m_shingunto.dx80.vtx": {
+      "path": "models/weapons/shingunto/wield/w_m_shingunto.dx80.vtx",
+      "source": "Unofficial_Patch/models/weapons/shingunto/wield/w_m_ShinGunto.dx80.vtx",
+      "bytes": 6108,
+      "sha256": "48d8a5a20fc3851d3a6fbc958b4b213a1e2f4602d202fe2277d80aaae2060f45"
+    },
+    "materials/models/weapons/shingunto/blade.vmt": {
+      "path": "materials/models/weapons/shingunto/blade.vmt",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/blade.vmt",
+      "bytes": 205,
+      "sha256": "fcb32e87097b8ae29c9fe971e5efc4b29c7b889b7acc286d91801fe0de568bb6"
+    },
+    "materials/models/weapons/shingunto/blade.tth": {
+      "path": "materials/models/weapons/shingunto/blade.tth",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/blade.tth",
+      "bytes": 260,
+      "sha256": "e702eae561a51fc89f9fda9b93d92b90f0bfa8d8abfed5f11163aa835d9f046c"
+    },
+    "materials/models/weapons/shingunto/blade.ttz": {
+      "path": "materials/models/weapons/shingunto/blade.ttz",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/blade.ttz",
+      "bytes": 7076,
+      "sha256": "a38d55e4d1e583bb272d26d8cc44345bc78e1486a906eb833178c00997243493"
+    },
+    "materials/models/weapons/shingunto/fitting.vmt": {
+      "path": "materials/models/weapons/shingunto/fitting.vmt",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/fitting.vmt",
+      "bytes": 185,
+      "sha256": "d43764f5d14c2843087a02a9abac4430f916c4ad7ac487112e32d44db15db2b8"
+    },
+    "materials/models/weapons/shingunto/fitting.tth": {
+      "path": "materials/models/weapons/shingunto/fitting.tth",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/fitting.tth",
+      "bytes": 284,
+      "sha256": "482b8146fa857bbb5da77026adc7c0484a6694928c788dc88606e3e91756fcfd"
+    },
+    "materials/models/weapons/shingunto/fitting.ttz": {
+      "path": "materials/models/weapons/shingunto/fitting.ttz",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/fitting.ttz",
+      "bytes": 654,
+      "sha256": "371efde291ff19776e24df8d044de3a2b7153356b4d4f2d05339306a6a797c01"
+    },
+    "materials/models/weapons/shingunto/handle.vmt": {
+      "path": "materials/models/weapons/shingunto/handle.vmt",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/handle.vmt",
+      "bytes": 195,
+      "sha256": "5eacab27b41753bfc6c928baebadbd3d823834dafec47f22d41e6410fa2f8981"
+    },
+    "materials/models/weapons/shingunto/handle.tth": {
+      "path": "materials/models/weapons/shingunto/handle.tth",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/handle.tth",
+      "bytes": 260,
+      "sha256": "19fb8f8a5587962f15ddb0599b5de654080f57ca0c219bfd8cf9d7554512b2ad"
+    },
+    "materials/models/weapons/shingunto/handle.ttz": {
+      "path": "materials/models/weapons/shingunto/handle.ttz",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/handle.ttz",
+      "bytes": 7265,
+      "sha256": "54cc1cc551e3290fd4a0c97b048873575f40e66f2fb691158339bdcc6a0194ad"
+    },
+    "materials/models/weapons/shingunto/tsuba.vmt": {
+      "path": "materials/models/weapons/shingunto/tsuba.vmt",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/tsuba.vmt",
+      "bytes": 183,
+      "sha256": "3b894718792cccc189b69e0bbb953442de70983f19d407976834e7f11606eacf"
+    },
+    "materials/models/weapons/shingunto/tsuba.tth": {
+      "path": "materials/models/weapons/shingunto/tsuba.tth",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/tsuba.tth",
+      "bytes": 292,
+      "sha256": "96edfc237ccb849f1125def4403b189549ea705cb4c7c429bc754cf18363f937"
+    },
+    "materials/models/weapons/shingunto/tsuba.ttz": {
+      "path": "materials/models/weapons/shingunto/tsuba.ttz",
+      "source": "Unofficial_Patch/materials/models/weapons/shingunto/tsuba.ttz",
+      "bytes": 2240,
+      "sha256": "6be7dfd1745f887cb0b1a622a508cefa767fddfffbd07313e1a95f88a792bbca"
     },
     "vdata/items/item_w_chang_claw.txt": {
       "path": "vdata/items/item_w_chang_claw.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_chang_claw.txt",
-      "bytes": 3124,
-      "sha256": "b9e49a5bb875cea81830429c8229ad3e25cd7ac1a4856c6ce9dcc7f99fd6b7be"
+      "bytes": 3212,
+      "sha256": "253e982ac468d4a13ac017274a413865f598c161678e641f6cdee0f3f6732359"
     },
     "models/weapons/handleclaws/ground/g_handleclaws.mdl": {
       "path": "models/weapons/handleclaws/ground/g_handleclaws.mdl",
@@ -8969,17 +9104,11 @@
       "bytes": 4186,
       "sha256": "49400291c26e67f672ef19be17b316f1100bcbe273717f0bea314c40a9618339"
     },
-    "sound/weapons/melee/claws/deploy.wav": {
-      "path": "sound/weapons/melee/claws/deploy.wav",
-      "source": "Vampire/pack000.vpk:sound/weapons/melee/claws/deploy.wav",
-      "bytes": 5850,
-      "sha256": "53fb297512d6d770165de2744fe8aaec9031795282426f078e5d862d7c0baac4"
-    },
     "vdata/items/item_w_sheriff_sword.txt": {
       "path": "vdata/items/item_w_sheriff_sword.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_sheriff_sword.txt",
-      "bytes": 3882,
-      "sha256": "074b295709c7bc997a4b9ad433cf69178607a019887c885b259a9dc6a6466838"
+      "bytes": 4212,
+      "sha256": "e30bdf282cc22b0213abbc7bc1c2743165f338ad2d7f2da878dbb2c2e50c073b"
     },
     "models/weapons/sheriff_sword/wield/sheriff_sword.mdl": {
       "path": "models/weapons/sheriff_sword/wield/sheriff_sword.mdl",
@@ -9032,14 +9161,62 @@
     "vdata/items/item_w_crossbow_flaming.txt": {
       "path": "vdata/items/item_w_crossbow_flaming.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_crossbow_flaming.txt",
-      "bytes": 7306,
-      "sha256": "2af0776ec9a367329402b0f9bf9e7d704820fc4b45e3da5053bf99fce8782513"
+      "bytes": 8683,
+      "sha256": "4b7896a0768b6bb53768a4afc24f5b69cd876ece43b86ff6c412d071f7099f43"
+    },
+    "models/weapons/breath/wield/w_m_dragonbreath.mdl": {
+      "path": "models/weapons/breath/wield/w_m_dragonbreath.mdl",
+      "source": "Unofficial_Patch/models/weapons/breath/wield/w_m_dragonbreath.mdl",
+      "bytes": 256821,
+      "sha256": "dbc153a13bdbeb23919cf82b6ef8e979ed6f4cb354bf31a8755fbc3eb5c05500"
+    },
+    "models/weapons/breath/wield/w_m_dragonbreath.dx80.vtx": {
+      "path": "models/weapons/breath/wield/w_m_dragonbreath.dx80.vtx",
+      "source": "Unofficial_Patch/models/weapons/breath/wield/w_m_dragonbreath.dx80.vtx",
+      "bytes": 60748,
+      "sha256": "6572960656f35d438b5c4f2421125fe294a57d8763299b8d26629a80e79d17a4"
+    },
+    "materials/models/weapons/breath/breath_super.vmt": {
+      "path": "materials/models/weapons/breath/breath_super.vmt",
+      "source": "Unofficial_Patch/materials/models/weapons/breath/breath_super.vmt",
+      "bytes": 228,
+      "sha256": "427a78fecc88731872a5b6ff2d9042cdab64e34b5244a06b2446155115d99a83"
+    },
+    "materials/models/weapons/breath/breath_super.tth": {
+      "path": "materials/models/weapons/breath/breath_super.tth",
+      "source": "Unofficial_Patch/materials/models/weapons/breath/breath_super.tth",
+      "bytes": 308,
+      "sha256": "4bfb9a6a4f758726df82dcfffadbdc70e239aadee16dedb9b393bbdf6df1a6e6"
+    },
+    "materials/models/weapons/breath/breath_super.ttz": {
+      "path": "materials/models/weapons/breath/breath_super.ttz",
+      "source": "Unofficial_Patch/materials/models/weapons/breath/breath_super.ttz",
+      "bytes": 1232262,
+      "sha256": "ff5257b6eed50fb60d4dfefaeb17243f18195d92989c33986fdd4e39c2461568"
+    },
+    "sound/weapons/ranged/attack_1.wav": {
+      "path": "sound/weapons/ranged/attack_1.wav",
+      "source": "Vampire/pack009.vpk:sound/weapons/ranged/attack_1.wav",
+      "bytes": 11482,
+      "sha256": "ee2d58513db6a10a568c4c03238ca68f6930e5389ad9890142a7e18ffa8f6889"
+    },
+    "sound/weapons/ranged/botch.wav": {
+      "path": "sound/weapons/ranged/botch.wav",
+      "source": "Vampire/pack009.vpk:sound/weapons/ranged/botch.wav",
+      "bytes": 4314,
+      "sha256": "67928d34a2964aa16ca99f149b355159be674dbca3dc45bcb82f0709ed899ceb"
+    },
+    "sound/weapons/ranged/put_away.wav": {
+      "path": "sound/weapons/ranged/put_away.wav",
+      "source": "Vampire/pack000.vpk:sound/weapons/ranged/put_away.wav",
+      "bytes": 4826,
+      "sha256": "266735efb56e7ec1dafeef235a54fd4c05b767a9e0fc36c10060b83bfa220e52"
     },
     "vdata/items/item_w_rem_m_700_bach.txt": {
       "path": "vdata/items/item_w_rem_m_700_bach.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_rem_m_700_bach.txt",
-      "bytes": 10195,
-      "sha256": "e6809a369934fb903ecb8ea31b38e317aa0b58902ae8494d5e594800fb48969a"
+      "bytes": 10613,
+      "sha256": "6d5b312544e8d35658b6c609ff1b30eaa5231fa4988c0b6449c3171cb46437ea"
     },
     "models/weapons/rifle_rem700/wield/w_m_rifle_rem700_bach.mdl": {
       "path": "models/weapons/rifle_rem700/wield/w_m_rifle_rem700_bach.mdl",
@@ -9080,8 +9257,8 @@
     "vdata/items/item_w_grenade_frag.txt": {
       "path": "vdata/items/item_w_grenade_frag.txt",
       "source": "Unofficial_Patch/vdata/items/item_w_grenade_frag.txt",
-      "bytes": 5138,
-      "sha256": "d42bb9827ac16e3b99f39837f89ec4d55f7abc92b7a3aea667ec15b94f3c2aa1"
+      "bytes": 9065,
+      "sha256": "f05a8618ab39044b3c458503c3ef496942f1087fe5faeb7973362292817d7e9b"
     },
     "models/weapons/grenade/pineapple/wield/w_m_pineapple.mdl": {
       "path": "models/weapons/grenade/pineapple/wield/w_m_pineapple.mdl",

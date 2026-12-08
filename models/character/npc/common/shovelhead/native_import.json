@@ -226,25 +226,25 @@
     },
     "materials/models/character/npc/common/shovelhead/eyeball_l.vmt": {
       "path": "materials/models/character/npc/common/shovelhead/eyeball_l.vmt",
-      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/shovelhead/eyeball_l.vmt",
+      "source": "Vampire/materials/models/character/npc/common/shovelhead/eyeball_l.vmt",
       "bytes": 127,
       "sha256": "25028a671823af1733f2eacbce9e4aff962a0a94c1954fa03a2efb0076c754f3"
     },
     "materials/models/character/npc/common/shovelhead/eyeball_r.vmt": {
       "path": "materials/models/character/npc/common/shovelhead/eyeball_r.vmt",
-      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/shovelhead/eyeball_r.vmt",
+      "source": "Vampire/materials/models/character/npc/common/shovelhead/eyeball_r.vmt",
       "bytes": 127,
       "sha256": "9f52c213399d1eb702b17c2f733c835cacb3e33b7318086c20a4415bba5b0d28"
     },
     "materials/models/character/npc/common/shovelhead/shovelheadbody.vmt": {
       "path": "materials/models/character/npc/common/shovelhead/shovelheadbody.vmt",
-      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/shovelhead/shovelheadbody.vmt",
+      "source": "Vampire/materials/models/character/npc/common/shovelhead/shovelheadbody.vmt",
       "bytes": 99,
       "sha256": "a929948b99fba1af16f2be91ccb49675cb71919fbe8e024b43db0d929bc9b7f2"
     },
     "materials/models/character/npc/common/shovelhead/shovelheadface.vmt": {
       "path": "materials/models/character/npc/common/shovelhead/shovelheadface.vmt",
-      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/shovelhead/shovelheadface.vmt",
+      "source": "Vampire/materials/models/character/npc/common/shovelhead/shovelheadface.vmt",
       "bytes": 118,
       "sha256": "a3a3c1ec9f2db8a5e25ba0ff73b581975e676561ec484cf4718bc3ff6c13834c"
     },
@@ -298,49 +298,49 @@
     },
     "materials/models/character/eyes/eyeball_black.tth": {
       "path": "materials/models/character/eyes/eyeball_black.tth",
-      "source": "Vampire/pack002.vpk:materials/models/character/eyes/eyeball_black.tth",
+      "source": "Vampire/materials/models/character/eyes/eyeball_black.tth",
       "bytes": 276,
       "sha256": "3e7456bd4ae87e1fc22420e5404efbb259d212288c60b6ebeb07f1f76d708eda"
     },
     "materials/models/character/eyes/eyeball_black.ttz": {
       "path": "materials/models/character/eyes/eyeball_black.ttz",
-      "source": "Vampire/pack002.vpk:materials/models/character/eyes/eyeball_black.ttz",
+      "source": "Vampire/materials/models/character/eyes/eyeball_black.ttz",
       "bytes": 23,
       "sha256": "205a1ee96aeab8263265ec2de0eba32c9b02a7298a8976d0c66e89190d69583c"
     },
     "materials/models/character/eyes/shovelhead.tth": {
       "path": "materials/models/character/eyes/shovelhead.tth",
-      "source": "Vampire/pack002.vpk:materials/models/character/eyes/shovelhead.tth",
+      "source": "Vampire/materials/models/character/eyes/shovelhead.tth",
       "bytes": 316,
       "sha256": "22e9ebafba443719be4dbe2d6a3b9b3922f82fa5ea7a21a888fdcf182af1ed95"
     },
     "materials/models/character/eyes/shovelhead.ttz": {
       "path": "materials/models/character/eyes/shovelhead.ttz",
-      "source": "Vampire/pack002.vpk:materials/models/character/eyes/shovelhead.ttz",
+      "source": "Vampire/materials/models/character/eyes/shovelhead.ttz",
       "bytes": 1347,
       "sha256": "4727b065f49f759f38cf62d111676178034c1846917741f3d3efee6f3a7166a6"
     },
     "materials/models/character/npc/common/shovelhead/shovelheadbody.tth": {
       "path": "materials/models/character/npc/common/shovelhead/shovelheadbody.tth",
-      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/shovelhead/shovelheadbody.tth",
+      "source": "Vampire/materials/models/character/npc/common/shovelhead/shovelheadbody.tth",
       "bytes": 276,
       "sha256": "7b34f85631baa30e7c1979ad56db8611c50014133e8fe17bba515bff9e78acfe"
     },
     "materials/models/character/npc/common/shovelhead/shovelheadbody.ttz": {
       "path": "materials/models/character/npc/common/shovelhead/shovelheadbody.ttz",
-      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/shovelhead/shovelheadbody.ttz",
+      "source": "Vampire/materials/models/character/npc/common/shovelhead/shovelheadbody.ttz",
       "bytes": 153703,
       "sha256": "b8870271ee31acb6c9892d9d863ea259be0f9494e9d7756a09e51d584d487a65"
     },
     "materials/models/character/npc/common/shovelhead/shovelheadface.tth": {
       "path": "materials/models/character/npc/common/shovelhead/shovelheadface.tth",
-      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/shovelhead/shovelheadface.tth",
+      "source": "Vampire/materials/models/character/npc/common/shovelhead/shovelheadface.tth",
       "bytes": 340,
       "sha256": "7108bfe0e61c89acdb2915f0c04f243d5d4b5ec1fb5d00a9b512bde264d17ae8"
     },
     "materials/models/character/npc/common/shovelhead/shovelheadface.ttz": {
       "path": "materials/models/character/npc/common/shovelhead/shovelheadface.ttz",
-      "source": "Vampire/pack002.vpk:materials/models/character/npc/common/shovelhead/shovelheadface.ttz",
+      "source": "Vampire/materials/models/character/npc/common/shovelhead/shovelheadface.ttz",
       "bytes": 124908,
       "sha256": "a48d125237d899b6e8a2cc04035b3bdfe9aa07298d5a909359ddc62d31a5330e"
     }
