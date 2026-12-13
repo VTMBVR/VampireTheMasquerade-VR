@@ -9,7 +9,16 @@
         <Label id="Instructions" class="Instructions" text="Select a weapon at the control panel." />
         <Label id="Checklist" class="Checklist" text="" />
         <Label id="Progress" class="Progress" text="0 / 29 tested" />
-        <Label id="Holsters" class="Holsters" text="" />
-        <Label id="HolsterHelp" class="Footer" text="" />
+        <Panel class="Divider" />
+        <Label class="InventoryTitle" text="ИНВЕНТАРЬ ALYX" />
+        <Label id="Page" class="Page" text="Alyx" />
+        <Label class="Topic Wheel" text="ВЫБОР" />
+        <Label id="WheelHelp" class="Detail Wheel" text="" />
+        <Label class="Topic Pages" text="СТРАНИЦЫ" />
+        <Label id="PageHelp" class="Detail Pages" text="" />
+        <Label class="Topic Bag" text="РЮКЗАК" />
+        <Label id="BackpackHelp" class="Detail Bag" text="" />
+        <Label class="Topic Hip" text="КОБУРЫ" />
+        <Label id="Holsters" class="Detail Hip" text="" />
     </ClientUIDialogPanel>
 </root>

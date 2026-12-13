@@ -1,0 +1,12 @@
+Layer0
+{
+    shader "vr_complex.vfx"
+    F_RENDER_BACKFACES 1
+    F_SELF_ILLUM 1
+    TextureColor "[0.96 0.98 1.0 1.0]"
+    TextureSelfIllumMask "[1.0 1.0 1.0 1.0]"
+    g_flSelfIllumScale "1.0"
+    g_flSelfIllumBrightness "0.0"
+    g_flSelfIllumAlbedoFactor "1.0"
+    g_vSelfIllumTint "[0.90 0.96 1.00 0.00]"
+}

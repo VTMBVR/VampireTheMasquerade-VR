@@ -1630,12 +1630,12 @@
             "model": "models/weapons/arsenal/mac_10/parts/slide.vmdl",
             "looseModel": "models/weapons/arsenal/mac_10/parts/slide_loose.vmdl",
             "pivot": [
-              2.3184307649999996,
-              0.234063205,
-              5.31785387
+              5.251868215,
+              0.596518594,
+              5.22632162
             ],
             "travel": [
-              -1.5,
+              -1.8,
               0.0,
               0.0
             ],
@@ -1645,31 +1645,32 @@
               0.0
             ],
             "tip": [
-              2.796156919347827,
-              0.36388075117391305,
-              0.30008357913043415
+              0.024171118823529625,
+              -0.006314193999999773,
+              0.3850231132352926
             ],
             "base": [
-              0.6853787839166672,
-              0.19609998509166654,
-              -0.18240999374999944
+              0.0031312659090909634,
+              0.006866438545454545,
+              -0.29005865363636385
             ],
             "minimum": [
-              -5.192406645,
-              -1.389994415,
-              -0.34885172000000075
+              -0.4308232649999999,
+              -0.43965266599999997,
+              -0.44038397000000007
             ],
             "maximum": [
-              5.192406645,
-              1.389994415,
-              0.34885171999999987
+              0.4308232649999999,
+              0.43965266599999997,
+              0.44038397000000007
             ],
             "visualOnly": false,
             "return": true,
-            "triangles": 47,
+            "triangles": 88,
             "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
           }
         ],
+        "independentHandle": true,
         "caliberId": 1,
         "ammoKind": "magazine",
         "looseRoundModel": "models/weapons/arsenal/shared/round_9mm/cartridge_loose.vmdl",
@@ -1894,6 +1895,7 @@
             "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
           }
         ],
+        "independentHandle": true,
         "caliberId": 1,
         "ammoKind": "magazine",
         "looseRoundModel": "models/weapons/arsenal/shared/round_9mm/cartridge_loose.vmdl",
@@ -2050,8 +2052,8 @@
       "nativeModel": "models/weapons/arsenal/ithaca_m_37/weapon_native.vmdl",
       "nativeGripOffset": [
         0.0,
-        0.0,
-        0.0
+        -0.65,
+        1.05
       ]
     },
     {
@@ -3246,51 +3248,51 @@
       "reach": 8192,
       "secondary": [],
       "mechanics": {
-        "kind": "pump",
+        "kind": "hinge",
         "grip": "longgun",
         "parts": [
           {
-            "role": "pump",
-            "model": "models/weapons/arsenal/crossbow_flaming/parts/pump.vmdl",
-            "looseModel": "models/weapons/arsenal/crossbow_flaming/parts/pump_loose.vmdl",
+            "role": "hinge",
+            "model": "models/weapons/arsenal/crossbow_flaming/parts/hinge.vmdl",
+            "looseModel": "models/weapons/arsenal/crossbow_flaming/parts/hinge_loose.vmdl",
             "pivot": [
-              14.185485450000002,
-              -0.07361880499999995,
-              1.032470414
+              9.35,
+              0.12,
+              1.1
             ],
             "travel": [
-              -3.0,
+              0.0,
               0.0,
               0.0
             ],
             "rotation": [
               0.0,
-              0.0,
+              36.0,
               0.0
             ],
             "tip": [
-              -2.218735891666668,
-              -0.6530901963833334,
-              0.6838522409999999
+              -2.3282362768421025,
+              -0.08912817766035086,
+              1.9805745438596474
             ],
             "base": [
-              1.4647890106060615,
-              0.10230560768787879,
-              -0.660896331848485
+              8.788679223880605,
+              0.058221248586567104,
+              -0.737999176074627
             ],
             "minimum": [
-              -3.2357797500000007,
-              -1.083041055,
-              -0.850003606
+              -2.8241974,
+              -1.3641028099999999,
+              -0.917533192
             ],
             "maximum": [
-              3.235779749999999,
-              1.083041055,
-              0.850003606
+              11.306494299999999,
+              1.4194631000000002,
+              2.18357854
             ],
             "visualOnly": false,
             "return": false,
-            "triangles": 178,
+            "triangles": 1088,
             "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
           }
         ],

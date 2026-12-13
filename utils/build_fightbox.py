@@ -31,6 +31,8 @@ def prepare_sources(root, sdk, bloodlines_root=None):
     print('Fitted hand poses:',prepare_grip_fit(root),flush=True)
     from prepare_native_weapon_models import prepare as prepare_native_models
     print('Native receivers:',prepare_native_models(root),flush=True)
+    from prepare_inventory_models import prepare as prepare_inventory
+    print('Native inventory models:',prepare_inventory(root),flush=True)
 
 
 def resource_list(root):

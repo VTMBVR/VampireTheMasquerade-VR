@@ -8,6 +8,7 @@ local mechanics=require('weapon_mechanics')
 local componentFactory=require('weapon_parts')
 local effects=require('weapon_effects')
 local hands=require('weapon_hands')
+local backpack=require('arsenal_backpack')
 local opticFactory=require('weapon_optics')
 local profile,magazine=nil,nil
 local components=nil
@@ -203,7 +204,10 @@ function WeaponReload(ammo)
     local accepted,inserted=magazine:Insert(quantity)
     if not inserted then return false end
     ammo:Attribute_SetIntValue('weapon_ammo_quantity',quantity-accepted)
-    if kind==1 or kind==4 or quantity==accepted then hands.ConsumeAmmo(ammo)end
+    if backpack.Native(ammo)then
+        if quantity>accepted then backpack.Remainder(profile,kind,quantity-accepted,ammo:GetAbsOrigin())end
+        hands.ConsumeAmmo(ammo)
+    elseif kind==1 or kind==4 or quantity==accepted then hands.ConsumeAmmo(ammo)end
     components:Build();EmitSoundOn('Pistol.ClipInsert',thisEntity);record(4);persist();return true
 end
 function WeaponOperate(role)
@@ -234,7 +238,7 @@ function WeaponOperate(role)
     persist();return true
 end
 function WeaponClose(role)
-    if role=='slide'or role=='bolt'or role=='pump'or role=='cylinder'or role=='cocking'then
+    if role=='slide'or role=='bolt'or role=='pump'or role=='cylinder'or role=='cocking'or role=='hinge'then
         magazine:Close();EmitSoundOn('Pistol.CloseSlide',thisEntity);persist()
     end
 end
@@ -313,7 +317,7 @@ local function melee()
     local points={}
     for _,i in ipairs(strikes)do points[#points+1]=thisEntity:GetAttachmentOrigin(i)end
     if #points==0 then local base=attachment('blade_base');local tip=attachment('blade_tip');points=sweep.Points(base,tip)end
-    for _,hit in ipairs(detector:Step(points,Time(),held,held and targets.All()or{}))do
+    for _,hit in ipairs(detector:Step(points,Time(),held,held and targets.All()or{},targets.Contact,thisEntity))do
         local damage=hit.damage*profile.damage/24
         targets.Damage(thisEntity,owner,hit.target,damage,profile.damageType,hit.position,hit.velocity*.25);haptic();sound('fire')
     end
@@ -373,11 +377,20 @@ function WeaponThink()
             end
             previousDown=down
             local eject=hands.Button(hand,10);local release=hands.Button(hand,11)
-            if eject and not lastEject then
-                WeaponOperate(magazine.kind=='tank'and'tank'or(magazine.kind=='revolver'and'cylinder'or'magazine'))
-            end
-            if release and not lastRelease and magazine.kind=='magazine'and magazine.open==1 then
-                components:Animate('slide',0,.03);WeaponClose('slide')
+            if not components.active then
+                -- Controller profiles can report either action, or both for
+                -- the same press. Treat the two as a single edge here.
+                if magazine.kind=='revolver'then
+                    if (eject or release)and not(lastEject or lastRelease)then
+                        if magazine.open==1 then WeaponClose('cylinder')
+                        else WeaponOperate('cylinder')end
+                        components:Animate('cylinder',magazine.open,.08)
+                    end
+                elseif eject and not lastEject and(magazine.kind=='tank'or magazine.kind=='magazine')then
+                    WeaponOperate(magazine.kind)
+                elseif release and not lastRelease and magazine.kind=='magazine'and magazine.open==1 then
+                    components:Animate('slide',0,.03);WeaponClose('slide')
+                end
             end
             lastEject,lastRelease=eject,release
         end
@@ -394,6 +407,10 @@ function WeaponThink()
     if profile.kind=='melee'then melee()
     elseif profile.kind=='gun'then
         local socket=components:Socket()
+        if held and handId~=nil then
+            local offered=hands.Held(1-handId)
+            if backpack.Native(offered)and not valid(offered:GetMoveParent())then WeaponReload(offered)end
+        end
         for _,ammo in ipairs(Entities:FindAllByClassnameWithin('prop_physics',socket,12))do
             if ammo~=thisEntity and WeaponReload(ammo)then break end
         end

@@ -51,6 +51,9 @@ In VR, point an empty hand at a button and press/release the trigger.
 The panel uses the same raw trigger input as the dialogue UI.
 Build it with
 `python utils/build_fightbox.py --alyx-root "<Half-Life Alyx installation>"`.
+This command builds the arena, its resources and the scripts directly from
+the prepared sources. It also works without the local Asylum music file
+(`sounds/music/asylum/isolated.wav`) required by the full project builder.
 The shared male animation prefab is `models/character/shared/prefabs/male/enemy.vmdl_prefab`;
 its graph is `animgraphs/enemy.vanmgrph`. The target uses `prop_dynamic` for the
 native damage callback. Local steering checks walls, ground and line of sight;
@@ -88,14 +91,43 @@ Bullets/pellets respect world obstruction; crossbow bolts travel with gravity.
 The flamethrower uses a short cone, and an armed grenade explodes after 3.5 seconds.
 This arena implementation damages training enemies, not the player.
 
+The first katana uses the same carry settings as a replacement from the
+panel. Breakable props receive native damage from direct hits and swept
+contacts. Static scenery still blocks the trace. Overlapping contact samples
+count as one impact per object during a swing.
+
 **Ammunition** supplies the selected gun's magazines, individual rounds, bolts or
 fuel tank. Loose magazines stay out of the wrist pockets. To recover a dropped
 magazine, squeeze the pickup control with an empty hand near it on the table.
+
+**Alyx inventory.** The native selector holds four Bloodlines items per page.
+Hold the selector open and squeeze the grip on your empty other hand once.
+Release the selector and open it again to see the next page. After the last
+Bloodlines page you get the original Alyx slots. Repeat the gesture to return
+to the first page. Selecting the center hand puts the item away. Each type
+keeps its own state when you switch pages.
+
+**Alyx backpack.** Take a full magazine from the ammunition table and release
+it behind your shoulder. With a Bloodlines item selected, reach back with
+your free hand and squeeze the grip to retrieve a supply. The native selector
+shows the shared reserve for the generic Alyx inventory items. Partially used
+magazines stay in the world.
 
 Nearby handles and open loading ports show a small world-space guide. Mechanism
 motion follows the tracked off hand relative to the receiver, including bolt
 rotation. Held weapons ignore the player's hand/tool colliders while retaining
 their collisions with the world and enemies.
+
+The guide highlights the part selected by the free hand. A short drag can
+be cancelled. The gold release prompt confirms that the tracked gesture has
+reached the end of its travel. On revolvers the native reload and release
+actions both toggle the same animation. Simultaneous bindings count once.
+
+The Braddock and Lassiter models use separate animated controls. Both
+start at rest after the counter reaches zero. Dragon's Breath has a hinged
+animation with a moving interaction marker and two inventory units. The
+Utica M37 retains its linear animation. The in-game checklist board shows
+the wheel controls, the current page, backpack and holster hints.
 
 - Pistols and automatics: pull out the magazine, insert a compatible magazine,
   then rack the slide if the chamber is empty. A chambered round survives a

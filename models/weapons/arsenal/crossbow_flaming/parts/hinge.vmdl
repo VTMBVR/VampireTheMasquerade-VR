@@ -15,7 +15,7 @@
                 children = [
                     {
                         _class = "RenderMeshFile"
-                        filename = "models/weapons/arsenal/crossbow_flaming/parts/pump_loose.smd"
+                        filename = "models/weapons/arsenal/crossbow_flaming/parts/hinge.smd"
                     }
                 ]
             },
@@ -33,15 +33,46 @@
                     }
                 ]
             },
-            {_class="AttachmentList" children=[
-{
+            {
+                _class = "AnimationList"
+                children = [
+                    {
+                        _class = "AnimFile"
+                        name = "interact"
+                        source_filename = "models/weapons/arsenal/crossbow_flaming/parts/hinge_interact.smd"
+                        framerate = 30.0
+                        looping = false
+                        fade_in_time = 0.0
+                        fade_out_time = 0.0
+                    }
+                ]
+            },
+            {
+                _class = "AttachmentList"
+                children = [
+                    {
+                        _class = "Attachment"
+                        name = "part_grip"
+                        parent_bone = "interact"
+                        relative_origin = [
+                            4.8,
+                            -0.16,
+                            -0.07
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+                    {
                         _class = "Attachment"
                         name = "hand_attachment"
-                        parent_bone = "static_prop"
+                        parent_bone = "interact"
                         relative_origin = [
-                            0.0,
-                            0.0,
-                            0.0
+                            4.8,
+                            -0.16,
+                            -0.07
                         ]
                         relative_angles = [
                             0.0,
@@ -49,14 +80,14 @@
                             0.0
                         ]
                     },
-{
+                    {
                         _class = "Attachment"
-                        name = "ammo_tip"
-                        parent_bone = "static_prop"
+                        name = "part_socket"
+                        parent_bone = "interact"
                         relative_origin = [
-                            -2.218735891666668,
-                            -0.6530901963833334,
-                            0.6838522409999999
+                            -2.5,
+                            0.0,
+                            1.45
                         ]
                         relative_angles = [
                             0.0,
@@ -64,60 +95,31 @@
                             0.0
                         ]
                     },
-{
+                    {
                         _class = "Attachment"
-                        name = "ammo_base"
-                        parent_bone = "static_prop"
+                        name = "part_axis"
+                        parent_bone = "interact"
                         relative_origin = [
-                            1.4647890106060615,
-                            0.10230560768787879,
-                            -0.660896331848485
+                            -1.5,
+                            0.0,
+                            1.45
                         ]
                         relative_angles = [
                             0.0,
                             0.0,
                             0.0
                         ]
-                    },
-{
-    _class = "Attachment"
-    name = "vr_controller_held_left"
-    parent_bone = "static_prop"
-    relative_origin = [
-        0.0,
-        0.0,
-        0.0
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        90.0
-    ]
-},
-{
-    _class = "Attachment"
-    name = "vr_controller_held_right"
-    parent_bone = "static_prop"
-    relative_origin = [
-        0.0,
-        0.0,
-        0.0
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        90.0
-    ]
-}
-]},
+                    }
+                ]
+            },
             {
                 _class = "PhysicsShapeList"
                 children = [
                     {
                         _class = "PhysicsHullFile"
-                        name = "pump"
-                        parent_bone = "static_prop"
-                        filename = "models/weapons/arsenal/crossbow_flaming/parts/pump_loose.smd"
+                        name = "hinge"
+                        parent_bone = "interact"
+                        filename = "models/weapons/arsenal/crossbow_flaming/parts/hinge.smd"
                         surface_prop = "metal"
                         import_mode = "SingleHull"
                         maxHullVertices = 32
@@ -140,7 +142,7 @@
                         game_class = "handpose_data"
                         game_keys = {
                             handpose_model = "models/props/max/handposes/handpose_grabpole.vmdl"
-                            handpose_bone = ""
+                            handpose_bone = "interact"
                             allow_procedural_handpose = false
                             global_pose_template = false
                         }
@@ -149,34 +151,34 @@
                         _class = "GenericGameData"
                         game_class = "hand_pose_pair"
                         game_keys = {
-                            sequence = "idle"
-                            conform_fingers = true
+                            sequence = "cylinder_idle"
+                            conform_fingers = false
                             origin_left = [
-                                1.67617,
-                                -0.356001,
+                                -0.711142,
+                                0.633145,
                                 0.0
                             ]
                             origin_right = [
-                                1.67617,
-                                0.356001,
+                                -0.711142,
+                                -0.633145,
                                 0.0
                             ]
                             angles_left = [
-                                -33.4747,
-                                113.155,
-                                -122.313
+                                -5.29975,
+                                19.0938,
+                                -1.831319
                             ]
                             angles_right = [
-                                -33.4747,
-                                -113.155,
-                                122.313
+                                -5.29975,
+                                -19.093801,
+                                1.831319
                             ]
                             max_distance = 3.2
-                            finger_thumb = 0.65
-                            finger_pinky = 0.88
-                            finger_ring = 0.85
-                            finger_middle = 0.8
-                            finger_index = 0.72
+                            finger_thumb = 1.0
+                            finger_pinky = 1.0
+                            finger_ring = 0.862466
+                            finger_middle = 0.828545
+                            finger_index = 0.981311
                             has_extent = false
                             has_rotation = false
                             rotation_axis0 = [
@@ -195,13 +197,14 @@
                             pivot_min = 0.0
                             pivot_max = 0.0
                             pose_special_type = "0"
+                            parent_bone = "interact"
                         }
                     }
                 ]
             }
         ]
-        model_archetype = "physics_prop_model"
-        primary_associated_entity = "prop_physics"
+        model_archetype = "generic_prop_model"
+        primary_associated_entity = "prop_animinteractable"
         anim_graph_name = ""
     }
 }

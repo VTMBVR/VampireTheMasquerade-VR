@@ -6,6 +6,9 @@ local motion=require('weapon_part_motion')
 local function valid(e)return e and not e:IsNull()end
 local function vec(p)return Vector(p[1],p[2],p[3])end
 local function modelSpace(p)return Vector(-p[2],p[1],p[3])end -- SMD importer rotates Z by90
+local function tracked(role)
+    return role=='slide'or role=='cylinder'or role=='pump'or role=='hinge'
+end
 local function fire(e,input,value)
     if valid(e)then DoEntFireByInstanceHandle(e,input,tostring(value or ''),0,nil,nil)end
 end
@@ -28,21 +31,31 @@ function M.New(host,profile,state,callbacks)
         fire(p.entity,'DisableReturnToCompletion')
         if callbacks.begin then callbacks.begin(role)end
     end
+    local function endpoint(p,cycle)
+        local role=p.definition.role
+        if cycle>=.98 and not p.fullReached then
+            p.fullReached=true
+            callbacks.full(role)
+        elseif cycle<=.02 and p.fullReached then
+            p.fullReached=false
+            callbacks.closed(role)
+        end
+    end
     local function stop(role)
         local p=self.parts[role];if p then p.active=false end
         if self.active==p then self.active=nil end
-        -- Cancelling a partial drag must never leave an unowned animation
-        -- blocking the next input. Restore the last confirmed endpoint only.
-        if p and valid(p.entity) and not p.definition['return'] then
-            local cycle=p.entity:GetCycle()
-            if cycle>.02 and cycle<.98 then
-                local target=p.fullReached and 1 or 0
-                p.requested=target
-                fire(p.entity,'SetCompletionValue',target)
-                host:Attribute_SetIntValue('weapon_part_progress',target*1000)
-            end
+        if p and valid(p.entity)then
+            -- The animation can trail a quick release by one server frame.
+            -- A completed pump stroke returns on release. A short drag
+            -- returns to its last confirmed end without advancing the state.
+            local spring=p.definition['return']or(role=='pump'and p.fullReached and p.pulled)
+            local target=not spring and p.fullReached and 1 or 0
+            p.requested=target;p.pulled=nil
+            fire(p.entity,'SetCompletionValue',target)
+            if p.definition['return']then fire(p.entity,'EnableReturnToCompletion')end
+            host:Attribute_SetIntValue('weapon_part_progress',target*1000)
+            endpoint(p,target)
         end
-        if p and p.definition['return']then fire(p.entity,'EnableReturnToCompletion')end
         local busy=false;for _,part in pairs(self.parts)do if part.active then busy=true end end
         host:Attribute_SetIntValue('weapon_part_busy',busy and 1 or 0)
         if not busy then host:Attribute_SetIntValue('weapon_part_active',0)end
@@ -80,7 +93,7 @@ function M.New(host,profile,state,callbacks)
         -- selection/solving of overlapping receiver parts is inconsistent.
         fire(e,'DisableInteraction',1)
         local cycle=(def.role=='cocking'and state.cocked==1)and 1 or
-            ((def.role=='cylinder'or def.role=='bolt'or def.role=='slide'or def.role=='pump')and state.open==1 and 1 or 0)
+            ((tracked(def.role)or def.role=='bolt')and state.open==1 and 1 or 0)
         fire(e,'SetCompletionValue',cycle)
         p.last=cycle
         p.fullReached=cycle>=.98
@@ -108,7 +121,7 @@ function M.New(host,profile,state,callbacks)
     end
     function self:Shot()
         local p=self.parts.slide
-        if p and state.kind=='magazine'then
+        if p and state.kind=='magazine'and not profile.mechanics.independentHandle then
             self:Animate('slide',1,.1)
             if state.open==0 then
                 host:SetContextThink('SlideRecoil',function()self:Animate('slide',0,.02);return nil end,.07)
@@ -134,6 +147,7 @@ function M.New(host,profile,state,callbacks)
                 local palm=hands.GripOrigin(hand)
                 for _,p in pairs(self.parts)do
                     if valid(p.entity)and not p.definition.visualOnly and
+                        not(p.definition.role=='ejector'and state.open==0)and
                         not(p.definition.role=='cocking'and state.cocked==1)then
                         local i=p.entity:ScriptLookupAttachment('part_grip')
                         local point=p.entity:GetAttachmentOrigin(i)
@@ -143,7 +157,11 @@ function M.New(host,profile,state,callbacks)
                             local axis=RotatePosition(Vector(0,0,0),host:GetAngles(),modelSpace(p.definition.base))
                             point=point+axis*math.max(0,math.min(1,(palm-point):Dot(axis)/math.max(.0001,axis:Dot(axis))))
                         end
-                        local d=(point-palm):Length()
+                        local d=motion.Distance(host,p.definition,p.entity:GetCycle(),point,palm)
+                        -- The open cylinder overlaps the little button in
+                        -- projection. A press on the indicated button wins
+                        -- only within the original contact radius.
+                        if p.definition.role=='ejector'and state.spent>0 and d<1.4 then d=d-1.4 end
                         if d<distance then distance=d;hover=p;hoverHand=hand end
                     end
                 end
@@ -158,10 +176,22 @@ function M.New(host,profile,state,callbacks)
                 elseif valid(p.entity)then
                     dragging=true
                     local value,error=motion.Update(host,p.drag)
-                    host:Attribute_SetIntValue('weapon_part_progress',math.floor(value*1000+.5))
-                    if error>10 then p.drag=nil;stop(p.definition.role)
-                    elseif not p.requested or math.abs(value-p.requested)>.0001 then
-                        fire(p.entity,'SetCompletionValue',value);p.requested=value
+                    local role=p.definition.role
+                    if error>10 then p.drag=nil;stop(role)
+                    else
+                        -- Snap only the ends of the gesture on the short
+                        -- controls. Keep the middle continuous and reversible.
+                        if tracked(role)then
+                            if value>=.8 then value=1 elseif value<=.2 then value=0 end
+                        end
+                        host:Attribute_SetIntValue('weapon_part_progress',math.floor(value*1000+.5))
+                        if not p.requested or math.abs(value-p.requested)>.0001 then
+                            fire(p.entity,'SetCompletionValue',value);p.requested=value
+                            if tracked(role)then
+                                if value==1 and p.drag.cycle<.8 then p.pulled=true end
+                                endpoint(p,value)
+                            end
+                        end
                     end
                 end
             end
@@ -182,7 +212,7 @@ function M.New(host,profile,state,callbacks)
             if hover and not self.active and hoverHand==hand and self.pressUntil[id]and Time()<=self.pressUntil[id]and not hover.active then
                 self.pressUntil[id]=nil
                 hover.drag=motion.Begin(host,hand,hover.definition,hover.entity:GetCycle())
-                hover.requested=nil
+                hover.requested=nil;hover.pulled=nil;hover.programmaticUntil=0
                 begin(hover.definition.role)
             end
             self.previousUse[id]=down
@@ -196,8 +226,9 @@ function M.New(host,profile,state,callbacks)
                 local cycle=p.entity:GetCycle()
                 if Time()>p.programmaticUntil then
                     if p.drag and cycle>.05 and cycle<.95 and role~='pin'and role~='magazine'and role~='tank'then moving=true end
-                    if cycle>=.98 and not p.fullReached then p.fullReached=true;callbacks.full(role)end
-                    if cycle<=.02 and p.fullReached then p.fullReached=false;callbacks.closed(role)end
+                    -- Do not let the previous frame's GetCycle undo a
+                    -- confirmed input while SetCompletionValue is queued.
+                    if not tracked(role)then endpoint(p,cycle)end
                 end
                 p.last=cycle
             end
@@ -205,6 +236,13 @@ function M.New(host,profile,state,callbacks)
         state.interacting=moving
     end
     function self:Socket()
+        local hinge=self.parts.hinge
+        if hinge and valid(hinge.entity)then
+            local e=hinge.entity
+            local a=e:GetAttachmentOrigin(e:ScriptLookupAttachment('part_socket'))
+            local b=e:GetAttachmentOrigin(e:ScriptLookupAttachment('part_axis'))
+            return a,(b-a):Normalized()
+        end
         -- Open cylinders have a moving loading face; other ports are authored
         -- on the receiver and do not drift when a magazine is detached.
         local cylinder=self.parts.cylinder

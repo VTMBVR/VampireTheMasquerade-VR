@@ -45,6 +45,7 @@ function M.Start()
                 if d<distance then distance=d;e=candidate end
             end
         end
+        if valid(e)and d.item=='item_hlvr_clip_generic_pistol'then require('arsenal_backpack').Picked(e)end
         held[id]=e
         if valid(e)then pickupUsed[id]=true;pickupPending[id]=nil end
         for other=0,1 do if other~=id and held[other]==e then held[other]=nil end end
@@ -55,6 +56,7 @@ function M.Start()
     ListenToGameEvent('item_released',function(d)
         if d.vr_tip_attachment then
             local id=handId(d.vr_tip_attachment);local e=held[id];held[id]=nil
+            if valid(e)and e:GetClassname()=='item_hlvr_clip_generic_pistol'then require('arsenal_backpack').Released(e)end
             if valid(e)then e:Attribute_SetIntValue('weapon_ammo_held',0)end
             if valid(e)and not M.HandFor(e)then
                 -- Physics props do not emit every item/hand output on every
@@ -129,7 +131,9 @@ end
 local function nearestItem(palm,claimed,skip)
     local nearest,reach=nil,2.65
     local rounds={}
-    for _,item in ipairs(Entities:FindAllByClassnameWithin('prop_physics',palm,10))do
+    local items=Entities:FindAllByClassnameWithin('prop_physics',palm,10)
+    for _,e in ipairs(Entities:FindAllByClassnameWithin('item_hlvr_clip_generic_pistol',palm,10))do items[#items+1]=e end
+    for _,item in ipairs(items)do
         local kind=item:Attribute_GetIntValue('weapon_ammo_kind',0)
         if item~=claimed and (kind==1 or kind==2)and item:Attribute_GetIntValue('weapon_ammo_held',0)==0 and
             item:Attribute_GetIntValue('weapon_ammo_insert_ready',0)==1 and
@@ -147,6 +151,11 @@ local function nearestItem(palm,claimed,skip)
             if kind==2 then rounds[item]=d
             elseif d<reach then nearest=item;reach=d end
         end
+    end
+    -- Tiny loose items are below the palm when resting on the table. Use
+    -- the same tracked pickup as a magazine, with a shorter contact radius.
+    for e,d in pairs(rounds)do
+        if d<2.3 and d+.08<reach then nearest=e;reach=d end
     end
     if nearest then
         for _,d in pairs(rounds)do if d+.08<reach then return nil end end
@@ -192,6 +201,9 @@ function M.ConsumeAmmo(entity)
         if pickupPending[id]and pickupPending[id].item==entity then pickupPending[id]=nil;pickupUsed[id]=true end
     end
     entity:Attribute_SetIntValue('weapon_ammo_held',0)
+    if entity:GetClassname()=='item_hlvr_clip_generic_pistol'then
+        UTIL_Remove(entity);return
+    end
     local scope=entity:GetPrivateScriptScope()
     if scope and scope.AmmoCleanup then scope.AmmoCleanup()end
     -- Removing a held magazine also releases it. Disconnect self-directed

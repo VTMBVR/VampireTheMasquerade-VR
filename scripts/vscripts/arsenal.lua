@@ -1,11 +1,13 @@
 local data=require('weapon_data')
 local hands=require('weapon_hands')
 local native=require('arsenal_native')
+local backpack=require('arsenal_backpack')
 local gripPose=require('weapon_grip_pose')
 local M={}
 local selected=8
 local serial=0
 local host=nil
+local prepareTable=false
 local function valid(e)return e and not e:IsNull()end
 function M.Precache(context)
     native.Precache(context)
@@ -40,11 +42,22 @@ function M.Init(entity,activationType)
     require('weapon_holsters').Init(entity)
     require('weapon_optics').Reset()
     local weapon=M.Weapon();if valid(weapon)then weapon:Attribute_SetIntValue('weapon_handoff_pending',0)end
-    native.Init(activationType==0)
+    native.Init(activationType==0,entity)
+    backpack.Init(entity)
     selected=math.max(1,math.min(#data.order,selected))
+    -- The Hammer placeholder uses detachable two-hand physics. Replace it
+    -- once, after map activation, using the same factory as the arena button.
+    -- Never replace the player's restored item when loading a save.
+    prepareTable=activationType==0 and data.order[selected]=='katana'
 end
 function M.Tick()
+    if prepareTable then
+        prepareTable=false
+        local e=M.Weapon()
+        if valid(e)and not M.Held()and e:GetModelName():find('/katana/',1,true)then M.Spawn()end
+    end
     native.Tick()
+    backpack.Tick()
     gripPose.Tick()
     local weapon=M.Weapon()
     hands.PickupMagazines(weapon)
@@ -89,7 +102,7 @@ function M.Spawn(snapshot,position,takingHand)
     if valid(old)then
         local s=old:GetPrivateScriptScope();if s and s.WeaponCleanup then s.WeaponCleanup()end
     end
-    gripPose.Cleanup();native.Cleanup()
+    gripPose.Cleanup();native.ReleaseDisplay()
     if valid(old)then UTIL_Remove(old)end
     local p=M.Selected()
     local grip=valid(host)and host:Attribute_GetIntValue('arsenal_grip_'..p.index,0)or 0
@@ -124,7 +137,7 @@ function M.Ammo()
     local p=M.Selected();if not p.ammoModel then return false end
     local marker=Entities:FindByName(nil,'fightbox_weapon_spawn');if not valid(marker)then return false end
     local count=0
-    for _,e in ipairs(Entities:FindAllByClassname('prop_physics'))do
+    for _,e in ipairs(backpack.Items())do
         if e:Attribute_GetIntValue('weapon_ammo_type',0)>0 then
             local compatible=e:Attribute_GetIntValue('weapon_ammo_type',0)==p.ammoIndex or
                 (e:Attribute_GetIntValue('weapon_ammo_kind',0)==2 and
@@ -140,22 +153,21 @@ function M.Ammo()
     local bundle=kind==1 and 2 or(kind==2 and 6 or(kind==3 and 3 or 1))
     local total=bundle+(kind==1 and 4 or 0)
     for i=1,math.min(total,12-count)do
-        serial=serial+1;local looseRound=kind==1 and i>bundle
-        local model=looseRound and p.mechanics.looseRoundModel or p.ammoModel
+        repeat serial=serial+1 until not valid(Entities:FindByName(nil,'arsenal_ammo_'..serial))
+        local looseRound=kind==1 and i>bundle
         local itemKind=looseRound and 2 or kind
-        local quantity=itemKind==1 and p.capacity-1 or(itemKind==4 and p.capacity or 1)
-        local e=SpawnEntityFromTableSynchronous('prop_physics',{targetname='arsenal_ammo_'..serial,
-            model=model,origin=marker:GetAbsOrigin()+Vector(23,(i-3)*5,8+(i%2)*2),
-            angles=QAngle(90,0,0),vscripts='arsenal_ammo.lua',physdamagescale=0,
-            carrytype_override='CARRY_TYPE_1H_RIGID',candepositinitemholder=itemKind~=1})
+        local quantity=(itemKind==1 or itemKind==4)and p.capacity or 1
+        local point=marker:GetAbsOrigin()+Vector(23,(i-3)*5,8+(i%2)*2)
+        -- Small rolling items used to bounce off the far lip on the first
+        -- physics step. Place them just above the actual tabletop instead.
+        if itemKind==2 then
+            local above=marker:GetAbsOrigin()+Vector(13,(i-3)*5,0)
+            local surface={startpos=above,endpos=above-Vector(0,0,12),mask=33636363}
+            TraceLine(surface)
+            point=surface.hit and surface.pos+Vector(0,0,2.5)or above
+        end
+        local e=backpack.Create(p,itemKind,quantity,point,QAngle(90,0,0),'arsenal_ammo_'..serial)
         if valid(e)then
-            e:Attribute_SetIntValue('weapon_ammo_type',p.ammoIndex)
-            e:Attribute_SetIntValue('weapon_ammo_quantity',quantity)
-            e:Attribute_SetIntValue('weapon_ammo_capacity',quantity)
-            e:Attribute_SetIntValue('weapon_ammo_caliber',p.mechanics.caliberId or 0)
-            e:Attribute_SetIntValue('weapon_ammo_kind',itemKind)
-            e:Attribute_SetIntValue('weapon_ammo_insert_ready',1)
-            e:Attribute_SetIntValue('melee_weapon',1)
             hands.SetPhysicsMass(e,itemKind==2 and .015 or .06)
         end
     end
@@ -173,7 +185,7 @@ function M.Grip()
     local p=M.Selected();return host and host:Attribute_GetIntValue('arsenal_grip_'..p.index,0)or 0
 end
 function M.ClearAmmo()
-    for _,e in ipairs(Entities:FindAllByClassname('prop_physics'))do
+    for _,e in ipairs(backpack.Items())do
         local parent=e.GetMoveParent and e:GetMoveParent()
         if e:Attribute_GetIntValue('weapon_ammo_type',0)>0 and e:Attribute_GetIntValue('weapon_ammo_held',0)==0 and not valid(parent)then hands.ConsumeAmmo(e)end
     end

@@ -28,7 +28,7 @@ var FightboxUI = (function () {
         $("#TargetCount").text = "Targets: " + count + " / 4";
         $("#CombatLabel").text = "COMBAT: " + (has("CombatOn") ? "ON" : "OFF");
         var selected = signal("WSelected", 5), weapon = WeaponNames[selected] || WeaponNames[0];
-        var hints = ["READY", "SWING TO STRIKE", "PULL PIN", "LEVER HELD", "FUSE RUNNING", "PUSH EJECTOR", "LOAD ROUNDS", "CLOSE CYLINDER", "OPEN CYLINDER", "INSERT MAGAZINE", "INSERT FUEL TANK", "CHANGE TANK", "COCK CROSSBOW", "PLACE BOLT", "CLOSE BOLT", "RELEASE SLIDE", "CYCLE FOREND", "OPEN BOLT", "RACK SLIDE", "EJECT EMPTY MAG", "PUSH FOREND", "LOAD SHELLS"];
+        var hints = ["READY", "SWING TO STRIKE", "PULL PIN", "LEVER HELD", "FUSE RUNNING", "PUSH EJECTOR", "LOAD ROUNDS", "CLOSE CYLINDER", "OPEN CYLINDER", "INSERT MAGAZINE", "INSERT FUEL TANK", "CHANGE TANK", "COCK CROSSBOW", "PLACE BOLT", "CLOSE BOLT", "RELEASE SLIDE", "CYCLE FOREND", "OPEN BOLT", "RACK SLIDE", "EJECT EMPTY MAG", "PUSH FOREND", "LOAD SHELLS", "OPEN HINGE", "CLOSE HINGE"];
         $("#MechanicStatus").text = has("WeaponSelected") ? (hints[signal("WHint", 5)] || "") : "GET SELECTED WEAPON";
         $("#GripLabel").text = "GRIP: " + ["NATURAL", "TILT IN", "TILT OUT"][signal("WGrip", 2)];
         $("#WeaponName").text = (selected + 1) + "/" + WeaponNames.length + "   " + weapon.name + (weapon.edition === "patch" ? "  [PATCH]" : "");
@@ -41,7 +41,7 @@ var FightboxUI = (function () {
         if (!ranged) $("#WeaponMode").text = weapon.kind === "grenade" ? "FUSE: 3.5 SEC" : "SWING TO STRIKE";
         $("#MenuHint").text = has("WeaponHeld") ? "Release the weapon before replacing it." :
             (has("Full") ? "Four targets are active. Clear the arena to start again." :
-             (ranged ? "Use the moving parts. See the checklist board by the bench." :
+             (ranged ? "Инвентарь и рюкзак — на стенде у стола." :
               (weapon.kind === "grenade" ? "Pull pin with free hand. Releasing the lever starts the fuse." : "Grip the handle. Swing to strike.")));
         $("#Pointer").style.position = (signal("FX", 11) - 7) + "px " + (signal("FY", 11) - 7) + "px 0px";
         if (has("ClickReady") && $("#Spawn").actuallayoutwidth) {

@@ -32,13 +32,34 @@ local function localFrame(host)
         y=RotatePosition(zero,a,Vector(0,1,0)),z=RotatePosition(zero,a,Vector(0,0,1))}
 end
 local function localVector(frame,v)return Vector(v:Dot(frame.x),v:Dot(frame.y),v:Dot(frame.z))end
+-- Distance to the part's authored bounds in its current animation frame.
+-- The selector stays local even for a long mesh whose pivot is recessed way
+-- inside the model. Leave the thin, detachable items to their own hit tests.
+function M.Distance(host,definition,cycle,point,palm)
+    local delta=palm-point
+    local role=definition.role
+    if role=='hinge'then
+        local v=source(unrotated(definition,cycle,localVector(localFrame(host),delta)))
+        return Vector(math.max(0,math.abs(v.x)-2.5),v.y,v.z):Length()
+    end
+    if (role~='slide'and role~='pump'and role~='cylinder')or
+        not definition.minimum or not definition.maximum then return delta:Length()end
+    local v=localVector(localFrame(host),delta)
+    if role=='cylinder'then v=unrotated(definition,cycle,v)end
+    local raw=source(v)
+    local function outside(x,index)
+        return math.max(0,definition.minimum[index]-x,x-definition.maximum[index])
+    end
+    -- Score overlapping regions by distance from their center as a tiebreaker.
+    return math.sqrt(outside(raw.x,1)^2+outside(raw.y,2)^2+outside(raw.z,3)^2)+.035*delta:Length()
+end
 local function handFrame(frame,hand)
     return localVector(frame,hands.GripOrigin(hand)-frame.origin),
         localVector(frame,hand:GetForwardVector()),localVector(frame,hand:GetUpVector())
 end
 function M.Begin(host,hand,definition,cycle)
     local frame=localFrame(host);local p,f,u=handFrame(frame,hand)
-    local drag={hand=hand,definition=definition,cycle=cycle,
+    local drag={hand=hand,definition=definition,cycle=cycle,start=p,startForward=f,startUp=u,
         offset=unrotated(definition,cycle,p-position(definition,cycle)),
         forward=unrotated(definition,cycle,f),up=unrotated(definition,cycle,u)}
     local r=definition.rotation
@@ -71,11 +92,23 @@ function M.Update(host,drag)
         local dp,df,du=b.point-a.point,b.forward-a.forward,b.up-a.up
         local p0,f0,u0=p-a.point,f-a.forward,u-a.up
         -- Four inches gives the unlocking turn of a bolt useful weight.
-        local denominator=dp:Dot(dp)+16*(df:Dot(df)+du:Dot(du))
-        local t=denominator>.000001 and math.max(0,math.min(1,(p0:Dot(dp)+16*(f0:Dot(df)+u0:Dot(du)))/denominator))or 0
+        local weight=def.role=='hinge'and 0 or 16
+        local denominator=dp:Dot(dp)+weight*(df:Dot(df)+du:Dot(du))
+        local t=denominator>.000001 and math.max(0,math.min(1,(p0:Dot(dp)+weight*(f0:Dot(df)+u0:Dot(du)))/denominator))or 0
         local ep,ef,eu=p0-dp*t,f0-df*t,u0-du*t
-        local error=ep:Dot(ep)+16*(ef:Dot(ef)+eu:Dot(eu))
+        local error=ep:Dot(ep)+weight*(ef:Dot(ef)+eu:Dot(eu))
         if error<cost then cost=error;best=(i-1+t)/30 end
+    end
+    if def.role=='cylinder'then
+        -- The on-screen rotation is authored. A player can trace the path
+        -- with a steady wrist, or follow its rotation. Use the closer fit.
+        local travel=model(def.travel)
+        local delta=p-drag.start
+        local f0,u0=f-drag.startForward,u-drag.startUp
+        local t=math.max(0,math.min(1,drag.cycle+delta:Dot(travel)/math.max(travel:Dot(travel),.000001)))
+        local ep=delta-travel*(t-drag.cycle)
+        local error=ep:Dot(ep)+16*(f0:Dot(f0)+u0:Dot(u0))
+        if error<cost then cost=error;best=t end
     end
     return detent(best),math.sqrt(cost)
 end

@@ -17,3 +17,4 @@ __pycache__/
 /asylum-build.inputs.txt
 build.log
 /build.inputs.txt
+/scripts/weapons/grip_fit_audit.json

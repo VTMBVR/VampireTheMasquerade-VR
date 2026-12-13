@@ -2,8 +2,9 @@
     "use strict";
     function has(name) { var p = $.GetContextPanel(); return p.BHasClass(name) || p.BAscendantHasClass(name); }
     function signal(prefix, bits) { var value = 0; for (var i = 0; i < bits; i++) if (has(prefix + i)) value += Math.pow(2, i); return value; }
-    var hints = ["READY", "SWING TO STRIKE", "PULL PIN", "LEVER HELD — RELEASE TO THROW", "FUSE RUNNING", "PRESS EJECTOR", "LOAD INDIVIDUAL ROUNDS", "CLOSE CYLINDER", "OPEN CYLINDER", "INSERT MAGAZINE", "INSERT FUEL TANK", "REPLACE EMPTY TANK", "DRAW STRING TO LATCH", "PLACE BOLT ON RAIL", "PUSH BOLT CLOSED", "RELEASE SLIDE", "PULL THEN PUSH FOREND", "OPEN BOLT", "RACK AND RELEASE SLIDE", "EJECT EMPTY MAGAZINE", "PUSH FOREND FORWARD", "LOAD SHOTGUN SHELLS"];
+    var hints = ["READY", "SWING TO STRIKE", "PULL PIN", "LEVER HELD — RELEASE TO THROW", "FUSE RUNNING", "PRESS EJECTOR", "LOAD INDIVIDUAL ROUNDS", "CLOSE CYLINDER", "OPEN CYLINDER", "INSERT MAGAZINE", "INSERT FUEL TANK", "REPLACE EMPTY TANK", "DRAW STRING TO LATCH", "PLACE BOLT ON RAIL", "PUSH BOLT CLOSED", "RELEASE SLIDE", "PULL THEN PUSH FOREND", "OPEN BOLT", "RACK AND RELEASE SLIDE", "EJECT EMPTY MAGAZINE", "PUSH FOREND FORWARD", "LOAD SHOTGUN SHELLS", "OPEN HINGE", "CLOSE HINGE"];
     var instructions = {
+        hinge: "Вторая рука управляет откидной частью.\nЗажми хват у метки и двигай контроллер.\nПосле возврата метка исчезнет.",
         melee: "Grip the handle, swing and hit the target.\nDrop and pick up with the other hand.\nThe torch also burns at its basket.",
         magazine: "Pull the magazine along its well and out.\nInsert a full magazine at the grip.\nPull and release the slide if the chamber is empty.\nLoose rounds can top up a detached magazine.",
         revolver: "Pull the cylinder to the side. Press the ejector.\nInsert one round at a time into the open cylinder.\nPush the cylinder shut. Live rounds are preserved.",
@@ -14,7 +15,10 @@
         grenade: "Pull the ring with your free hand.\nThe lever is still held in your palm.\nRelease to throw: fuse starts at lever release (3.5 s).\nYou can reinsert the pin before releasing the lever."
     };
     function mark(flags, bit, label) { return (Math.floor(flags / bit) % 2 ? "✓ " : "○ ") + label; }
-    function name(index) { return index && WeaponNames[index - 1] ? WeaponNames[index - 1].name : "empty"; }
+    function name(index) { return index && WeaponNames[index - 1] ? WeaponNames[index - 1].name : "пусто"; }
+    $("#WheelHelp").text = "Удерживай кнопку выбора оружия.\nНаведи руку на значок и отпусти. Центр — убрать.";
+    $("#PageHelp").text = "Открой колесо, сожми хват свободной руки.\nОтпусти кнопку выбора и открой колесо снова.";
+    $("#BackpackHelp").text = "Отпусти полный магазин за плечом.\nЧтобы достать, сожми хват за плечом.";
     function tick() {
         var index = signal("WSelected", 5), weapon = WeaponNames[index] || WeaponNames[0], flags = signal("WProgress", 8);
         $("#Title").text = (index + 1) + ". " + weapon.name;
@@ -27,12 +31,12 @@
             (weapon.action === "melee" ? [mark(flags, 1, "Grip"), mark(flags, 16, "Hit"), mark(flags, 32, "Drop")].join("   ") :
              (weapon.action === "tank" ? [mark(flags, 1, "Grip"), mark(flags, 2, "Fire"), mark(flags, 4, "Load"), mark(flags, 16, "Hit")] :
               [mark(flags, 1, "Grip"), mark(flags, 2, "Fire"), mark(flags, 4, "Load"), mark(flags, 8, "Cycle"), mark(flags, 16, "Hit")]).join("   "));
+        var page = signal("WBank", 3), pages = signal("WBanks", 3);
         $("#Progress").text = signal("WCompleted", 5) + " / " + WeaponNames.length + " tested";
-        $("#Holsters").text = "LEFT HIP: " + name(signal("WHipL", 5)) + "\nRIGHT HIP: " + name(signal("WHipR", 5));
-        var store = weapon.action === "grenade" ? "" : (weapon.action === "melee" ?
-            "Store: release the weapon at your hip." : "Store: at your hip, put away with the weapon selector.");
-        $("#HolsterHelp").text = (store ? store + "\nDraw: grip with an empty hand.\n" : "") +
-            "GRIP on the control panel compares hand poses.";
+        $("#Page").text = page ? "Bloodlines   " + page + " / " + pages + "     •     4 места" :
+            (pages ? "Alyx     •     Bloodlines × " + pages : "Подбери оружие со стола");
+        $("#Holsters").text = "Сожми пустую руку у бедра, чтобы достать.\n" +
+            "Л  ·  " + name(signal("WHipL", 5)) + "       П  ·  " + name(signal("WHipR", 5));
         $.Schedule(0.05, tick);
     }
     $.Schedule(0, tick);
