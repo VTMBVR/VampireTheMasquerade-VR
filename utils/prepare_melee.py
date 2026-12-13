@@ -96,21 +96,14 @@ def prepare(root, assets):
                        ('blade_base', [-.35, .15, 8.6]), ('blade_tip', [-.35, .15, 40.2])]]
     attachments += [dict(_class='Attachment',name='vr_controller_held_'+side,parent_bone='static_prop',
                          relative_origin=[0.,0.,0.],relative_angles=[0.,0.,90.])for side in('left','right')]
+    from weapon_parts import grip_data
+    _,grip_keys=grip_data('tool');grip_keys['max_distance']=4.
     game = [dict(_class='GenericGameData', game_class='prop_data',
                  game_keys={'base':'Item.Small', 'health':-1., 'spawn_motion_disabled':False}),
-            dict(_class='GenericGameData', game_class='handpose_data', game_keys={
-                'handpose_bone':'', 'handpose_model':'models/props/max/handposes/handpose_grabpole.vmdl',
-                'allow_procedural_handpose':False, 'global_pose_template':False}),
-            dict(_class='GenericGameData', game_class='hand_pose_pair', game_keys={
-                'sequence':'idle', 'conform_fingers':True,
-                'origin_left':[1.67617,-.356001,0.], 'angles_left':[-33.4747,113.155,-122.313],
-                'origin_right':[1.67617,.356001,0.], 'angles_right':[-33.4747,-113.155,122.313],
-                'max_distance':4., 'finger_thumb':.74, 'finger_pinky':.58,
-                'finger_ring':.58, 'finger_middle':.55, 'finger_index':.53,
-                'has_extent':False, 'has_rotation':True,
-                'rotation_axis0':[0.,0.,6.], 'rotation_axis1':[0.,0.,-6.],
-                'pivot_min':0., 'pivot_max':0., 'pose_special_type':'0', 'allow_flip':False,
-                'rotation_min':50., 'rotation_max':50.})]
+            dict(_class='GenericGameData', game_class='hand_conform_data', game_keys={
+                'shape_type':'5','use_collision_bounds':False,
+                'preferred_catch_origin':[0.,0.,0.],'preferred_catch_angles':[0.,0.,0.]}),
+            dict(_class='GenericGameData', game_class='hand_pose_pair', game_keys=grip_keys)]
     shapes = [dict(_class='PhysicsShapeCapsule', parent_bone='static_prop', surface_prop='wood',
                    radius=.65, point0=[0.,0.,-5.8], point1=[0.,0.,5.8]),
               dict(_class='PhysicsShapeBox', parent_bone='static_prop', surface_prop='metal',

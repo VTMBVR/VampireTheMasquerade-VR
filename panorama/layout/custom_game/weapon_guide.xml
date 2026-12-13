@@ -8,7 +8,11 @@
   <Label class="String" text="НАТЯНИ ТЕТИВУ" />
   <Label class="Cycle" text="ОТВЕДИ НАЗАД И ВЕРНИ" />
   <Label class="Cylinder" text="ОТКРОЙ БАРАБАН" />
-  <Label class="Extract" text="ВОЗЬМИ И ПОТЯНИ" />
+  <Label class="Extract" text="ЗАЖМИ ХВАТ" />
+  <Label class="HoverCylinder" text="БАРАБАН · ЗАЖМИ ХВАТ" />
+  <Label class="HoverButton" text="КНОПКА · ЗАЖМИ ХВАТ" />
+  <Label class="Held" text="ЗАХВАЧЕНО" />
+  <Label class="End" text="ДО УПОРА" />
   <Label id="Arrow" text="↓" />
   <Panel id="Socket" />
  </ClientUIDialogPanel>

@@ -10,7 +10,7 @@ local function fire(e,input,value)
     if valid(e)then DoEntFireByInstanceHandle(e,input,tostring(value or ''),0,nil,nil)end
 end
 function M.New(host,profile,state,callbacks)
-    local self={parts={},host=host,profile=profile,state=state,dead=false,pickupBlocked=false,previousUse={}}
+    local self={parts={},host=host,profile=profile,state=state,dead=false,pickupBlocked=false,previousUse={},pressUntil={}}
     local definitions={};for i,p in ipairs(profile.mechanics.parts)do definitions[p.role]=p;p.index=i end
     local prefix=host:GetName()..'_mechanic_'
     local function visible(p)
@@ -22,13 +22,26 @@ function M.New(host,profile,state,callbacks)
     end
     local function begin(role)
         local p=self.parts[role];if not p then return end
-        p.active=true;host:Attribute_SetIntValue('weapon_part_busy',1)
+        p.active=true;self.active=p;host:Attribute_SetIntValue('weapon_part_busy',1)
+        host:Attribute_SetIntValue('weapon_part_progress',math.floor(p.entity:GetCycle()*1000+.5))
         host:Attribute_SetIntValue('weapon_part_active',p.definition.index)
         fire(p.entity,'DisableReturnToCompletion')
         if callbacks.begin then callbacks.begin(role)end
     end
     local function stop(role)
         local p=self.parts[role];if p then p.active=false end
+        if self.active==p then self.active=nil end
+        -- Cancelling a partial drag must never leave an unowned animation
+        -- blocking the next input. Restore the last confirmed endpoint only.
+        if p and valid(p.entity) and not p.definition['return'] then
+            local cycle=p.entity:GetCycle()
+            if cycle>.02 and cycle<.98 then
+                local target=p.fullReached and 1 or 0
+                p.requested=target
+                fire(p.entity,'SetCompletionValue',target)
+                host:Attribute_SetIntValue('weapon_part_progress',target*1000)
+            end
+        end
         if p and p.definition['return']then fire(p.entity,'EnableReturnToCompletion')end
         local busy=false;for _,part in pairs(self.parts)do if part.active then busy=true end end
         host:Attribute_SetIntValue('weapon_part_busy',busy and 1 or 0)
@@ -51,9 +64,10 @@ function M.New(host,profile,state,callbacks)
         end
         e:SetParent(host,'');e:SetLocalOrigin(modelSpace(def.pivot));e:SetLocalAngles(0,0,0)
         if e.SetOwner then e:SetOwner(host)end
-        if e.SetMass then e:SetMass(.025)end
+        hands.SetPhysicsMass(e,.025)
         e:Attribute_SetIntValue('weapon_part_owner',host:GetEntityIndex())
         local p={entity=e,definition=def,last=0,active=false,programmaticUntil=Time()+.15};self.parts[def.role]=p
+        p.playerCollision=hands.IgnorePlayerCollision(e)
         -- A magazine/slide lives inside the receiver hull. Its kinematic hull
         -- must not push the carried weapon (or another attached part) away.
         p.collisionPair=SpawnEntityFromTableSynchronous('logic_collision_pair',{
@@ -79,6 +93,7 @@ function M.New(host,profile,state,callbacks)
             if visible(def)then
                 if not p or not valid(p.entity)then p=spawn(def)end
             elseif p then
+                if p.playerCollision then p.playerCollision:Cleanup()end
                 if valid(p.collisionPair)then UTIL_Remove(p.collisionPair)end
                 if valid(p.entity)then UTIL_Remove(p.entity)end
                 self.parts[def.role]=nil
@@ -112,15 +127,23 @@ function M.New(host,profile,state,callbacks)
         -- Pick the nearest authored handle and match its animation to the hand.
         -- A timer never substitutes for movement of the controller.
         local holding=hands.HandFor(host)
-        local hover=nil;local hoverHand=nil;local distance=3.2
+        local hover=nil;local hoverHand=nil;local distance=1.4
         for id=0,1 do
             local hand=hands.Hand(id)
             if valid(holding)and valid(hand)and hand~=holding and not hands.Held(id)then
+                local palm=hands.GripOrigin(hand)
                 for _,p in pairs(self.parts)do
                     if valid(p.entity)and not p.definition.visualOnly and
                         not(p.definition.role=='cocking'and state.cocked==1)then
                         local i=p.entity:ScriptLookupAttachment('part_grip')
-                        local d=(p.entity:GetAttachmentOrigin(i)-hand:GetAbsOrigin()):Length()
+                        local point=p.entity:GetAttachmentOrigin(i)
+                        if p.definition.role=='magazine'then
+                            -- The centre can be inside the primary fist. Let the
+                            -- exposed end of the animated magazine be grabbed too.
+                            local axis=RotatePosition(Vector(0,0,0),host:GetAngles(),modelSpace(p.definition.base))
+                            point=point+axis*math.max(0,math.min(1,(palm-point):Dot(axis)/math.max(.0001,axis:Dot(axis))))
+                        end
+                        local d=(point-palm):Length()
                         if d<distance then distance=d;hover=p;hoverHand=hand end
                     end
                 end
@@ -130,7 +153,7 @@ function M.New(host,profile,state,callbacks)
         for _,p in pairs(self.parts)do
             if p.drag then
                 local hand=p.drag.hand
-                if not valid(holding)or not valid(hand)or not hands.Button(hand,3)then
+                if not valid(holding)or not valid(hand)or not(hands.Button(hand,3)or hands.Button(hand,4))then
                     p.drag=nil;stop(p.definition.role)
                 elseif valid(p.entity)then
                     dragging=true
@@ -150,8 +173,14 @@ function M.New(host,profile,state,callbacks)
             fire(host,blocked and 'DisablePickup'or'EnablePickup');self.pickupBlocked=blocked
         end
         for id=0,1 do
-            local hand=hands.Hand(id);local down=valid(hand)and hands.Button(hand,3)
-            if hoverHand==hand and down and not self.previousUse[id]and not hover.active then
+            local hand=hands.Hand(id);local down=valid(hand)and(hands.Button(hand,3)or hands.Button(hand,4))
+            -- Physics hands can separate on contact, then settle several frames
+            -- after the press. Only a fresh squeeze can start one interaction.
+            if not down or not valid(holding)or hand==holding or hands.Held(id)then
+                self.pressUntil[id]=nil
+            elseif not self.previousUse[id]then self.pressUntil[id]=Time()+.18 end
+            if hover and not self.active and hoverHand==hand and self.pressUntil[id]and Time()<=self.pressUntil[id]and not hover.active then
+                self.pressUntil[id]=nil
                 hover.drag=motion.Begin(host,hand,hover.definition,hover.entity:GetCycle())
                 hover.requested=nil
                 begin(hover.definition.role)
@@ -166,7 +195,7 @@ function M.New(host,profile,state,callbacks)
             if valid(p.entity)and not p.definition.visualOnly then
                 local cycle=p.entity:GetCycle()
                 if Time()>p.programmaticUntil then
-                    if cycle>.05 and cycle<.95 and role~='pin'and role~='magazine'and role~='tank'then moving=true end
+                    if p.drag and cycle>.05 and cycle<.95 and role~='pin'and role~='magazine'and role~='tank'then moving=true end
                     if cycle>=.98 and not p.fullReached then p.fullReached=true;callbacks.full(role)end
                     if cycle<=.02 and p.fullReached then p.fullReached=false;callbacks.closed(role)end
                 end
@@ -191,31 +220,44 @@ function M.New(host,profile,state,callbacks)
         local p=self.parts[role];if not p or not valid(p.entity)then return false end
         local e=p.entity;local def=p.definition
         local index=e:ScriptLookupAttachment('part_grip');local position=e:GetAttachmentOrigin(index);local angle=e:GetAngles()
-        local takingHand=not def.visualOnly and(p.drag and p.drag.hand or hands.HandFor(e)or hands.Nearest(position,10,host))or nil
+        local takingHand=not def.visualOnly and(p.drag and p.drag.hand or hands.HandFor(e))or nil
+        -- Button ejection must not snap a loose magazine to a passing hand.
+        if not takingHand and not def.visualOnly and role~='magazine'then
+            takingHand=hands.Nearest(position,10,host)
+        end
         local cycle=e:GetCycle()
         if cycle<.98 then
             position=position+RotatePosition(Vector(0,0,0),angle,modelSpace(def.travel))*(1-cycle)
         end
         -- Preserve the exact pulled position. A fresh static physics model
         -- avoids carrying an animated collision bone into the loose item.
+        if p.playerCollision then p.playerCollision:Cleanup()end
         if valid(p.collisionPair)then UTIL_Remove(p.collisionPair)end
         self.parts[role]=nil;UTIL_Remove(e)
         host:SetContextThink('DetachPart'..def.index,function()
             local converted=SpawnEntityFromTableSynchronous('prop_physics',{model=def.looseModel,
-                origin=position,angles=angle,physdamagescale=0,carrytype_override=0,candepositinitemholder=true,
+                origin=position,angles=angle,physdamagescale=0,carrytype_override='CARRY_TYPE_1H_RIGID',
+                candepositinitemholder=role~='magazine',
                 vscripts='arsenal_ammo.lua'})
             if valid(converted)then
-                if converted.SetMass then converted:SetMass(role=='pin'and .005 or .06)end
+                hands.SetPhysicsMass(converted,role=='pin'and .005 or .06)
                 converted:Attribute_SetIntValue('weapon_part_owner',0)
                 converted:SetEntityName('arsenal_loose_'..converted:GetEntityIndex())
                 converted:Attribute_SetIntValue('melee_weapon',1)
                 configure(converted,def)
                 if takingHand then
-                    host:SetContextThink('GrabDetached'..def.index,function()hands.Grab(converted,takingHand)end,.05)
+                    host:SetContextThink('GrabDetached'..def.index,function()
+                        if valid(takingHand)and(role~='magazine'or hands.Button(takingHand,3))then
+                            hands.Grab(converted,takingHand)
+                        end
+                    end,.05)
                 end
             end
             return nil
         end,.025)
+        if self.active==p then self.active=nil end
+        if self.hover==p then self.hover=nil end
+        host:Attribute_SetIntValue('weapon_part_hover',0)
         host:Attribute_SetIntValue('weapon_part_busy',0)
         host:Attribute_SetIntValue('weapon_part_active',0)
         return true
@@ -224,6 +266,7 @@ function M.New(host,profile,state,callbacks)
         self.dead=true
         if self.pickupBlocked then fire(host,'EnablePickup');self.pickupBlocked=false end
         for _,p in pairs(self.parts)do
+            if p.playerCollision then p.playerCollision:Cleanup()end
             if valid(p.collisionPair)then UTIL_Remove(p.collisionPair)end
             if valid(p.entity)then UTIL_Remove(p.entity)end
         end

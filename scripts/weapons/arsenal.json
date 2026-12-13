@@ -65,7 +65,7 @@
         "models/weapons/arsenal/knife/weapon_grip_2.vmdl"
       ],
       "model": "models/weapons/arsenal/knife/weapon.vmdl",
-      "strikeCount": 9,
+      "strikeCount": 20,
       "sounds": {
         "fire": "VTMBVR.Weapon.knife.fire",
         "pickup": "VTMBVR.Weapon.knife.pickup"
@@ -892,7 +892,13 @@
         "empty": "VTMBVR.Weapon.thirtyeight.empty",
         "reload": "VTMBVR.Weapon.thirtyeight.reload",
         "pickup": "VTMBVR.Weapon.thirtyeight.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/thirtyeight/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "colt_anaconda",
@@ -1048,9 +1054,9 @@
             "model": "models/weapons/arsenal/colt_anaconda/parts/cylinder.vmdl",
             "looseModel": "models/weapons/arsenal/colt_anaconda/parts/cylinder_loose.vmdl",
             "pivot": [
-              -8.392871639025511,
-              4.535280272313968,
-              -2.0946881219420384
+              2.3658820159744884,
+              0.4532179173139679,
+              2.3769246530579617
             ],
             "travel": [
               0.0,
@@ -1063,28 +1069,28 @@
               0.0
             ],
             "tip": [
-              10.181263789679635,
-              -4.062872106295853,
-              5.430411068049674
+              -0.577489857539683,
+              0.019190248333333437,
+              0.9587982934126988
             ],
             "base": [
-              -12.162230187347394,
-              4.046304741722204,
-              -5.454459524671563
+              0.50641867,
+              -0.09710757000000014,
+              -1.0842916900000001
             ],
             "minimum": [
-              -12.584561168676412,
-              -4.823520739492254,
-              -5.588107696348427
+              -1.825807545,
+              -0.741458385,
+              -1.116494925
             ],
             "maximum": [
-              12.584561168676414,
-              4.8235207394922535,
-              5.588107696348427
+              1.825807545,
+              0.741458385,
+              1.116494925
             ],
             "visualOnly": false,
             "return": false,
-            "triangles": 503,
+            "triangles": 399,
             "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
           },
           {
@@ -1149,7 +1155,13 @@
         "empty": "VTMBVR.Weapon.colt_anaconda.empty",
         "reload": "VTMBVR.Weapon.colt_anaconda.reload",
         "pickup": "VTMBVR.Weapon.colt_anaconda.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/colt_anaconda/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "glock_17c",
@@ -1319,7 +1331,13 @@
         "empty": "VTMBVR.Weapon.glock_17c.empty",
         "reload": "VTMBVR.Weapon.glock_17c.reload",
         "pickup": "VTMBVR.Weapon.glock_17c.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/glock_17c/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "deserteagle",
@@ -1490,7 +1508,13 @@
         "empty": "VTMBVR.Weapon.deserteagle.empty",
         "reload": "VTMBVR.Weapon.deserteagle.reload",
         "pickup": "VTMBVR.Weapon.deserteagle.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/deserteagle/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "mac_10",
@@ -1664,7 +1688,13 @@
         "empty": "VTMBVR.Weapon.mac_10.empty",
         "reload": "VTMBVR.Weapon.mac_10.reload",
         "pickup": "VTMBVR.Weapon.mac_10.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/mac_10/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "uzi",
@@ -1882,7 +1912,13 @@
         "empty": "VTMBVR.Weapon.uzi.empty",
         "reload": "VTMBVR.Weapon.uzi.reload",
         "pickup": "VTMBVR.Weapon.uzi.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/uzi/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "ithaca_m_37",
@@ -2010,7 +2046,13 @@
         "empty": "VTMBVR.Weapon.ithaca_m_37.empty",
         "reload": "VTMBVR.Weapon.ithaca_m_37.reload",
         "pickup": "VTMBVR.Weapon.ithaca_m_37.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/ithaca_m_37/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "supershotgun",
@@ -2271,7 +2313,13 @@
         "empty": "VTMBVR.Weapon.supershotgun.empty",
         "reload": "VTMBVR.Weapon.supershotgun.reload",
         "pickup": "VTMBVR.Weapon.supershotgun.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/supershotgun/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        2.0
+      ]
     },
     {
       "id": "steyr_aug",
@@ -2494,7 +2542,13 @@
         "empty": "VTMBVR.Weapon.steyr_aug.empty",
         "reload": "VTMBVR.Weapon.steyr_aug.reload",
         "pickup": "VTMBVR.Weapon.steyr_aug.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/steyr_aug/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "remington_m_700",
@@ -2658,7 +2712,13 @@
         "empty": "VTMBVR.Weapon.remington_m_700.empty",
         "reload": "VTMBVR.Weapon.remington_m_700.reload",
         "pickup": "VTMBVR.Weapon.remington_m_700.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/remington_m_700/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "crossbow",
@@ -2828,7 +2888,13 @@
         "pickup": "VTMBVR.Weapon.crossbow.pickup"
       },
       "projectileModel": "models/weapons/arsenal/crossbow/parts/loaded_bolt_loose.vmdl",
-      "ammoModel": "models/weapons/arsenal/crossbow/parts/loaded_bolt_loose.vmdl"
+      "ammoModel": "models/weapons/arsenal/crossbow/parts/loaded_bolt_loose.vmdl",
+      "nativeModel": "models/weapons/arsenal/crossbow/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "flamethrower",
@@ -2950,7 +3016,13 @@
         "empty": "VTMBVR.Weapon.flamethrower.empty",
         "reload": "VTMBVR.Weapon.flamethrower.reload",
         "pickup": "VTMBVR.Weapon.flamethrower.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/flamethrower/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "avamp_blade",
@@ -3014,7 +3086,7 @@
         "models/weapons/arsenal/avamp_blade/weapon_grip_2.vmdl"
       ],
       "model": "models/weapons/arsenal/avamp_blade/weapon.vmdl",
-      "strikeCount": 9,
+      "strikeCount": 20,
       "sounds": {
         "fire": "VTMBVR.Weapon.avamp_blade.fire",
         "pickup": "VTMBVR.Weapon.avamp_blade.pickup"
@@ -3057,7 +3129,7 @@
       "secondary": [],
       "mechanics": {
         "kind": "melee",
-        "grip": "knife",
+        "grip": "fist",
         "parts": [],
         "caliberId": 0,
         "support": false
@@ -3309,7 +3381,13 @@
         "pickup": "VTMBVR.Weapon.crossbow_flaming.pickup"
       },
       "projectileModel": "models/weapons/arsenal/crossbow_flaming/parts/loaded_bolt_loose.vmdl",
-      "ammoModel": "models/weapons/arsenal/crossbow_flaming/parts/loaded_bolt_loose.vmdl"
+      "ammoModel": "models/weapons/arsenal/crossbow_flaming/parts/loaded_bolt_loose.vmdl",
+      "nativeModel": "models/weapons/arsenal/crossbow_flaming/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "rem_m_700_bach",
@@ -3473,7 +3551,13 @@
         "empty": "VTMBVR.Weapon.rem_m_700_bach.empty",
         "reload": "VTMBVR.Weapon.rem_m_700_bach.reload",
         "pickup": "VTMBVR.Weapon.rem_m_700_bach.pickup"
-      }
+      },
+      "nativeModel": "models/weapons/arsenal/rem_m_700_bach/weapon_native.vmdl",
+      "nativeGripOffset": [
+        0.0,
+        0.0,
+        0.0
+      ]
     },
     {
       "id": "grenade_frag",
@@ -3653,18 +3737,18 @@
     "knife": {
       "minimum": [
         -2.0419428183301602,
-        0.16180942959452446,
-        -11.139347909729116
+        -0.8565610161828612,
+        -3.330968803151064
       ],
       "maximum": [
         0.4073760693552035,
-        0.8565610161828612,
-        3.330968803151064
+        -0.16180942959452446,
+        11.139347909729116
       ],
       "muzzle": [
         0.6073760693552035,
-        0.3567377614761531,
-        2.417434936625491
+        -0.3567377614761531,
+        -2.417434936625491
       ],
       "bladeBase": [
         0.0,
@@ -3673,54 +3757,109 @@
       ],
       "bladeTip": [
         -0.8172833744874783,
-        0.5091852228886928,
-        3.330968803151064
+        -0.5091852228886928,
+        11.139347909729116
       ],
       "strikePoints": [
         [
-          -0.8328491676629078,
-          0.5100993154528797,
-          3.330968803151064
+          -0.8218509935961095,
+          -0.5075688894179776,
+          11.139347909729116
         ],
         [
-          0.17150625293662342,
-          0.3423274351164922,
-          2.4720745582969967
+          0.4043899043483554,
+          -0.6524399557940672,
+          1.7921440973404792
         ],
         [
-          -1.3680291864373721,
-          0.5118436801526273,
-          2.126971131519941
+          -1.4218541805072165,
+          -0.6185819899120947,
+          7.348913672354786
         ],
         [
-          -0.6269389850781233,
-          0.3416176377551302,
-          2.1359613368484194
+          -2.038952869553338,
+          -0.34022993277813596,
+          2.0656316588130417
         ],
         [
-          -0.9567045546837859,
-          0.8262682714321639,
-          2.6148826369796367
+          0.004057381882728464,
+          -0.5048283007588708,
+          9.42565831893753
         ],
         [
-          -0.2363391747653379,
-          0.8236128506829131,
-          2.6235967815798324
+          -0.8663410500718259,
+          -0.6172058917173339,
+          3.4559909391412265
         ],
         [
-          -1.1306167466608723,
-          0.22781972209259638,
-          2.6131020469684003
+          -0.9024352270106627,
+          -0.8180963919107684,
+          1.8065679231707235
         ],
         [
-          -0.9499834606204735,
-          0.7993217823252171,
-          2.1319954084800687
+          -0.8085137318146975,
+          -0.3998558010294258,
+          8.31566260510901
         ],
         [
-          -0.23875792518253694,
-          0.1918731348271346,
-          2.6237293537332818
+          -0.22991282315738903,
+          -0.3986527056289587,
+          2.649544350803006
+        ],
+        [
+          -0.03486666218893723,
+          -0.5059601290534499,
+          3.4459678389919826
+        ],
+        [
+          -0.2368529787660207,
+          -0.16190468175755202,
+          1.79978241148998
+        ],
+        [
+          -0.00943453261489907,
+          -0.5050198052099204,
+          8.306011756237732
+        ],
+        [
+          -0.795057398790725,
+          -0.41266374523424065,
+          9.435267717004715
+        ],
+        [
+          -0.4196124747219833,
+          -0.5061881818979175,
+          10.53223993003515
+        ],
+        [
+          -0.23130199785775118,
+          -0.852023040140929,
+          2.043913830482885
+        ],
+        [
+          -1.4065919357935395,
+          -0.26955453497457427,
+          1.8125512695849386
+        ],
+        [
+          -1.4408132205652489,
+          -0.8565456160944929,
+          2.0585736194932833
+        ],
+        [
+          -1.0635886569246504,
+          -0.4009425510371985,
+          7.661616826164569
+        ],
+        [
+          -0.9046418853173686,
+          -0.2008164256902971,
+          1.806502906023789
+        ],
+        [
+          -0.12712122837165835,
+          -0.5052130266486533,
+          9.877810263698025
         ]
       ],
       "headCollision": null,
@@ -6741,18 +6880,18 @@
     "avamp_blade": {
       "minimum": [
         -2.0419428183301602,
-        0.16180942959452446,
-        -11.139347909729116
+        -0.8565610161828612,
+        -3.330968803151064
       ],
       "maximum": [
         0.4073760693552035,
-        0.8565610161828612,
-        3.330968803151064
+        -0.16180942959452446,
+        11.139347909729116
       ],
       "muzzle": [
         0.6073760693552035,
-        0.3567377614761531,
-        2.417434936625491
+        -0.3567377614761531,
+        -2.417434936625491
       ],
       "bladeBase": [
         0.0,
@@ -6761,54 +6900,109 @@
       ],
       "bladeTip": [
         -0.8172833744874783,
-        0.5091852228886928,
-        3.330968803151064
+        -0.5091852228886928,
+        11.139347909729116
       ],
       "strikePoints": [
         [
-          -0.8328491676629078,
-          0.5100993154528797,
-          3.330968803151064
+          -0.8218509935961095,
+          -0.5075688894179776,
+          11.139347909729116
         ],
         [
-          0.17150625293662342,
-          0.3423274351164922,
-          2.4720745582969967
+          0.4043899043483554,
+          -0.6524399557940672,
+          1.7921440973404792
         ],
         [
-          -1.3680291864373721,
-          0.5118436801526273,
-          2.126971131519941
+          -1.4218541805072165,
+          -0.6185819899120947,
+          7.348913672354786
         ],
         [
-          -0.6269389850781233,
-          0.3416176377551302,
-          2.1359613368484194
+          -2.038952869553338,
+          -0.34022993277813596,
+          2.0656316588130417
         ],
         [
-          -0.9567045546837859,
-          0.8262682714321639,
-          2.6148826369796367
+          0.004057381882728464,
+          -0.5048283007588708,
+          9.42565831893753
         ],
         [
-          -0.2363391747653379,
-          0.8236128506829131,
-          2.6235967815798324
+          -0.8663410500718259,
+          -0.6172058917173339,
+          3.4559909391412265
         ],
         [
-          -1.1306167466608723,
-          0.22781972209259638,
-          2.6131020469684003
+          -0.9024352270106627,
+          -0.8180963919107684,
+          1.8065679231707235
         ],
         [
-          -0.9499834606204735,
-          0.7993217823252171,
-          2.1319954084800687
+          -0.8085137318146975,
+          -0.3998558010294258,
+          8.31566260510901
         ],
         [
-          -0.23875792518253694,
-          0.1918731348271346,
-          2.6237293537332818
+          -0.22991282315738903,
+          -0.3986527056289587,
+          2.649544350803006
+        ],
+        [
+          -0.03486666218893723,
+          -0.5059601290534499,
+          3.4459678389919826
+        ],
+        [
+          -0.2368529787660207,
+          -0.16190468175755202,
+          1.79978241148998
+        ],
+        [
+          -0.00943453261489907,
+          -0.5050198052099204,
+          8.306011756237732
+        ],
+        [
+          -0.795057398790725,
+          -0.41266374523424065,
+          9.435267717004715
+        ],
+        [
+          -0.4196124747219833,
+          -0.5061881818979175,
+          10.53223993003515
+        ],
+        [
+          -0.23130199785775118,
+          -0.852023040140929,
+          2.043913830482885
+        ],
+        [
+          -1.4065919357935395,
+          -0.26955453497457427,
+          1.8125512695849386
+        ],
+        [
+          -1.4408132205652489,
+          -0.8565456160944929,
+          2.0585736194932833
+        ],
+        [
+          -1.0635886569246504,
+          -0.4009425510371985,
+          7.661616826164569
+        ],
+        [
+          -0.9046418853173686,
+          -0.2008164256902971,
+          1.806502906023789
+        ],
+        [
+          -0.12712122837165835,
+          -0.5052130266486533,
+          9.877810263698025
         ]
       ],
       "headCollision": null,

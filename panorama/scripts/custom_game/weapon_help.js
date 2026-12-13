@@ -20,13 +20,19 @@
         $("#Title").text = (index + 1) + ". " + weapon.name;
         $("#Status").text = has("WeaponSelected") ? hints[signal("WHint", 5)] : "GET THE SELECTED WEAPON";
         $("#Ammo").text = weapon.action === "melee" || weapon.action === "grenade" ? "" : "Loaded: " + signal("WRounds", 8) + "  |  Chamber: " + signal("WChamber", 1);
-        $("#Instructions").text = instructions[weapon.action] + (weapon.optic ? "\nSCOPE 2: raise the eyepiece to your eye for magnification." : "");
+        var handling = weapon.action === "melee" || weapon.action === "grenade" ? "" :
+            "Pick up with trigger, release, then trigger to fire.\nPut away with Alyx's weapon selector.\n";
+        $("#Instructions").text = handling + instructions[weapon.action] + (weapon.optic ? "\nSCOPE 2: raise the eyepiece to your eye for magnification." : "");
         $("#Checklist").text = weapon.action === "grenade" ? [mark(flags, 1, "Grip"), mark(flags, 64, "Pin"), mark(flags, 32, "Throw"), mark(flags, 128, "Explosion"), mark(flags, 16, "Hit")].join("   ") :
             (weapon.action === "melee" ? [mark(flags, 1, "Grip"), mark(flags, 16, "Hit"), mark(flags, 32, "Drop")].join("   ") :
              (weapon.action === "tank" ? [mark(flags, 1, "Grip"), mark(flags, 2, "Fire"), mark(flags, 4, "Load"), mark(flags, 16, "Hit")] :
               [mark(flags, 1, "Grip"), mark(flags, 2, "Fire"), mark(flags, 4, "Load"), mark(flags, 8, "Cycle"), mark(flags, 16, "Hit")]).join("   "));
         $("#Progress").text = signal("WCompleted", 5) + " / " + WeaponNames.length + " tested";
         $("#Holsters").text = "LEFT HIP: " + name(signal("WHipL", 5)) + "\nRIGHT HIP: " + name(signal("WHipR", 5));
+        var store = weapon.action === "grenade" ? "" : (weapon.action === "melee" ?
+            "Store: release the weapon at your hip." : "Store: at your hip, put away with the weapon selector.");
+        $("#HolsterHelp").text = (store ? store + "\nDraw: grip with an empty hand.\n" : "") +
+            "GRIP on the control panel compares hand poses.";
         $.Schedule(0.05, tick);
     }
     $.Schedule(0, tick);

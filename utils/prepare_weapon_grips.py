@@ -17,7 +17,8 @@ def prepare(root):
                 raise ValueError('Conflicting grip axes: '+path)
             models[path]=kind
     for row in catalog['weapons']:
-        for path in row.get('gripModels',[row['model']]):add(path,'gun'if row['kind']=='gun'else'up')
+        kind='gun'if row['kind']=='gun'else('fist'if row['mechanics'].get('grip')=='fist'else'up')
+        for path in row.get('gripModels',[row['model']]):add(path,kind)
         mechanics=row['mechanics']
         ammo=mechanics.get('ammoKind')
         add(row.get('ammoModel'),'round'if ammo=='round'else('gun'if ammo=='bolt'else'up'))
@@ -37,7 +38,9 @@ def prepare(root):
         # The SMD importer rotates the source frame 90 degrees around Z.
         # Guns/bolts point along source +X, cartridges +Z along the finger,
         # while handles and magazines stand along +Z across the palm.
-        angles={'gun':[0.,90.,90.],'round':[0.,0.,0.],'up':[0.,0.,90.]}[kind]
+        # Claws extend along the punch/aim axis; a knife or tool extends from
+        # the thumb side. Both have mesh +Z shafts but different hand mounts.
+        angles={'gun':[0.,90.,90.],'round':[0.,0.,0.],'fist':[0.,0.,0.],'up':[0.,0.,90.]}[kind]
         if path.stem=='weapon_grip_1':angles[2]-=8.
         elif path.stem=='weapon_grip_2':angles[2]+=8.
         mounts=[kv3(dict(_class='Attachment',name='vr_controller_held_'+side,

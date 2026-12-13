@@ -126,6 +126,10 @@ def export_mesh(root, assets, source, folder, category, weapon_id):
         expected = up if category == 'melee' else forward
         if category=='melee':expected=np.mean(local,axis=0)-center
         if np.dot(axis, expected) < 0: axis = -axis
+        if category=='melee'and source.endswith('/knife/wield/w_m_knife.mdl'):
+            # This wield mesh has a densely tessellated pommel. Its vertex
+            # centroid points from the hand toward the pommel, not the blade.
+            axis=-axis
         if category == 'melee':
             if weapon_id=='chang_claw':
                 # In this ground mesh the knuckle bar is at Y=4 and the
@@ -223,9 +227,10 @@ def model_document(root, folder, mesh, remaps, geometry, category, two_hand=Fals
         pose_model,grip_keys=grip_data('tool',0)
         grip_keys.update(finger_index=.53,finger_middle=.55,finger_ring=.58,finger_pinky=.58,finger_thumb=.74,
             max_distance=4.,has_rotation=True,rotation_min=50.,rotation_max=50.)
-    pose = dict(_class='GenericGameData', game_class='handpose_data',game_keys={
-        'handpose_model':pose_model,
-        'handpose_bone':'', 'allow_procedural_handpose':False, 'global_pose_template':False})
+    pose = dict(_class='GenericGameData', game_class='hand_conform_data',game_keys={
+        'shape_type':'5'if grip_kind in('knife','tool')else'0',
+        'use_collision_bounds':False,'preferred_catch_origin':[0.,0.,0.],
+        'preferred_catch_angles':[0.,0.,0.]})
     grip = dict(_class='GenericGameData',game_class='hand_pose_pair',game_keys=grip_keys)
     # Small convex hulls retain barrel and handle collision without a huge box.
     physics = dict(_class='PhysicsHullFile',name='weapon_hull',parent_bone='static_prop',
@@ -367,6 +372,8 @@ def prepare(root, assets):
             bolt=next((p for p in row['mechanics']['parts']if p['role']=='loaded_bolt'),None)
             if not bolt:raise ValueError(row['id']+': cannot build crossbow ammunition without an original loaded bolt')
             row['projectileModel']=bolt['looseModel'];row['ammoModel']=bolt['looseModel']
+    from prepare_native_weapon_models import prepare as prepare_native_models
+    prepare_native_models(root,rows)
     manifest=dict(version=1,baseCount=len(BASE),patchCount=len(PATCH),weapons=rows,
         exclusions=['monster-only attacks','cut throwing stars without models','rocketlauncher vendor placeholder',
                     'fists/claws: character abilities, not physical inventory weapons'],

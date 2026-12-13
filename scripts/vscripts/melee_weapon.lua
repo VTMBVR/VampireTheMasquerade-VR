@@ -63,6 +63,7 @@ local function think()
 end
 function Activate(activationType)
     thisEntity:Attribute_SetIntValue('melee_weapon',1)
+    require('weapon_hands').SetPhysicsMass(thisEntity,.28)
     thisEntity:RedirectOutput('OnPlayerPickup','MeleePickedUp',thisEntity)
     thisEntity:RedirectOutput('OnAttachedToHand','MeleePickedUp',thisEntity)
     thisEntity:RedirectOutput('OnPhysGunDrop','MeleeDropped',thisEntity)

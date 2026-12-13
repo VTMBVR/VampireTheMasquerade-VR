@@ -8,17 +8,27 @@ function M.New(weapon,profile,parts,state)
     function self:Tick(held)
         local step=nil;local hovered=nil
         if held then
-            if state.attached==0 and(state.kind=='magazine'or state.kind=='tank')then step=state.kind=='tank'and'Tank'or'Magazine'
+            local active=parts.active
+            if active and active.drag and valid(active.entity)then
+                hovered=active
+                step=active.fullReached and 'End' or 'Held'
+            elseif state.kind=='tank'and(state.attached==0 or state.rounds==0)then step='Tank'
+            elseif state.attached==0 and state.kind=='magazine'then step='Magazine'
             elseif state.kind=='crossbow'and state.chamber==0 then step=state.cocked==1 and'Bolt'or'String'
             elseif state.kind=='revolver'and state.open==1 then step='Round'
             elseif(state.kind=='bolt'or state.kind=='pump')and state.open==1 then step='Round'
-            elseif state.chamber==0 then step=state.kind=='revolver'and'Cylinder'or'Cycle' end
+            elseif state.chamber==0 and(state.kind~='revolver'or state.rounds==0)and state.kind~='tank'then
+                step=state.kind=='revolver'and'Cylinder'or'Cycle'
+            end
             if not step and parts.hover and valid(parts.hover.entity)then
-                hovered=parts.hover;step='Extract'
+                hovered=parts.hover
+                local role=hovered.definition.role
+                step=role=='cylinder' and 'HoverCylinder' or (role=='ejector' and 'HoverButton' or 'Extract')
             end
         end
         if not step then
-            if valid(panel)and previous then panel:SetParent(nil,'');panel:SetAbsOrigin(Vector(0,0,-4096))end
+            if valid(panel)then UTIL_Remove(panel)end
+            panel=nil
             parent=nil;attachment=nil
             previous=nil;return
         end
@@ -33,7 +43,7 @@ function M.New(weapon,profile,parts,state)
             panel:IgnoreUserInput()
         end
         if previous~=step then
-            for _,s in ipairs({'Magazine','Tank','Round','Bolt','String','Cycle','Cylinder','Extract'})do panel:RemoveCSSClasses('Guide'..s)end
+            if previous then panel:RemoveCSSClasses('Guide'..previous)end
             panel:AddCSSClasses('Guide'..step);previous=step
         end
         local target=weapon;local socket='reload'

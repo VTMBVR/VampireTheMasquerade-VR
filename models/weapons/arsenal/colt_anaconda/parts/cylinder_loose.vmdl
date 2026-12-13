@@ -33,8 +33,10 @@
                     }
                 ]
             },
-            {_class="AttachmentList" children=[
-{
+            {
+                _class = "AttachmentList"
+                children = [
+                    {
                         _class = "Attachment"
                         name = "hand_attachment"
                         parent_bone = "static_prop"
@@ -49,14 +51,14 @@
                             0.0
                         ]
                     },
-{
+                    {
                         _class = "Attachment"
                         name = "ammo_tip"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            10.181263789679635,
-                            -4.062872106295853,
-                            5.430411068049674
+                            -0.577489857539683,
+                            0.019190248333333437,
+                            0.9587982934126988
                         ]
                         relative_angles = [
                             0.0,
@@ -64,52 +66,23 @@
                             0.0
                         ]
                     },
-{
+                    {
                         _class = "Attachment"
                         name = "ammo_base"
                         parent_bone = "static_prop"
                         relative_origin = [
-                            -12.162230187347394,
-                            4.046304741722204,
-                            -5.454459524671563
+                            0.50641867,
+                            -0.09710757000000014,
+                            -1.0842916900000001
                         ]
                         relative_angles = [
                             0.0,
                             0.0,
                             0.0
                         ]
-                    },
-{
-    _class = "Attachment"
-    name = "vr_controller_held_left"
-    parent_bone = "static_prop"
-    relative_origin = [
-        0.0,
-        0.0,
-        0.0
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        90.0
-    ]
-},
-{
-    _class = "Attachment"
-    name = "vr_controller_held_right"
-    parent_bone = "static_prop"
-    relative_origin = [
-        0.0,
-        0.0,
-        0.0
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        90.0
-    ]
-}
-]},
+                    }
+                ]
+            },
             {
                 _class = "PhysicsShapeList"
                 children = [
@@ -137,46 +110,36 @@
                     },
                     {
                         _class = "GenericGameData"
-                        game_class = "handpose_data"
-                        game_keys = {
-                            handpose_model = "models/props/max/handposes/handpose_grabpole.vmdl"
-                            handpose_bone = ""
-                            allow_procedural_handpose = false
-                            global_pose_template = false
-                        }
-                    },
-                    {
-                        _class = "GenericGameData"
                         game_class = "hand_pose_pair"
                         game_keys = {
-                            sequence = "idle"
-                            conform_fingers = true
+                            sequence = "cylinder_idle"
+                            conform_fingers = false
                             origin_left = [
-                                1.67617,
-                                -0.356001,
+                                -0.711142,
+                                0.633145,
                                 0.0
                             ]
                             origin_right = [
-                                1.67617,
-                                0.356001,
+                                -0.711142,
+                                -0.633145,
                                 0.0
                             ]
                             angles_left = [
-                                -33.4747,
-                                113.155,
-                                -122.313
+                                -5.29975,
+                                19.0938,
+                                -1.831319
                             ]
                             angles_right = [
-                                -33.4747,
-                                -113.155,
-                                122.313
+                                -5.29975,
+                                -19.093801,
+                                1.831319
                             ]
                             max_distance = 3.2
-                            finger_thumb = 0.65
-                            finger_pinky = 0.88
-                            finger_ring = 0.85
-                            finger_middle = 0.8
-                            finger_index = 0.72
+                            finger_thumb = 1.0
+                            finger_pinky = 1.0
+                            finger_ring = 0.862466
+                            finger_middle = 0.828545
+                            finger_index = 0.981311
                             has_extent = false
                             has_rotation = false
                             rotation_axis0 = [
@@ -195,6 +158,7 @@
                             pivot_min = 0.0
                             pivot_max = 0.0
                             pose_special_type = "0"
+                            parent_bone = ""
                         }
                     }
                 ]

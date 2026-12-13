@@ -150,6 +150,7 @@ def uv_registration(source,target,body_name,bones):
 
 def family(row):
     if row['kind']=='grenade':return 'grenade'
+    if row['id']=='chang_claw':return 'fist'
     if row['kind']=='melee':return 'knife'if row['id']in('knife','avamp_blade','chang_claw')else'tool'
     return 'pistol'if row['id']in('thirtyeight','colt_anaconda','glock_17c','deserteagle','mac_10','uzi')else'longgun'
 
@@ -158,16 +159,18 @@ def grip_data(kind,variant=0,center=(0,0,0)):
     pistol=kind=='pistol';small=kind in('pin','round');box=kind in('pistol','magazine','grenade')
     model='models/props/max/handposes/handpose_'+('grabbox'if box else'grabpole')+'.vmdl'
     if small:model='models/props/handposes/handpose_knob.vmdl'
-    bend={'finger_thumb':.65,'finger_pinky':.88,'finger_ring':.85,'finger_middle':.8,'finger_index':.14 if pistol else .72}
-    if small:bend=dict(finger_thumb=.35,finger_pinky=.05,finger_ring=.05,finger_middle=.12,finger_index=.4)
+    # Stock Alyx's grab-pole pose, rather than a flat hand whose procedural
+    # finger traces can stop on the receiver's convex hull before closing.
+    bend={'finger_thumb':1.,'finger_pinky':1.,'finger_ring':.862466,'finger_middle':.828545,'finger_index':.14 if pistol else .981311}
+    if small:bend=dict(finger_thumb=.587302,finger_pinky=.48,finger_ring=.37,finger_middle=.382,finger_index=.441)
     offset=[0.,0.,0.];angle=[0.,0.,0.]
     if variant==1:angle[0]=8.;offset[2]=.35
     if variant==2:angle[0]=-8.;offset[2]=-.35
-    keys={'sequence':'idle','conform_fingers':True,
-        'origin_left':[center[0]+1.67617+offset[0],center[1]-.356001,center[2]+offset[2]],
-        'origin_right':[center[0]+1.67617+offset[0],center[1]+.356001,center[2]+offset[2]],
-        'angles_left':[-33.4747+angle[0],113.155,-122.313],
-        'angles_right':[-33.4747+angle[0],-113.155,122.313],
+    keys={'sequence':'idle'if small else'cylinder_idle','conform_fingers':False,
+        'origin_left':[center[0]-.711142+offset[0],center[1]+.633145,center[2]+offset[2]],
+        'origin_right':[center[0]-.711142+offset[0],center[1]-.633145,center[2]+offset[2]],
+        'angles_left':[-5.29975+angle[0],19.0938,-1.831319],
+        'angles_right':[-5.29975+angle[0],-19.093801,1.831319],
         'max_distance':1.7 if small else(2.6 if pistol else 3.2),**bend,
         'has_extent':False,'has_rotation':False,'rotation_axis0':[0.,0.,3.],
         'rotation_axis1':[0.,0.,-3.],'rotation_min':0.,'rotation_max':0.,'allow_flip':False,
@@ -206,6 +209,26 @@ def insertion_axis(vertices,triangles):
     return direction/np.linalg.norm(direction)
 
 
+def mounted_faces(vertices, body, group):
+    """Reject staged animation geometry far outside the neutral model.
+
+    Some viewmodels use the same bone for a visible part and a hidden copy.
+    A hull over both disjoint islands would put part_grip in empty space.
+    """
+    points = np.array([v[1][0] for v in vertices])
+    shell = points[[i for _, face in body for i in face]]
+    low, high = shell.min(0), shell.max(0)
+    margin = max(1., np.linalg.norm(high - low) * .15)
+    result = []
+    for material, face in group:
+        tri = points[list(face)]
+        if np.all(tri.max(0) >= low - margin) and np.all(tri.min(0) <= high + margin):
+            result.append((material, face))
+    if not result or len(result) < len(group) / 2:
+        raise ValueError('Check registration of animated mesh against the body')
+    return result
+
+
 def part_model(root,folder,role,vertices,triangles,remaps,shift,rotation,grip_kind):
     indices=sorted({i for _,t in triangles for i in t});p=np.array([vertices[i][1][0]for i in indices])
     pivot=(p.min(0)+p.max(0))*.5
@@ -224,7 +247,7 @@ def part_model(root,folder,role,vertices,triangles,remaps,shift,rotation,grip_ki
         values=[*[v*move for v in shift],*[math.radians(a)*turn for a in rotation]]
         lines += ['time '+str(time),'0 0 0 0 0 0 0','1 '+' '.join(format(v,'.9g')for v in values)]
     (root/anim).write_text('\n'.join(lines+['end'])+'\n',encoding='utf8')
-    pose,grip=grip_data(grip_kind);grip['sequence']='interact'
+    pose,grip=grip_data(grip_kind);grip['parent_bone']='interact'
     header=(root/'models/weapons/vr_katana/katana.vmdl').read_text().splitlines()[0]
     # Keep the stationary parent: promoting interact to the root makes the
     # compiler extract its translation as locomotion instead of moving the part.
@@ -261,9 +284,11 @@ def part_model(root,folder,role,vertices,triangles,remaps,shift,rotation,grip_ki
                 for n,pos in [('hand_attachment',[0.,0.,0.]),('ammo_tip',upper.tolist()),('ammo_base',lower.tolist())]]
         elif c['_class']=='PhysicsShapeList':c['children'][0].update(parent_bone='static_prop',filename=loose_mesh.as_posix())
         elif c['_class']=='GameDataList':
+            # Physics-held props consume model pose pairs directly; an
+            # interactable's separate pose entity would compete with that pose.
+            c['children']=[item for item in c['children']if item['game_class']!='handpose_data']
             for item in c['children']:
-                if item['game_class']=='handpose_data':item['game_keys']['handpose_bone']=''
-                if item['game_class']=='hand_pose_pair':item['game_keys']['sequence']='idle'
+                if item['game_class']=='hand_pose_pair':item['game_keys']['parent_bone']=''
     loose=folder/(role+'_loose.vmdl');(root/loose).write_text(header+'\n'+kv3(dict(rootNode=dict(_class='RootNode',children=loose_children,
         model_archetype='physics_prop_model',primary_associated_entity='prop_physics',anim_graph_name='')))+'\n',encoding='utf8')
     return {'role':role,'model':path.as_posix(),'looseModel':loose.as_posix(),'pivot':pivot.tolist(),'travel':list(shift),'rotation':list(rotation),
@@ -335,6 +360,8 @@ def prepare(root,assets,row,geometry,remaps,temporary):
         recover_crossbow_parts(root,assets,row,geometry,verts,rawverts,rawtri,triangles,groups,remaps,temporary)
     for role,group in groups.items():
         if role in('body','hidden'):continue
+        if role == 'cylinder':
+            group = mounted_faces(verts, groups['body'], group)
         travel={'magazine':[0.,0.,-5.],'tank':[0.,0.,-6.],'slide':[-1.8,0.,0.],
             'bolt':[-3.,0.,0.],'pump':[-3.,0.,0.],'cylinder':[0.,1.8,-.3],
             'ejector':[-.7,0.,0.],'pin':[0.,-3.,0.],'spoon':[0.,0.,0.],
