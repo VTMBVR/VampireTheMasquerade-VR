@@ -703,6 +703,15 @@
         "sounds/weapons/bloodlines/sheriff_sword/fire2.vsnd"
     ]
 }
+"VTMBVR.Weapon.sheriff_sword.pickup" = {
+    type = "hlvr_default_3d"
+    volume = 0.7
+    volume_falloff_min = 80.0
+    volume_falloff_max = 2200.0
+    vsnd_files = [
+        "sounds/weapons/bloodlines/sheriff_sword/pickup0.vsnd"
+    ]
+}
 "VTMBVR.Weapon.crossbow_flaming.fire" = {
     type = "hlvr_default_3d"
     volume = 0.7

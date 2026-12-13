@@ -83,7 +83,7 @@
                         parent_bone = "static_prop"
                         relative_origin = [
                             32.23400252637077,
-                            0.5217052165626687,
+                            0.5217052165626669,
                             0.6082378266875442
                         ]
                         relative_angles = [

@@ -33,10 +33,8 @@
                     }
                 ]
             },
-            {
-                _class = "AttachmentList"
-                children = [
-                    {
+            {_class="AttachmentList" children=[
+{
                         _class = "Attachment"
                         name = "hand_attachment"
                         parent_bone = "static_prop"
@@ -51,7 +49,7 @@
                             0.0
                         ]
                     },
-                    {
+{
                         _class = "Attachment"
                         name = "ammo_tip"
                         parent_bone = "static_prop"
@@ -66,7 +64,7 @@
                             0.0
                         ]
                     },
-                    {
+{
                         _class = "Attachment"
                         name = "ammo_base"
                         parent_bone = "static_prop"
@@ -80,9 +78,38 @@
                             0.0,
                             0.0
                         ]
-                    }
-                ]
-            },
+                    },
+{
+    _class = "Attachment"
+    name = "vr_controller_held_left"
+    parent_bone = "static_prop"
+    relative_origin = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        90.0
+    ]
+},
+{
+    _class = "Attachment"
+    name = "vr_controller_held_right"
+    parent_bone = "static_prop"
+    relative_origin = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        90.0
+    ]
+}
+]},
             {
                 _class = "PhysicsShapeList"
                 children = [
