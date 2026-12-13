@@ -1,0 +1,158 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc28:version{fb63b6ca-f435-4aa0-a2c7-c66ddc651dca} -->
+{
+    rootNode = {
+        _class = "RootNode"
+        children = [
+            {
+                _class = "RenderMeshList"
+                children = [
+                    {
+                        _class = "RenderMeshFile"
+                        filename = "models/weapons/arsenal/mac_10/body.smd"
+                        import_scale = 1.0
+                    }
+                ]
+            },
+            {
+                _class = "MaterialGroupList"
+                children = [
+                    {
+                        _class = "DefaultMaterialGroup"
+                        remaps = [
+                            {
+                                from = "mac10_clip.vmat"
+                                to = "models/weapons/arsenal/mac_10/materials/mac10_clip.vmat"
+                            },
+                            {
+                                from = "mac10_map.vmat"
+                                to = "models/weapons/arsenal/mac_10/materials/mac10_map.vmat"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {_class="AttachmentList" children=[
+{
+                        _class = "Attachment"
+                        name = "hand_attachment"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "reload"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            1.1461241678604348,
+                            0.6110719274254099,
+                            -7.926844542919155
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "reload_front"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            1.1643187333814422,
+                            0.5895722382292325,
+                            -6.927241261036802
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "muzzle"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            10.43096415615201,
+                            1.013593362742333,
+                            3.72002934387854
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "support_grip"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            5.115482078076005,
+                            0.0,
+                            0.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+    _class = "Attachment"
+    name = "vr_controller_held_left"
+    parent_bone = "static_prop"
+    relative_origin = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    relative_angles = [
+        0.0,
+        90.0,
+        90.0
+    ]
+},
+{
+    _class = "Attachment"
+    name = "vr_controller_held_right"
+    parent_bone = "static_prop"
+    relative_origin = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    relative_angles = [
+        0.0,
+        90.0,
+        90.0
+    ]
+}
+]},
+            {_class="PhysicsShapeList" children=[]},
+            {_class="GameDataList" children=[
+{
+                        _class = "GenericGameData"
+                        game_class = "prop_data"
+                        game_keys = {
+                            base = "Item.Small"
+                            health = -1.0
+                            spawn_motion_disabled = false
+                        }
+                    }
+]}
+        ]
+        model_archetype = "physics_prop_model"
+        primary_associated_entity = "prop_physics"
+        anim_graph_name = ""
+    }
+}

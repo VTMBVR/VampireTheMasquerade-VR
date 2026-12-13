@@ -21,6 +21,7 @@ function M.Store(slot,entity,profile,snapshot)
     host:Attribute_SetIntValue('holster_'..slot,profile.index)
     for _,key in ipairs(mechanics.fields)do host:Attribute_SetIntValue('holster_'..slot..'_'..key,math.floor((snapshot[key]or 0)+.5))end
     local scope=entity:GetPrivateScriptScope();if scope and scope.WeaponCleanup then scope.WeaponCleanup()end
+    if entity:Attribute_GetIntValue('weapon_native_owner',0)>0 then require('arsenal_native').Cleanup()end
     EmitSoundOn('Pistol.ClipInsert',host);UTIL_Remove(entity)
     print('[ARSENAL] HOLSTER_STORE',slot,profile.id);return true
 end
@@ -47,7 +48,7 @@ function M.Tick()
     local positions=centers();if not positions or not valid(host)then return end
     local arsenal=require('arsenal')
     for id=0,1 do
-        local hand=hands.Hand(id);local down=valid(hand)and hands.Button(hand,4)
+        local hand=hands.Hand(id);local down=valid(hand)and hands.GripPressed(hand)
         if down and not previous[id]and not hands.Held(id)and not arsenal.Held()then
             for slot,point in ipairs(positions)do
                 local index=host:Attribute_GetIntValue('holster_'..slot,0)

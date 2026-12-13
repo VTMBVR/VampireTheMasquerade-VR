@@ -1,6 +1,7 @@
 -- Match the tracked off hand to the authored path in receiver space. A moving
 -- receiver must not be mistaken for movement of its magazine or bolt handle.
 local M={}
+local hands=require('weapon_hands')
 local zero=Vector(0,0,0)
 local function detent(c)
     -- Small endpoint capture absorbs tracking/physics drift at the hard stops.
@@ -32,7 +33,7 @@ local function localFrame(host)
 end
 local function localVector(frame,v)return Vector(v:Dot(frame.x),v:Dot(frame.y),v:Dot(frame.z))end
 local function handFrame(frame,hand)
-    return localVector(frame,hand:GetAbsOrigin()-frame.origin),
+    return localVector(frame,hands.GripOrigin(hand)-frame.origin),
         localVector(frame,hand:GetForwardVector()),localVector(frame,hand:GetUpVector())
 end
 function M.Begin(host,hand,definition,cycle)

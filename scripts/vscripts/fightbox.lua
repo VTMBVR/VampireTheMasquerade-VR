@@ -230,7 +230,7 @@ function Activate(activationType)
         local p=Entities:GetLocalPlayer();if not valid(p)then return .1 end
         SendToServerConsole('god 1');return nil
     end,.2)
-    arsenal.Init(thisEntity)
+    arsenal.Init(thisEntity,activationType)
     actors={};serial=0;combat=thisEntity:Attribute_GetIntValue('fightbox_combat',0)==1
     for _,e in ipairs(Entities:FindAllByClassname('prop_dynamic')) do
         if e:Attribute_GetIntValue('fightbox_enemy',0)==1 then

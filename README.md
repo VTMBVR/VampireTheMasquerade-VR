@@ -76,6 +76,11 @@ Fists, discipline transformations, monster attacks and model-less cut entries
 are not physical armory items.
 
 Grip the handle and swing a melee weapon, or pull the trigger to fire a gun.
+Guns use Alyx's Generic Pistol hand attachment and inventory selection: releasing
+the pickup control keeps the equipped gun in the hand. Use the native weapon
+selector to put it away. This is an inventory bridge; the armory's Lua ammunition,
+damage and physical mechanisms remain authoritative, including automatic fire,
+revolver cylinders, pump actions, crossbows and fuel tanks.
 Swept surface points account for weapon thickness and wrist rotation. A cold
 weapon must be held and exceed 90 units/second to deal damage, with a 0.45-second
 per-victim cooldown. The torch also has a small heat volume at its burning head.
@@ -84,7 +89,8 @@ The flamethrower uses a short cone, and an armed grenade explodes after 3.5 seco
 This arena implementation damages training enemies, not the player.
 
 **Ammunition** supplies the selected gun's magazines, individual rounds, bolts or
-fuel tank. Loading uses physical parts and the chamber, rather than a timer:
+fuel tank. Loose magazines stay out of the wrist pockets. To recover a dropped
+magazine, squeeze the pickup control with an empty hand near it on the table.
 
 Nearby handles and open loading ports show a small world-space guide. Mechanism
 motion follows the tracked off hand relative to the receiver, including bolt
@@ -106,8 +112,14 @@ their collisions with the world and enemies.
 scoped rifles it enables a magnified camera image in the lens; move the scope
 near your eye to reveal it. A single retained camera target is parked out of
 view when unused. It does not change the player's overall FOV.
-**Grip** cycles three hand-pose presets for the selected weapon. Support grips
-on long guns reduce spread. Release a weapon beside a hip to store it; squeeze
+**Grip** cycles **Natural**, **Tilt In** and **Tilt Out** for the selected weapon.
+Melee weapons use palm grips fitted to their actual handle cross-sections and
+the original Alyx finger trajectories. The fitted skin leaves native controller
+tracking and hand physics intact. Thick original handles take a wider grasp.
+The normal rebuild regenerates these mounts and poses, including the initial
+training katana, from `scripts/weapons/hand_grip_calibration.json`.
+Support grips on long guns reduce spread. Release a prop beside a hip, or put an
+equipped gun away there through the weapon selector, to store it; squeeze
 an empty hand beside that hip to retrieve it with its ammunition state intact.
 The nearby help board shows the selected mechanism, next action and test checks.
 Engine saves preserve chamber, magazine, mechanism and holster state.

@@ -10,6 +10,6 @@
         <Label id="Checklist" class="Checklist" text="" />
         <Label id="Progress" class="Progress" text="0 / 29 tested" />
         <Label id="Holsters" class="Holsters" text="" />
-        <Label class="Footer" text="Store: release weapon at your hip. Draw: grip with an empty hand.&#10;GRIP on control panel compares poses without leaving VR." />
+        <Label id="HolsterHelp" class="Footer" text="" />
     </ClientUIDialogPanel>
 </root>

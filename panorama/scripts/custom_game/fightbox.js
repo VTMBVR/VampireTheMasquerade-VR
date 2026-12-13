@@ -30,7 +30,7 @@ var FightboxUI = (function () {
         var selected = signal("WSelected", 5), weapon = WeaponNames[selected] || WeaponNames[0];
         var hints = ["READY", "SWING TO STRIKE", "PULL PIN", "LEVER HELD", "FUSE RUNNING", "PUSH EJECTOR", "LOAD ROUNDS", "CLOSE CYLINDER", "OPEN CYLINDER", "INSERT MAGAZINE", "INSERT FUEL TANK", "CHANGE TANK", "COCK CROSSBOW", "PLACE BOLT", "CLOSE BOLT", "RELEASE SLIDE", "CYCLE FOREND", "OPEN BOLT", "RACK SLIDE", "EJECT EMPTY MAG", "PUSH FOREND", "LOAD SHELLS"];
         $("#MechanicStatus").text = has("WeaponSelected") ? (hints[signal("WHint", 5)] || "") : "GET SELECTED WEAPON";
-        $("#GripLabel").text = "GRIP: " + ["NATURAL", "LEGACY", "TILTED"][signal("WGrip", 2)];
+        $("#GripLabel").text = "GRIP: " + ["NATURAL", "TILT IN", "TILT OUT"][signal("WGrip", 2)];
         $("#WeaponName").text = (selected + 1) + "/" + WeaponNames.length + "   " + weapon.name + (weapon.edition === "patch" ? "  [PATCH]" : "");
         var ranged = weapon.kind === "gun" || weapon.kind === "bolt" || weapon.kind === "flame";
         $("#AmmoLabel").text = ranged ? "AMMUNITION" : "NO AMMO NEEDED";

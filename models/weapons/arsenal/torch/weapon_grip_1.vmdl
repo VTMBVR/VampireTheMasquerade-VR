@@ -827,31 +827,15 @@
     _class = "Attachment"
     name = "vr_controller_held_left"
     parent_bone = "static_prop"
-    relative_origin = [
-        0.0,
-        0.0,
-        0.0
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        82.0
-    ]
+    relative_origin = [0.8656595215685288, 0.0027563826165016847, -0.04175193028801973]
+    relative_angles = [0.0, 0.0, 82.0]
 },
 {
     _class = "Attachment"
     name = "vr_controller_held_right"
     parent_bone = "static_prop"
-    relative_origin = [
-        0.0,
-        0.0,
-        0.0
-    ]
-    relative_angles = [
-        0.0,
-        0.0,
-        82.0
-    ]
+    relative_origin = [-0.5472904357153612, 0.0027563826165016847, -0.04175193028801964]
+    relative_angles = [0.0, 0.0, 82.0]
 }
 ]},
             {
@@ -896,39 +880,47 @@
                     },
                     {
                         _class = "GenericGameData"
-                        game_class = "handpose_data"
+                        game_class = "hand_conform_data"
                         game_keys = {
-                            handpose_model = "models/props/max/handposes/handpose_grabpole.vmdl"
-                            handpose_bone = ""
-                            allow_procedural_handpose = false
-                            global_pose_template = false
+                            shape_type = "5"
+                            use_collision_bounds = false
+                            preferred_catch_origin = [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                            preferred_catch_angles = [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
                         }
                     },
                     {
                         _class = "GenericGameData"
                         game_class = "hand_pose_pair"
                         game_keys = {
-                            sequence = "idle"
-                            conform_fingers = true
+                            sequence = "cylinder_idle"
+                            conform_fingers = false
                             origin_left = [
-                                1.67617,
-                                -0.356001,
+                                -0.711142,
+                                0.633145,
                                 0.0
                             ]
                             origin_right = [
-                                1.67617,
-                                0.356001,
+                                -0.711142,
+                                -0.633145,
                                 0.0
                             ]
                             angles_left = [
-                                -33.4747,
-                                113.155,
-                                -122.313
+                                -5.29975,
+                                19.0938,
+                                -1.831319
                             ]
                             angles_right = [
-                                -33.4747,
-                                -113.155,
-                                122.313
+                                -5.29975,
+                                -19.093801,
+                                1.831319
                             ]
                             max_distance = 4.0
                             finger_thumb = 0.74

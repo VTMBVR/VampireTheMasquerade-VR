@@ -41,7 +41,9 @@ local function attachment(name)
     return thisEntity:GetAbsOrigin(),thisEntity:GetForwardVector()
 end
 local function particle(path,position,finish)
-    local p=ParticleManager:CreateParticle(path,0,thisEntity)
+    -- The visual is parented to the glove. Render point effects in world
+    -- space so the parent transform is not applied again by the client.
+    local p=ParticleManager:CreateParticle(path,PATTACH_CUSTOMORIGIN,thisEntity)
     ParticleManager:SetParticleControl(p,0,position)
     if finish then ParticleManager:SetParticleControl(p,1,finish)end
     ParticleManager:ReleaseParticleIndex(p)
@@ -83,7 +85,7 @@ local function liveRound(position,direction)
     local model=profile.mechanics.looseRoundModel or profile.ammoModel
     if not model then return end
     local e=SpawnEntityFromTableSynchronous('prop_physics',{model=model,origin=position,angles=QAngle(0,0,0),
-        vscripts='arsenal_ammo.lua',physdamagescale=0,carrytype_override=0,candepositinitemholder=true})
+        vscripts='arsenal_ammo.lua',physdamagescale=0,carrytype_override='CARRY_TYPE_1H_RIGID',candepositinitemholder=true})
     if valid(e)then configureAmmo(e,2,1,1);e:ApplyAbsVelocityImpulse(direction*45+Vector(0,0,25))end
 end
 function WeaponConfigure(identifier,snapshot)
@@ -94,6 +96,7 @@ function WeaponConfigure(identifier,snapshot)
         snapshot={};for _,key in ipairs(mechanics.fields)do snapshot[key]=attr('m_'..key)end
     end
     attr('index',profile.index);magazine=mechanics.New(profile,snapshot)
+    attr('shots',magazine.shots)
     if thisEntity:GetName()==''then thisEntity:SetEntityName('arsenal_weapon_'..thisEntity:GetEntityIndex())end
     components=componentFactory.New(thisEntity,profile,magazine,{full=WeaponOperate,closed=WeaponClose,
         begin=function()end,stop=function()end})
@@ -108,10 +111,14 @@ function WeaponConfigure(identifier,snapshot)
     thisEntity:Attribute_SetIntValue('melee_weapon',1) -- reject untrusted physics impact duplicates
     -- These are hand-controlled training props, not simulated heavy lifting.
     -- Large original meshes otherwise develop excessive grip lag/torque.
-    if thisEntity.SetMass then thisEntity:SetMass(profile.twoHand and .28 or .18)end
+    if thisEntity:GetClassname()=='prop_physics'then
+        hands.SetPhysicsMass(thisEntity,profile.twoHand and .28 or .18)
+    end
+    if thisEntity:GetClassname()=='prop_physics'then playerCollision=playerCollision or hands.IgnorePlayerCollision(thisEntity)end
     return true
 end
 function WeaponPickedUp()
+    if require('arsenal_native').WorldPickedUp(thisEntity,WeaponGetSnapshot())then return end
     if held then return end
     held=true;owner=Entities:GetLocalPlayer();hand=nil;handId=nil;ownerPosition=nil;previousDown=true
     detector:Reset();if magazine then magazine:Release()end
@@ -176,12 +183,15 @@ function WeaponReload(ammo)
     local i=ammo:ScriptLookupAttachment('ammo_tip');local j=ammo:ScriptLookupAttachment('ammo_base')
     local tip=i and i>0 and ammo:GetAttachmentOrigin(i)or ammo:GetAbsOrigin()
     local delta=tip-socket
+    -- A newly detached part first snaps from its animated bone into the
+    -- physics-hand mount. Only arm reinsertion after that pickup has settled;
+    -- its temporary spawn position must not count as moving away from the well.
+    if ammo:Attribute_GetIntValue('weapon_ammo_insert_ready',0)==0 then return false end
     if(kind==1 or kind==4)and ammo:Attribute_GetIntValue('weapon_ammo_reinsert_ready',1)==0 then
         -- Taking a magazine out must not instantly snap it back into the same
         -- well. First leave its capture volume, then deliberately approach it.
         if delta:Length()>2.25 then ammo:Attribute_SetIntValue('weapon_ammo_reinsert_ready',1)else return false end
     end
-    if ammo:Attribute_GetIntValue('weapon_ammo_insert_ready',0)==0 then return false end
     if kind==1 then
         local along=delta:Dot(direction)
         if along< -1.5 or along>1.5 or(delta-direction*along):Length()>1.5 then return false end
@@ -238,6 +248,7 @@ local function haptic()
 end
 local function shot()
     local position,direction=attachment('muzzle')
+    local flashOrigin=position
     local grip=attachment('hand_attachment')
     -- A barrel pushed into a wall must not start its trace beyond that wall.
     local obstruction={startpos=grip,endpos=position,ignore=thisEntity,mask=33636363};TraceLine(obstruction)
@@ -264,7 +275,11 @@ local function shot()
             if not flame then flame=ParticleManager:CreateParticle('particles/creatures/blind_zombie/bs_torch_burner_attack.vpcf',1,thisEntity)end
             ParticleManager:SetParticleControl(flame,0,position)
             ParticleManager:SetParticleControl(flame,1,position+direction*reach)
-        else particle('particles/weapon_fx/muzzleflash_pistol_small.vpcf',position)end
+        else
+            local fx=ParticleManager:CreateParticle('particles/weapon_fx/muzzleflash_pistol_small.vpcf',PATTACH_POINT_FOLLOW,thisEntity)
+            ParticleManager:SetParticleControlEnt(fx,0,thisEntity,PATTACH_POINT_FOLLOW,'muzzle',flashOrigin,true)
+            ParticleManager:ReleaseParticleIndex(fx)
+        end
     end
     if magazine.kind=='magazine'then effects.Case(thisEntity,position-direction*4,thisEntity:GetRightVector())end
     components:Shot();lastFire=Time();attr('shots',attr('shots')+1);persist();record(2);sound('fire');haptic()
@@ -309,6 +324,7 @@ function WeaponStatus()
         armed=magazine and magazine.spoonReleased==1,mechanics=magazine and magazine:Snapshot(),hint=magazine and magazine:Hint()}
 end
 function WeaponThink()
+    if attr('native_owner')>0 then require('arsenal_native').Follow(thisEntity)end
     if not profile or not magazine or not components then
         local index=attr('index');local id=catalog.order[index]
         if not id then
@@ -406,10 +422,12 @@ function Activate()
     -- Rebuild the state and native-part callbacks from those attributes.
     profile=nil;magazine=nil;components=nil;optic=nil;guide=nil;playerCollision=nil;owner=nil;hand=nil;handId=nil;strikes={}
     flame=nil;torch=nil;supported=false
-    thisEntity:RedirectOutput('OnPlayerPickup','WeaponPickedUp',thisEntity)
-    thisEntity:RedirectOutput('OnAttachedToHand','WeaponPickedUp',thisEntity)
-    thisEntity:RedirectOutput('OnPhysGunDrop','WeaponDropped',thisEntity)
-    thisEntity:RedirectOutput('OnDetachedFromHand','WeaponDropped',thisEntity)
+    if thisEntity:GetClassname()~='item_hlvr_weapon_generic_pistol'then
+        thisEntity:RedirectOutput('OnPlayerPickup','WeaponPickedUp',thisEntity)
+        thisEntity:RedirectOutput('OnAttachedToHand','WeaponPickedUp',thisEntity)
+        thisEntity:RedirectOutput('OnPhysGunDrop','WeaponDropped',thisEntity)
+        thisEntity:RedirectOutput('OnDetachedFromHand','WeaponDropped',thisEntity)
+    end
     held=false
     -- Save/restore can revive the scheduled closure separately from its local
     -- upvalues. Resolve the current entity function at execution time.

@@ -27,6 +27,10 @@ def prepare_sources(root, sdk, bloodlines_root=None):
     prepare_bench(root)
     from prepare_weapon_grips import prepare as prepare_grips
     print('Controller grips:',prepare_grips(root),flush=True)
+    from prepare_weapon_grip_fit import prepare as prepare_grip_fit
+    print('Fitted hand poses:',prepare_grip_fit(root),flush=True)
+    from prepare_native_weapon_models import prepare as prepare_native_models
+    print('Native receivers:',prepare_native_models(root),flush=True)
 
 
 def resource_list(root):
@@ -48,7 +52,7 @@ def resource_list(root):
     if missing:raise SystemExit('Incomplete arsenal sources. Re-import with --bloodlines-root:\n'+'\n'.join(missing))
     weapon_audio=['sounds/weapons/bloodlines/*'+suffix for suffix in ('.wav','.mp3')
                   if any((root/'sounds/weapons/bloodlines').rglob('*'+suffix))]
-    return [*weapon_audio,'animgraphs/enemy.vanmgrph',
+    return [*weapon_audio,'models/hands/weapon_grips/*.vmdl','animgraphs/enemy.vanmgrph',
                      'soundevents/vtmbvr_weapons.vsndevts',
                      'panorama/scripts/custom_game/weapon_names.js',
                      'panorama/styles/custom_game/enemy_feedback.css',

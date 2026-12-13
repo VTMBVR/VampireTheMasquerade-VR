@@ -180,46 +180,54 @@
                     },
                     {
                         _class = "GenericGameData"
-                        game_class = "handpose_data"
+                        game_class = "hand_conform_data"
                         game_keys = {
-                            handpose_model = "models/props/max/handposes/handpose_grabpole.vmdl"
-                            handpose_bone = ""
-                            allow_procedural_handpose = false
-                            global_pose_template = false
+                            shape_type = "0"
+                            use_collision_bounds = false
+                            preferred_catch_origin = [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                            preferred_catch_angles = [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
                         }
                     },
                     {
                         _class = "GenericGameData"
                         game_class = "hand_pose_pair"
                         game_keys = {
-                            sequence = "idle"
-                            conform_fingers = true
+                            sequence = "cylinder_idle"
+                            conform_fingers = false
                             origin_left = [
-                                1.67617,
-                                -0.356001,
+                                -0.711142,
+                                0.633145,
                                 -0.35
                             ]
                             origin_right = [
-                                1.67617,
-                                0.356001,
+                                -0.711142,
+                                -0.633145,
                                 -0.35
                             ]
                             angles_left = [
-                                -41.4747,
-                                113.155,
-                                -122.313
+                                -13.29975,
+                                19.0938,
+                                -1.831319
                             ]
                             angles_right = [
-                                -41.4747,
-                                -113.155,
-                                122.313
+                                -13.29975,
+                                -19.093801,
+                                1.831319
                             ]
                             max_distance = 3.2
-                            finger_thumb = 0.65
-                            finger_pinky = 0.88
-                            finger_ring = 0.85
-                            finger_middle = 0.8
-                            finger_index = 0.72
+                            finger_thumb = 1.0
+                            finger_pinky = 1.0
+                            finger_ring = 0.862466
+                            finger_middle = 0.828545
+                            finger_index = 0.981311
                             has_extent = false
                             has_rotation = false
                             rotation_axis0 = [
@@ -244,34 +252,34 @@
                         _class = "GenericGameData"
                         game_class = "hand_pose_pair"
                         game_keys = {
-                            sequence = "idle"
-                            conform_fingers = true
+                            sequence = "cylinder_idle"
+                            conform_fingers = false
                             origin_left = [
-                                1.67617,
-                                11.130277482580269,
+                                -0.711142,
+                                12.119423482580268,
                                 -1.0
                             ]
                             origin_right = [
-                                1.67617,
-                                11.842279482580267,
+                                -0.711142,
+                                10.853133482580267,
                                 -1.0
                             ]
                             angles_left = [
-                                -33.4747,
-                                113.155,
-                                -122.313
+                                -5.29975,
+                                19.0938,
+                                -1.831319
                             ]
                             angles_right = [
-                                -33.4747,
-                                -113.155,
-                                122.313
+                                -5.29975,
+                                -19.093801,
+                                1.831319
                             ]
                             max_distance = 3.2
-                            finger_thumb = 0.65
-                            finger_pinky = 0.88
-                            finger_ring = 0.85
-                            finger_middle = 0.8
-                            finger_index = 0.72
+                            finger_thumb = 1.0
+                            finger_pinky = 1.0
+                            finger_ring = 0.862466
+                            finger_middle = 0.828545
+                            finger_index = 0.981311
                             has_extent = false
                             has_rotation = false
                             rotation_axis0 = [

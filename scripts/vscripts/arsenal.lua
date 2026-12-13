@@ -1,11 +1,15 @@
 local data=require('weapon_data')
 local hands=require('weapon_hands')
+local native=require('arsenal_native')
+local gripPose=require('weapon_grip_pose')
 local M={}
 local selected=8
 local serial=0
 local host=nil
 local function valid(e)return e and not e:IsNull()end
 function M.Precache(context)
+    native.Precache(context)
+    gripPose.Precache(context)
     for _,path in ipairs({'models/props/max/handposes/handpose_grabpole.vmdl',
         'models/props/max/handposes/handpose_grabbox.vmdl','models/props/handposes/handpose_knob.vmdl',
         'models/weapons/vr_shellcases/pistol_shellcase01.vmdl'})do PrecacheModel(path,context)end
@@ -29,14 +33,43 @@ function M.Precache(context)
         PrecacheResource('particle',path,context)
     end
 end
-function M.Init(entity)
+function M.Init(entity,activationType)
     hands.Start()
+    gripPose.Init()
     host=entity;selected=entity:Attribute_GetIntValue('arsenal_selection',8)
     require('weapon_holsters').Init(entity)
     require('weapon_optics').Reset()
+    local weapon=M.Weapon();if valid(weapon)then weapon:Attribute_SetIntValue('weapon_handoff_pending',0)end
+    native.Init(activationType==0)
     selected=math.max(1,math.min(#data.order,selected))
 end
-function M.Tick()require('weapon_holsters').Tick()end
+function M.Tick()
+    native.Tick()
+    gripPose.Tick()
+    local weapon=M.Weapon()
+    hands.PickupMagazines(weapon)
+    if valid(weapon)and weapon:GetClassname()=='prop_physics'and not M.Held()then
+        local attachment=weapon:ScriptLookupAttachment('hand_attachment')
+        local point=attachment and attachment>0 and weapon:GetAttachmentOrigin(attachment)or weapon:GetAbsOrigin()
+        local nearest=nil;local distance=6
+        for id=0,1 do
+            local hand=hands.Hand(id)
+            if valid(hand)and not hands.Held(id)and(hands.Button(hand,3)or hands.Button(hand,4))then
+                local d=(hand:GetAbsOrigin()-point):Length()
+                if d<distance then nearest=hand;distance=d end
+            end
+        end
+        if nearest then
+            weapon:Attribute_SetIntValue('weapon_handoff_pending',1)
+            hands.Grab(weapon,nearest)
+            weapon:SetContextThink('ArsenalPickupPending',function()
+                if valid(weapon)then weapon:Attribute_SetIntValue('weapon_handoff_pending',0)end
+                return nil
+            end,.15)
+        end
+    end
+    require('weapon_holsters').Tick()
+end
 function M.Selected()return data.weapons[data.order[selected]],selected end
 function M.Step(delta)
     selected=(selected-1+delta)%#data.order+1
@@ -46,7 +79,8 @@ end
 function M.Weapon()return Entities:FindByName(nil,'fightbox_katana')end
 function M.Held()
     local e=M.Weapon();return valid(e)and(e:Attribute_GetIntValue('weapon_held',0)==1 or e:Attribute_GetIntValue('melee_held',0)==1
-        or e:Attribute_GetIntValue('weapon_part_busy',0)==1)
+        or e:Attribute_GetIntValue('weapon_part_busy',0)==1 or e:Attribute_GetIntValue('weapon_native_pending',0)==1
+        or e:Attribute_GetIntValue('weapon_handoff_pending',0)==1)
 end
 function M.Spawn(snapshot,position,takingHand)
     if M.Held()then return false end
@@ -54,23 +88,33 @@ function M.Spawn(snapshot,position,takingHand)
     local old=M.Weapon()
     if valid(old)then
         local s=old:GetPrivateScriptScope();if s and s.WeaponCleanup then s.WeaponCleanup()end
-        UTIL_Remove(old)
     end
+    gripPose.Cleanup();native.Cleanup()
+    if valid(old)then UTIL_Remove(old)end
     local p=M.Selected()
     local grip=valid(host)and host:Attribute_GetIntValue('arsenal_grip_'..p.index,0)or 0
     local model=p.gripModels and p.gripModels[grip+1]or p.model
-    local e=SpawnEntityFromTableSynchronous('prop_physics',{targetname='fightbox_katana',model=model,
-        origin=position or marker:GetAbsOrigin()+Vector(0,0,4),angles=QAngle(p.kind=='melee'and 90 or 0,90,0),vscripts='arsenal_weapon.lua',
-        carrytype_override=0, -- CarryType_t::CARRY_TYPE_1H_RIGID
-        physdamagescale=0,candepositinitemholder=p.kind=='grenade'})
+    local origin=position or marker:GetAbsOrigin()+Vector(0,0,4)
+    local angles=QAngle(p.kind=='melee'and 90 or 0,90,0)
+    local e
+    if native.Enabled(p)then e=native.Spawn(p,model,grip,snapshot,origin,angles)
+    else e=SpawnEntityFromTableSynchronous('prop_physics',{targetname='fightbox_katana',model=model,
+        origin=origin,angles=angles,vscripts='arsenal_weapon.lua',
+        carrytype_override='CARRY_TYPE_1H_RIGID',
+        inertiaScale=p.kind=='melee'and .15 or 1,
+        physdamagescale=0,candepositinitemholder=p.kind=='grenade'})end
     if not valid(e)then return false end
     e:Attribute_SetIntValue('weapon_index',p.index)
     local scope=e:GetPrivateScriptScope()
     e:Attribute_SetIntValue('weapon_grip',grip)
     if scope and scope.WeaponConfigure then scope.WeaponConfigure(p.id,snapshot)end
     if takingHand then
+        e:Attribute_SetIntValue('weapon_handoff_pending',1)
         e:SetContextThink('ArsenalHandoff',function()
-            if valid(e)and valid(takingHand)then hands.Grab(e,takingHand)end
+            if valid(e)then
+                e:Attribute_SetIntValue('weapon_handoff_pending',0)
+                if valid(takingHand)then hands.Grab(e,takingHand)end
+            end
             return nil
         end,.05)
     end
@@ -87,7 +131,7 @@ function M.Ammo()
                  e:Attribute_GetIntValue('weapon_ammo_caliber',0)==p.mechanics.caliberId)
             local parent=e.GetMoveParent and e:GetMoveParent()
             if not compatible and e:Attribute_GetIntValue('weapon_ammo_held',0)==0 and not valid(parent)then
-                UTIL_Remove(e)
+                hands.ConsumeAmmo(e)
             else count=count+1 end
         end
     end
@@ -103,7 +147,7 @@ function M.Ammo()
         local e=SpawnEntityFromTableSynchronous('prop_physics',{targetname='arsenal_ammo_'..serial,
             model=model,origin=marker:GetAbsOrigin()+Vector(23,(i-3)*5,8+(i%2)*2),
             angles=QAngle(90,0,0),vscripts='arsenal_ammo.lua',physdamagescale=0,
-            carrytype_override=0,candepositinitemholder=true})
+            carrytype_override='CARRY_TYPE_1H_RIGID',candepositinitemholder=itemKind~=1})
         if valid(e)then
             e:Attribute_SetIntValue('weapon_ammo_type',p.ammoIndex)
             e:Attribute_SetIntValue('weapon_ammo_quantity',quantity)
@@ -112,7 +156,7 @@ function M.Ammo()
             e:Attribute_SetIntValue('weapon_ammo_kind',itemKind)
             e:Attribute_SetIntValue('weapon_ammo_insert_ready',1)
             e:Attribute_SetIntValue('melee_weapon',1)
-            if e.SetMass then e:SetMass(itemKind==2 and .015 or .06)end
+            hands.SetPhysicsMass(e,itemKind==2 and .015 or .06)
         end
     end
     print('[ARSENAL] AMMO '..p.id);return true
@@ -131,7 +175,7 @@ end
 function M.ClearAmmo()
     for _,e in ipairs(Entities:FindAllByClassname('prop_physics'))do
         local parent=e.GetMoveParent and e:GetMoveParent()
-        if e:Attribute_GetIntValue('weapon_ammo_type',0)>0 and e:Attribute_GetIntValue('weapon_ammo_held',0)==0 and not valid(parent)then UTIL_Remove(e)end
+        if e:Attribute_GetIntValue('weapon_ammo_type',0)>0 and e:Attribute_GetIntValue('weapon_ammo_held',0)==0 and not valid(parent)then hands.ConsumeAmmo(e)end
     end
 end
 function M.Mode()
