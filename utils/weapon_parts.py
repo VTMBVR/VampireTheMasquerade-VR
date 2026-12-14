@@ -108,6 +108,31 @@ def recover_crossbow_parts(root,assets,row,geometry,vertices,raw_vertices,raw_tr
                      '; no compatible original presentation could restore them. '+ '; '.join(attempts))
 
 
+def complete_string(vertices, groups):
+    """Import the entire connected string rather than one side of its ribbon."""
+    if not groups.get('cocking'):
+        return
+    def keys(face):
+        return {tuple(np.round(vertices[i][1][0],5)) for i in face[1]}
+    owned=set().union(*(keys(t) for t in groups['cocking']))
+    # Some material seams have split indices. Only accept faces sharing
+    # an edge and belonging to the same thin strip, including its end caps.
+    candidates=groups['body']
+    for _ in range(4):
+        remaining=[]
+        for face in candidates:
+            points=keys(face)
+            if len(owned & points)>=2 and all(any(np.linalg.norm(np.subtract(v,u))<.22 for u in owned) for v in points):
+                groups['cocking'].append(face)
+                owned.update(points)
+            else:
+                remaining.append(face)
+        if len(remaining)==len(candidates):
+            break
+        candidates=remaining
+    groups['body']=candidates
+
+
 def smd(path,vertices,triangles,origin=(0,0,0),interact=False,string_draw=0.):
     header=['version 1','nodes','0 "static_prop" -1']
     if interact:header+=['1 "interact" 0']
@@ -274,6 +299,20 @@ def dragon_control(vertices,groups):
     groups['body']=[f for i,f in enumerate(faces)if i not in moving]
 
 
+# The two circular loops in the imported Dragon's Breath mesh share a
+# nineteen-degree bind roll. Keep the rest frame intact and transform the
+# animated frames back to mesh space after rotating in the level plane.
+DRAGON_BIND_ROLL = 19.2
+
+
+def hinge_angles(pitch, bind_roll):
+    """SMD XYZ Euler components of Rx(-roll) Ry(pitch) Rx(roll)."""
+    c,s=math.cos(bind_roll),math.sin(bind_roll)
+    ct,st=math.cos(pitch),math.sin(pitch)
+    return (math.atan2(c*s*(ct-1),c*c*ct+s*s),
+            math.asin(c*st),math.atan2(-s*st,ct))
+
+
 def part_model(root,folder,role,vertices,triangles,remaps,shift,rotation,grip_kind):
     indices=sorted({i for _,t in triangles for i in t});p=np.array([vertices[i][1][0]for i in indices])
     pivot=(p.min(0)+p.max(0))*.5
@@ -294,6 +333,8 @@ def part_model(root,folder,role,vertices,triangles,remaps,shift,rotation,grip_ki
     frames=[(f,max(0.,(f-10)/20.),min(1.,f/10.))if role=='bolt'else(f,f/30.,f/30.)for f in range(31)]
     for time,move,turn in frames:
         values=[*[v*move for v in shift],*[math.radians(a)*turn for a in rotation]]
+        if role=='hinge':
+            values[3:]=hinge_angles(values[4],math.radians(DRAGON_BIND_ROLL))
         lines += ['time '+str(time),'0 0 0 0 0 0 0','1 '+' '.join(format(v,'.9g')for v in values)]
     (root/anim).write_text('\n'.join(lines+['end'])+'\n',encoding='utf8')
     pose,grip=grip_data(grip_kind);grip['parent_bone']='interact'
@@ -414,6 +455,7 @@ def prepare(root,assets,row,geometry,remaps,temporary):
     if kind=='hinge':dragon_control(verts,groups)
     if kind=='crossbow':
         recover_crossbow_parts(root,assets,row,geometry,verts,rawverts,rawtri,triangles,groups,remaps,temporary)
+        complete_string(verts,groups)
     for role,group in groups.items():
         if role in('body','hidden'):continue
         if role == 'cylinder':
@@ -432,6 +474,7 @@ def prepare(root,assets,row,geometry,remaps,temporary):
             direction=direction/max(.01,float(np.linalg.norm(direction)));travel=(direction*3).tolist()
         gp='pin'if role in('pin','ejector')else('magazine'if role in('magazine','tank')else'tool')
         parts.append(part_model(root,folder/'parts',role,verts,group,remaps,travel,rotation,gp))
+        if role=='hinge':parts[-1]['bindRoll']=DRAGON_BIND_ROLL
     # Some original wield models merge the charging handle into the receiver.
     # A small real subset of the receiver is separated as a charging surface.
     if kind in('magazine','crossbow')and not any(p['role']in('slide','bolt','pump','cocking')for p in parts):

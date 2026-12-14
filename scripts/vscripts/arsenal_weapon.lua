@@ -7,6 +7,7 @@ local input=require('npc_dialog_vr_input')
 local mechanics=require('weapon_mechanics')
 local componentFactory=require('weapon_parts')
 local effects=require('weapon_effects')
+local impacts=require('weapon_impacts')
 local hands=require('weapon_hands')
 local backpack=require('arsenal_backpack')
 local opticFactory=require('weapon_optics')
@@ -30,8 +31,11 @@ local supported=false
 local lastEject,lastRelease=false,false
 local function valid(e)return e and not e:IsNull()end
 local function attr(k,v)
-    if v~=nil then thisEntity:Attribute_SetIntValue('weapon_'..k,v)end
-    return thisEntity:Attribute_GetIntValue('weapon_'..k,0)
+    local key='weapon_'..k
+    local old=thisEntity:Attribute_GetIntValue(key,0)
+    if v==nil then return old end
+    if old~=v then thisEntity:Attribute_SetIntValue(key,v)end
+    return v
 end
 local function sound(event)
     local name=profile and profile.sounds[event];if name then EmitSoundOn(name,thisEntity)end
@@ -49,11 +53,61 @@ local function particle(path,position,finish)
     if finish then ParticleManager:SetParticleControl(p,1,finish)end
     ParticleManager:ReleaseParticleIndex(p)
 end
+-- Three overlapping, independently animated spans share one occlusion
+-- trace. The near end stays narrow and the outer cloud lifts and disperses.
+local spans={
+    {'arena_flare_core',0,.23},
+    {'arena_flare',.14,.61},
+    {'arena_flare_cloud',.46,1}
+}
 local function stopFlame()
-    if flame then ParticleManager:DestroyParticle(flame,false);ParticleManager:ReleaseParticleIndex(flame);flame=nil end
+    if not flame or not flame.playing then return end
+    for _,pair in ipairs(flame)do
+        if valid(pair.emitter)then DoEntFireByInstanceHandle(pair.emitter,'Stop','',0,nil,nil)end
+    end
+    flame.playing=false
+end
+local function updateFlame()
+    local start,dir=attachment('muzzle')
+    local t={startpos=start,endpos=start+dir*profile.reach,ignore=thisEntity,mask=33636363}
+    TraceLine(t)
+    if t.startsolid then stopFlame();return end
+    local delta=(t.hit and t.pos or t.endpos)-start
+    local width=math.min(1,delta:Length()/80)
+    local key='fightbox_flare_'..thisEntity:GetEntityIndex()
+    flame=flame or {}
+    for j,def in ipairs(spans)do
+        local from=start+delta*def[2]
+        local scale=(j-1)*width
+        local wave=Vector(0,0,math.sin(Time()*14+j)*.8+.65)*scale
+        local to=start+delta*def[3]+wave
+        local pair=flame[j]
+        if not pair then
+            local tag=key..'_'..j
+            local tip=SpawnEntityFromTableSynchronous('info_target',{targetname=tag..'_end',origin=to,spawnflags='1'})
+            if not valid(tip)then stopFlame();return end
+            local emitter=SpawnEntityFromTableSynchronous('info_particle_system',{
+                targetname=tag,origin=from,start_active=0,effect_name='particles/vtmbvr/'..def[1]..'.vpcf',
+                cpoint1=tip:GetName()})
+            if not valid(emitter)then UTIL_Remove(tip);stopFlame();return end
+            pair={tip=tip,emitter=emitter};flame[j]=pair
+        end
+        if valid(pair.emitter)and valid(pair.tip)then
+            pair.tip:SetAbsOrigin(to);pair.emitter:SetAbsOrigin(from)
+            if not flame.playing then DoEntFireByInstanceHandle(pair.emitter,'Start','',0,nil,nil)end
+        end
+    end
+    flame.playing=true
 end
 function WeaponCleanup()
     stopFlame()
+    if flame then
+        for _,pair in ipairs(flame)do
+            if valid(pair.emitter)then UTIL_Remove(pair.emitter)end
+            if valid(pair.tip)then UTIL_Remove(pair.tip)end
+        end
+        flame=nil
+    end
     if playerCollision then playerCollision:Cleanup();playerCollision=nil end
     if components then components:Cleanup();components=nil end
     if optic then optic:Cleanup();optic=nil end
@@ -90,6 +144,7 @@ local function liveRound(position,direction)
     if valid(e)then configureAmmo(e,2,1,1);e:ApplyAbsVelocityImpulse(direction*45+Vector(0,0,25))end
 end
 function WeaponConfigure(identifier,snapshot)
+    if optic then optic:Cleanup();optic=nil end
     if components and components.Cleanup then components:Cleanup()end
     if guide then guide:Cleanup();guide=nil end
     profile=catalog.weapons[identifier];assert(profile,'Unknown weapon '..tostring(identifier))
@@ -124,7 +179,7 @@ function WeaponPickedUp()
     held=true;owner=Entities:GetLocalPlayer();hand=nil;handId=nil;ownerPosition=nil;previousDown=true
     detector:Reset();if magazine then magazine:Release()end
     reader=input.New and input.New() or nil;attr('held',1)
-    playerCollision=playerCollision or hands.IgnorePlayerCollision(thisEntity)
+    if thisEntity:GetClassname()=='prop_physics'then playerCollision=playerCollision or hands.IgnorePlayerCollision(thisEntity)end
     lastEject,lastRelease=true,true
     if profile then sound('pickup')end
     record(1)
@@ -139,6 +194,8 @@ function WeaponDropped()
     end,.035)
 end
 function WeaponFinishDrop()
+    if profile and profile.kind=='grenade'and magazine and
+        require('weapon_holsters').StashWrist(thisEntity,profile,magazine:Snapshot(),handId)then return end
     if playerCollision then playerCollision:Cleanup();playerCollision=nil end
     if magazine and magazine:LetGo(Time())then
         if components then components:Detach('spoon',function(e)
@@ -153,7 +210,7 @@ function WeaponFinishDrop()
     attr('held',0)
     stopFlame()
     record(32);persist()
-    require('weapon_holsters').TryStore(thisEntity,profile,magazine:Snapshot())
+    return require('weapon_holsters').TryStore(thisEntity,profile,magazine:Snapshot())
 end
 local function resolveHand()
     local actual,id=hands.HandFor(thisEntity)
@@ -181,34 +238,50 @@ function WeaponReload(ammo)
     local quantity=ammo:Attribute_GetIntValue('weapon_ammo_quantity',0)
     if not compatible or quantity<0 or ammo:Attribute_GetIntValue('weapon_ammo_held',0)==0 then return false end
     local socket,direction=components:Socket()
-    local i=ammo:ScriptLookupAttachment('ammo_tip');local j=ammo:ScriptLookupAttachment('ammo_base')
-    local tip=i and i>0 and ammo:GetAttachmentOrigin(i)or ammo:GetAbsOrigin()
+    local display=backpack.Display(ammo)
+    local i=display:ScriptLookupAttachment('ammo_tip');local j=display:ScriptLookupAttachment('ammo_base')
+    local tip=i and i>0 and display:GetAttachmentOrigin(i)or display:GetAbsOrigin()
     local delta=tip-socket
     -- A newly detached part first snaps from its animated bone into the
     -- physics-hand mount. Only arm reinsertion after that pickup has settled;
     -- its temporary spawn position must not count as moving away from the well.
     if ammo:Attribute_GetIntValue('weapon_ammo_insert_ready',0)==0 then return false end
-    if(kind==1 or kind==4)and ammo:Attribute_GetIntValue('weapon_ammo_reinsert_ready',1)==0 then
-        -- Taking a magazine out must not instantly snap it back into the same
-        -- well. First leave its capture volume, then deliberately approach it.
-        if delta:Length()>2.25 then ammo:Attribute_SetIntValue('weapon_ammo_reinsert_ready',1)else return false end
+    -- Use a short reach from the *visible* object. PS VR2 keeps native
+    -- small props palm-centred and their axes can face either direction.
+    -- Accept a close contact with the marked socket, never loose world items.
+    local near=math.min(delta:Length(),(display:GetAbsOrigin()-socket):Length())
+    if kind==1 then near=delta:Length()end
+    if (kind==1 or kind==4)and ammo:Attribute_GetIntValue('weapon_ammo_reinsert_ready',1)==0 then
+        -- Use the same geometry for exit and entry, with a wider exit
+        -- boundary. A freshly detached item cannot return in this frame.
+        if near>3.75 then ammo:Attribute_SetIntValue('weapon_ammo_reinsert_ready',1)end
+        return false
     end
     if kind==1 then
-        local along=delta:Dot(direction)
-        if along< -1.5 or along>1.5 or(delta-direction*along):Length()>1.5 then return false end
+        if near>2.1 then return false end
+    elseif kind==2 then
+        if near>3 then return false end
+    elseif kind==3 then
+        if near>3.1 then return false end
     elseif delta:Length()>2.5 then return false end
-    if i and i>0 and j and j>0 then
-        local axis=(tip-ammo:GetAttachmentOrigin(j)):Normalized()
-        if axis:Dot(direction)<(kind==1 and .55 or .25)then return false end
+    if kind==4 and i and i>0 and j and j>0 and
+        (tip-display:GetAttachmentOrigin(j)):Normalized():Dot(direction)<.25 then return false end
+    if kind==2 and magazine.kind=='revolver'and magazine.open==1 and magazine.spent>0 and quantity>0 then
+        WeaponOperate('ejector')
     end
     local accepted,inserted=magazine:Insert(quantity)
     if not inserted then return false end
+    -- A locked control is already at the last animation frame. Reset its
+    -- travel on a new insert, without granting a cycle or a ready state.
+    if kind==1 and accepted>0 and magazine.open==1 then
+        magazine.open=0;magazine.needsCycle=1;components:Animate('slide',0,.04)
+    end
     ammo:Attribute_SetIntValue('weapon_ammo_quantity',quantity-accepted)
     if backpack.Native(ammo)then
         if quantity>accepted then backpack.Remainder(profile,kind,quantity-accepted,ammo:GetAbsOrigin())end
         hands.ConsumeAmmo(ammo)
     elseif kind==1 or kind==4 or quantity==accepted then hands.ConsumeAmmo(ammo)end
-    components:Build();EmitSoundOn('Pistol.ClipInsert',thisEntity);record(4);persist();return true
+    components:Inserted();EmitSoundOn('Pistol.ClipInsert',thisEntity);record(4);persist();return true
 end
 function WeaponOperate(role)
     if not magazine or not components then return false end
@@ -243,6 +316,7 @@ function WeaponClose(role)
     end
 end
 function WeaponGetSnapshot()return magazine and magazine:Snapshot()end
+function WeaponPort()return components:Socket()end
 function WeaponMode()
     if not magazine or profile.kind~='gun' or not profile.secondary or #profile.secondary==0 then return false end
     magazine.mode=3-magazine.mode;attr('mode',magazine.mode);sound('pickup');return true
@@ -269,16 +343,18 @@ local function shot()
         local spread=profile.mechanism=='flame'and 10 or profile.spread
         if supported then spread=spread*.55 end
         if magazine.mode==2 and profile.secondary[1] and profile.secondary[1].type=='Zoom_Out_Loop'then spread=spread*.25 end
+        local batch=profile.mechanism~='flame'and impacts.Begin(profile)
         for i=1,pellets do
             local aim=ballistics.Spread(direction,spread,i,pellets)
             local hit=targets.Trace(position,position+aim*reach,thisEntity,profile.mechanism=='flame' and 3 or 0)
             if hit.entity then targets.Damage(thisEntity,owner,hit.entity,damage,profile.damageType,hit.position,aim*damage)end
-            if profile.mechanism~='flame'then particle('particles/tracer_fx/pistol_tracer.vpcf',position,hit.position)end
+            if batch then
+                particle('particles/tracer_fx/pistol_tracer.vpcf',position,hit.position)
+                impacts.Draw(batch,hit,thisEntity)
+            end
         end
         if profile.mechanism=='flame'then
-            if not flame then flame=ParticleManager:CreateParticle('particles/creatures/blind_zombie/bs_torch_burner_attack.vpcf',1,thisEntity)end
-            ParticleManager:SetParticleControl(flame,0,position)
-            ParticleManager:SetParticleControl(flame,1,position+direction*reach)
+            updateFlame()
         else
             local fx=ParticleManager:CreateParticle('particles/weapon_fx/muzzleflash_pistol_small.vpcf',PATTACH_POINT_FOLLOW,thisEntity)
             ParticleManager:SetParticleControlEnt(fx,0,thisEntity,PATTACH_POINT_FOLLOW,'muzzle',flashOrigin,true)
@@ -344,7 +420,9 @@ function WeaponThink()
     components:Tick()
     if guide then guide:Tick(held)end
     if optic then optic:Tick(owner,held,magazine.mode)end
-    if flame and(not held or Time()-lastFire>profile.interval+.08)then stopFlame()end
+    if flame and flame.playing then
+        if not held or Time()-lastFire>profile.interval+.08 then stopFlame()else updateFlame()end
+    end
     if profile.id=='torch'then
         if not torch then torch=ParticleManager:CreateParticle('particles/fire_01/env_fire_tiny.vpcf',0,thisEntity)end
         local tip=attachment('blade_tip')
@@ -373,8 +451,11 @@ function WeaponThink()
         elseif not valid(hand)then hand=resolveHand()end
         if valid(hand)then
             local down=reader and reader.Read(owner,hand,handId) or input.Read(owner,hand,handId)
-            if profile.kind=='gun'then WeaponTrigger(down)
+            -- A physical table prop in the support hand has no inventory
+            -- slot. Only the equipped model can process controller actions.
+            if profile.kind=='gun'and (not profile.nativeModel or attr('native_owner')>0)then WeaponTrigger(down)
             end
+            if flame and not down then stopFlame()end
             previousDown=down
             local eject=hands.Button(hand,10);local release=hands.Button(hand,11)
             if not components.active then
@@ -386,10 +467,13 @@ function WeaponThink()
                         else WeaponOperate('cylinder')end
                         components:Animate('cylinder',magazine.open,.08)
                     end
-                elseif eject and not lastEject and(magazine.kind=='tank'or magazine.kind=='magazine')then
-                    WeaponOperate(magazine.kind)
-                elseif release and not lastRelease and magazine.kind=='magazine'and magazine.open==1 then
-                    components:Animate('slide',0,.03);WeaponClose('slide')
+                elseif (eject or release)and not(lastEject or lastRelease)then
+                    if magazine.kind=='magazine'and magazine.attached==1 and magazine.rounds>0 and
+                        (magazine.open==1 or magazine.needsCycle==1)then
+                        components:Animate('slide',0,.03);WeaponClose('slide')
+                    elseif magazine.kind=='tank'or magazine.kind=='magazine'then
+                        WeaponOperate(magazine.kind)
+                    end
                 end
             end
             lastEject,lastRelease=eject,release
@@ -406,13 +490,11 @@ function WeaponThink()
     if attr('hits')>0 then record(16)end
     if profile.kind=='melee'then melee()
     elseif profile.kind=='gun'then
-        local socket=components:Socket()
         if held and handId~=nil then
             local offered=hands.Held(1-handId)
-            if backpack.Native(offered)and not valid(offered:GetMoveParent())then WeaponReload(offered)end
-        end
-        for _,ammo in ipairs(Entities:FindAllByClassnameWithin('prop_physics',socket,12))do
-            if ammo~=thisEntity and WeaponReload(ammo)then break end
+            if valid(offered)and offered:Attribute_GetIntValue('weapon_ammo_kind',0)>0 then
+                WeaponReload(offered)
+            end
         end
     end
     if profile.kind=='grenade'and magazine.pinPresent==0 and magazine.spoonReleased==0 then

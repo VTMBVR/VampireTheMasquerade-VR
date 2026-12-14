@@ -14,16 +14,79 @@ def rotation(angles):
                      [cp*sy,sr*sp*sy+cr*cy,cr*sp*sy-sr*cy],[-sp,sr*cp,cr*cp]])
 
 
-def section(mesh,z):
+def cross_section(mesh,z):
     hits=[]
     for face in mesh:
         for a,b in zip(face,np.roll(face,-1,axis=0)):
             if abs(a[2]-b[2])<1e-10:continue
             t=(z-a[2])/(b[2]-a[2])
             if 0<=t<=1:hits.append(a+(b-a)*t)
-    if len(hits)<4:return None
-    points=np.array(hits)
+    return np.asarray(hits)
+
+
+def section(mesh,z):
+    points=cross_section(mesh,z)
+    if len(points)<4:return None
     return (points.min(0)+points.max(0))/2,np.ptp(points,axis=0)
+
+
+def edge_direction(mesh):
+    """Extract the narrow edge of the blade from its mesh cross sections."""
+    directions=[]
+    length=mesh[:,:,2].max()
+    for z in np.linspace(.34*length,.76*length,5):
+        xy=np.unique(np.round(cross_section(mesh,z)[:,:2],5),axis=0)
+        _,axes=np.linalg.eigh(np.cov(xy.T))
+        width=xy@axes[:,0]
+        u=xy@axes[:,1]
+        margin=.1*np.ptp(u)
+        if np.ptp(width[u<u.min()+margin])<np.ptp(width[u>u.max()-margin]):
+            u=-u
+        vec=xy[np.argmax(u)]-xy[np.argmin(u)]
+        directions.append(vec/np.linalg.norm(vec))
+    mean=np.mean(directions,axis=0)
+    if np.linalg.norm(mean)<.95:
+        raise ValueError('Inconsistent edge across blade sections')
+    return math.degrees(math.atan2(mean[1],mean[0]))
+
+
+def grip_direction(identifier,mesh):
+    """Return the authored front in the SMD XY plane, in degrees."""
+    if identifier in ('knife','katana','occultblade','avamp_blade'):
+        return edge_direction(mesh)
+    if identifier=='sheriff_sword':
+        # The thin bevel on the ornate back fools the section heuristic.
+        return edge_direction(mesh)+180.
+    # The round props share the model's +X reference. Use the wide face of
+    # the axe, the transverse hammer head and the inside of the hook.
+    return {'baseball_bat':0.,'baton':0.,'fireaxe':0.,'sledgehammer':0.,
+            'bush_hook':180.,'tire_iron':12.}.get(identifier)
+
+
+def fit_edge(extent,angles,curves,joints,registration,edge):
+    """Align the edge with the proximal interphalangeal joint row.
+
+    Changing yaw changes the best center of an oval grip. Re-fit it before
+    measuring again, keeping the preset tilt and the finger clearance.
+    """
+    best=None
+    for _ in range(7):
+        pose=power_pose(extent,angles,curves,joints,registration=registration)
+        if not pose:break
+        mat=rotation(angles)@registration
+        pivots=[]
+        for name in ('index','middle','ring','pinky'):
+            samples=(v for v in joints if v['sequence']==pose['sequence'])
+            sample=min(samples,key=lambda v:abs(v['curl']-pose['curls'][name]))
+            pivots.append(mat@(np.array(sample['joints'][name][1])-pose['center']))
+        axis=np.mean(pivots,axis=0)
+        error=(math.degrees(math.atan2(axis[1],axis[0]))-edge+180)%360-180
+        if best is None or abs(error)<best[0]:best=(abs(error),angles,pose)
+        if abs(error)<.1:break
+        angles=[angles[0],round(angles[1]-error,6),angles[2]]
+    if not best or best[0]>1:
+        raise ValueError('No enclosed grip aligned to the finger bends')
+    return best[1],best[2]
 
 
 def fit_pose(mesh,center,diameter,angles,curves,sphere=False,registration=None):
@@ -71,6 +134,10 @@ def power_pose(extent,angles,curves,joint_curves,enclose=True,registration=None)
     r=rotation(angles)@(np.eye(3)if registration is None else registration)
     xx,zz=np.meshgrid(np.linspace(radii[0]-.7,radii[0]+.3,41),np.linspace(-.5,1.,61))
     centers=np.stack([xx.ravel(),np.zeros(xx.size),zz.ravel()],axis=1)
+    # Transform joint samples once per sequence. Broadcast the projected
+    # grid against XY samples instead of rotating every sample at each origin.
+    project=r[:2]/(radii[:,None]+.15)
+    grid=project@centers.T
     options=[]
     for sequence in ('idle','cylinder_idle','grab'):
         js=sorted((v for v in joint_curves if v['sequence']==sequence),key=lambda v:v['curl'])
@@ -79,16 +146,23 @@ def power_pose(extent,angles,curves,joint_curves,enclose=True,registration=None)
         curls={};clearances={}
         for name in ('index','middle','ring','pinky','thumb'):
             lines=np.array([j['joints'][name]+[t['tips'][name]]for j,t in zip(js,ts)])
-            q=np.einsum('ij,cknj->ckni',r,lines[None,:,:,:]-centers[:,None,None,:])[:,:,:,:2]/(radii+.15)
-            start=q[:,:,:-1];direction=np.diff(q,axis=2)
-            fraction=np.clip(-np.sum(start*direction,axis=3)/np.maximum(1e-12,np.sum(direction*direction,axis=3)),0,1)
-            distance=np.linalg.norm(start+direction*fraction[:,:,:,None],axis=3).min(axis=2)
-            following=np.roll(q,-1,axis=2)
-            winding=np.abs(np.arctan2(q[:,:,:,0]*following[:,:,:,1]-q[:,:,:,1]*following[:,:,:,0],np.sum(q*following,axis=3)).sum(axis=2))
-            arca=q[:,:,:-1];arcb=q[:,:,1:]
-            arc=np.abs(np.arctan2(arca[:,:,:,0]*arcb[:,:,:,1]-arca[:,:,:,1]*arcb[:,:,:,0],np.sum(arca*arcb,axis=3)).sum(axis=2))
-            wrap=winding>np.pi if enclose else arc>np.pi*.55
-            valid=(distance>=1.)&(wrap if name!='thumb'else True)
+            xy=lines@project.T
+            x=xy[None,:,:,0]-grid[0,:,None,None]
+            y=xy[None,:,:,1]-grid[1,:,None,None]
+            dx,dy=np.diff(xy,axis=1).transpose(2,0,1)
+            ax,ay=x[:,:,:-1],y[:,:,:-1]
+            fraction=np.clip(-(ax*dx+ay*dy)/np.maximum(1e-12,dx*dx+dy*dy),0,1)
+            distance=np.sqrt(((ax+fraction*dx)**2+(ay+fraction*dy)**2).min(axis=2))
+            valid=distance>=1.
+            if name!='thumb':
+                bx,by=x[:,:,1:],y[:,:,1:]
+                arc=np.arctan2(ax*by-ay*bx,ax*bx+ay*by).sum(axis=2)
+                if enclose:
+                    closing=np.arctan2(x[:,:,-1]*y[:,:,0]-y[:,:,-1]*x[:,:,0],
+                                       x[:,:,-1]*x[:,:,0]+y[:,:,-1]*y[:,:,0])
+                    valid&=np.abs(arc+closing)>np.pi
+                else:
+                    valid&=np.abs(arc)>np.pi*.55
             values=np.array([j['curl']for j in js])[None,:]
             curls[name]=np.where(valid,values,-1).max(axis=1)
             clearances[name]=distance
@@ -129,6 +203,44 @@ def fist_pose(mesh,angles,curves,joint_curves,registration=None):
     raise ValueError('The closed fist cannot clear the knuckle guard')
 
 
+def sword_geometry(root, text):
+    """Use separate hilt, guard and blade hulls for the long arena sword."""
+    from weapon_parts import smd
+    folder=Path('models/weapons/arsenal/sheriff_sword')
+    _,_,vertices,faces=read_smd(root/folder/'reference.smd')
+    # The original oversized grip is wider than the closed glove. Keep the
+    # blade and guard, taper only the handle, and retain the source mesh.
+    fitted=[]
+    for name,(point,n,uv,weights) in vertices:
+        x,y,z=point
+        if z<4.72 and abs(x)<2.4 and abs(y-1)<1.4:
+            x*=.345
+            y=1+(y-1)*.41
+        fitted.append((name,((x,y,z),n,uv,weights)))
+    mesh=folder/'grip_body.smd'
+    smd(root/mesh,fitted,faces)
+    render=next(class_blocks(text,'RenderMeshFile'))
+    text=text.replace(render,re.sub(r'filename\s*=\s*"[^"]+"',f'filename = "{mesh.as_posix()}"',render))
+    hulls=next(class_blocks(text,'PhysicsShapeList'))
+    models=[]
+    for name,lo,hi in (
+        ('hilt',(-.87,.35,-18.2),(.87,1.65,4.6)),
+        ('guard',(-11.15,-2.3,4.55),(11.,4.2,5.6)),
+        ('blade',(-6.25,-.42,5.6),(6.25,2.24,68.)),
+        ('tip',(-6.25,-.45,68.),(.1,1.75,75.2))):
+        path=folder/('contact_'+name+'.smd')
+        positions=[(x,y,z)for x in (lo[0],hi[0])for y in (lo[1],hi[1])for z in (lo[2],hi[2])]
+        points=[('contact',(p,(0.,0.,1.),(0.,0.),())) for p in positions]
+        tris=[]
+        for a,b,c,d in [(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]:
+            tris.extend([('contact',(a,b,c)),('contact',(c,d,a))])
+        smd(root/path,points,tris)
+        models.append(dict(_class='PhysicsHullFile',name=name,parent_bone='static_prop',
+                           surface_prop='metal',collision_prop='default',recenter_on_parent_bone=False,
+                           filename=path.as_posix(),import_mode='SingleHull',maxHullVertices=32))
+    return text.replace(hulls,kv3(dict(_class='PhysicsShapeList',children=models)))
+
+
 def prepare(root):
     root=Path(root)
     source=root/'scripts/weapons/hand_grip_calibration.json'
@@ -138,22 +250,29 @@ def prepare(root):
     audit=[]
     # The initial training sword is a separate, older asset in the map.
     from prepare_melee import MODEL as initial_sword
-    models=catalog['weapons']+[dict(id='initial_katana',kind='melee',
+    inserts=[dict(id=w['id']+'_insert',kind='insert',mechanics=dict(grip='tool'),
+                  gripModels=[w['ammoModel']])for w in catalog['weapons']
+                  if w['mechanics'].get('ammoKind')=='magazine' and w.get('ammoModel')]
+    models=catalog['weapons']+inserts+[dict(id='initial_katana',kind='melee',
         mechanics=dict(grip='tool'),gripModels=[initial_sword])]
     for row in models:
         if row['kind']=='gun':continue
         for variant,relative in enumerate(row['gripModels']):
             path=root/relative;text=path.read_text(encoding='utf8')
+            if row['id']=='sheriff_sword':text=sword_geometry(root,text)
             render=next(class_blocks(text,'RenderMeshFile'))
             filename=re.search(r'filename\s*=\s*"([^"]+)"',render)[1]
             mesh=triangles(root/filename)
-            selected=section(mesh,0.)
+            # Keep the upper part of the visible insert clear of the fingers.
+            plane=-min(.95,float(np.ptp(mesh[:,:,2]))*.14) if row['kind']=='insert' else 0.
+            selected=section(mesh,plane)
             if row['kind']=='grenade':
                 z=mesh[:,:,2];candidates=[section(mesh,value)for value in np.linspace(z.min()+.1,z.max()-.1,50)]
                 selected=max((v for v in candidates if v is not None),key=lambda v:float(v[1][0]*v[1][1]))
             if selected is None:raise ValueError('No usable handle section: '+row['id'])
             center,extent=selected;diameter=float(max(extent[:2]))
             model={}
+            edge=grip_direction(row['id'],mesh)
             for side in ('right','left'):
                 registration=rotation(calibration['hands'][side].get('palmRotation',[0.,0.,0.]))
                 seq='grab'if row['kind']=='grenade'else'cylinder_idle'
@@ -162,8 +281,24 @@ def prepare(root):
                 if variant==1:angles[2]-=8.
                 elif variant==2:angles[2]+=8.
                 power=None
-                if row['kind']=='melee':
-                    if row['mechanics']['grip']=='fist':
+                if row['kind']in('melee','insert'):
+                    if edge is not None:
+                        # A coarsely sampled hand curve may jump poses at the
+                        # requested tilt. Retain the nearest aligned preset.
+                        for tilt in ([8.,7.,6.,5.,4.,3.,2.]if variant else [0.]):
+                            candidate=[0.,0.,90.+(-tilt if variant==1 else tilt)]
+                            try:
+                                angles,power=fit_edge(extent,candidate,calibration['curves'][side],
+                                    calibration['jointCurves'][side],registration,edge)
+                                break
+                            except ValueError:
+                                if tilt<=2.:raise
+                    elif row['mechanics']['grip']=='fist':
+                        # Align the across-knuckle row with the broad axis of
+                        # the claws. The old pose turned the row on its side.
+                        joints=next(v for v in calibration['jointCurves'][side] if v['sequence']=='idle'and v['curl']==1.)['joints']
+                        row_axis=rotation(angles)@registration@(np.array(joints['index'][1])-joints['pinky'][1])
+                        angles[1]=round(-math.degrees(math.atan2(row_axis[1],row_axis[0])),5)
                         power=fist_pose(mesh,angles,calibration['curves'][side],calibration['jointCurves'][side],registration)
                     else:
                         power=power_pose(extent,angles,calibration['curves'][side],calibration['jointCurves'][side],registration=registration)
@@ -192,7 +327,7 @@ def prepare(root):
                                   grasp='power'if power else('body'if row['kind']=='grenade'else'open'),
                                   enclosed=bool(power and power['enclosed']),
                                   spanBracket=bracket,contacts=contacts))
-            path.write_text(text,encoding='utf8')
+            if text!=path.read_text(encoding='utf8'):path.write_text(text,encoding='utf8')
             result['models'][relative]=model
             print('GRIP_FIT',row['id'],variant,flush=True)
     (root/'scripts/weapons/grip_fit_audit.json').write_text(json.dumps(audit,indent=2),encoding='utf8')

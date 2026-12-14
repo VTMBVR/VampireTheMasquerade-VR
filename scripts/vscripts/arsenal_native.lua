@@ -41,14 +41,9 @@ local function hideNative(native,visual)
     for _,child in ipairs(native:GetChildren())do
         if child:GetMoveParent()==native and child~=visual then
             local kind=child:GetClassname()
-            if kind=='item_hlvr_clip_generic_pistol'then
-                -- The spectator HUD reads this child separately from the
-                -- carrier. Keep it networked, with no visible duplicate mesh.
-                if child:GetRenderAlpha()~=0 then
-                    child:SetRenderMode(1);child:SetRenderAlpha(0)
-                end
-                show(child,true)
-            else show(child,false)end
+            -- Do not zero the alpha of portable child entities. Alyx can
+            -- detach this same handle on a later button press.
+            show(child,false)
             -- NODRAW alone leaves the stock pistol slide interactive. Its
             -- invisible grab volume can pull the off hand away from a revolver.
             if (kind=='prop_animinteractable'or kind=='hlvr_generic_pistol_slide_interactable')and
@@ -61,6 +56,16 @@ local function hideNative(native,visual)
                 DoEntFireByInstanceHandle(child,'Disable','',0,nil,nil)
                 child:Attribute_SetIntValue('arsenal_carrier_locked',1)
             end
+        end
+    end
+end
+local function hideOtherCarriers()
+    if wheel.Page()==0 then return end
+    for position=1,4 do
+        local r=wheel.OnPage(position)
+        if r and valid(r.entity)and
+            (not current or r.entity~=current.native)then
+            hideNative(r.entity,nil)
         end
     end
 end
@@ -80,14 +85,16 @@ end
 function M.Register(world,profile,model,grip,snapshot)
     current={world=world,profile=profile,model=profile.nativeModel or model,grip=grip or 0,snapshot=snapshot}
 end
-local function acquisitionItem(profile,slot,snapshot)
+local function acquisitionItem(profile,slot)
     local prefix='models/weapons/vr_alyxgun/'
     local entity=SpawnEntityFromTableSynchronous('item_hlvr_weapon_generic_pistol',{
         targetname='_arsenal_native_acquisition',model=prefix..'vr_alyxgun.vmdl',
         origin=Vector(0,0,-4096),angles=QAngle(0,0,0),physdamagescale=0,
         inventory_name=wheel.Name(profile),inventory_position=wheel.Direction(slot),
         inventory_model=wheel.Icon(profile),
-        set_spawn_ammo=snapshot and ((snapshot.rounds or 0)+(snapshot.chamber or 0))or profile.capacity,ammo_per_clip=profile.capacity,damage=0,attack_interval=profile.interval,
+        -- This attachment only registers the icon, hand and backpack.
+        -- The visual owns gameplay. Never give the invisible carrier a shot.
+        set_spawn_ammo=0,ammo_per_clip=require('arsenal_backpack').Quantity(profile,({magazine=1,round=2,bolt=3,tank=4})[profile.mechanics.ammoKind]),damage=0,attack_interval=profile.interval,
         clip_grab_dist=.01,bullet_count_anim_rate=1,slide_interact_min_dist=.01,slide_interact_max_dist=.02,
         bottom_grip_min_dist=.01,bottom_grip_max_dist=.02,bottom_grip_disengage_dist=.03,
         model_right_handed=prefix..'vr_alyxgun.vmdl',model_left_handed=prefix..'vr_alyxgun_lhand.vmdl',
@@ -97,14 +104,11 @@ local function acquisitionItem(profile,slot,snapshot)
         clip_model_left_handed=profile.ammoModel or prefix..'vr_alyxgun_clip_lhand.vmdl',
         single_bullet_model=prefix..'vr_alyxgun_bullet.vmdl',
         eject_shell_model='models/weapons/vr_shellcases/pistol_shellcase01.vmdl',
-        shoot_sound='',no_ammo_sound='',last_shot_chambered='Pistol.LastShotChambered',
-        slide_lock_sound='Pistol.SlideLock',slide_back_sound='AlyxPistol.Slideback',
-        slide_close_sound='Pistol.CloseSlide',clip_insert_sound='Pistol.ClipInsert',clip_release_sound='Pistol.ClipRelease',
-        muzzle_flash_effect='',
-        tracer_effect='',
-        eject_shell_smoke_effect='particles/weapon_fx/weapon_shell_smoke.vpcf',
+        shoot_sound='',no_ammo_sound='',last_shot_chambered='',
+        slide_lock_sound='',slide_back_sound='',slide_close_sound='',clip_insert_sound='',clip_release_sound='',
+        muzzle_flash_effect='',tracer_effect='',eject_shell_smoke_effect='',
         glow_effect=prefix..'vr_alyxgun_worlditem_glow.vpcf',
-        barrel_smoke_effect='particles/weapon_fx/weapon_pistol_barrel_smoke.vpcf',
+        barrel_smoke_effect='',
         clip_glow_effect=prefix..'vr_alyxgun_clip_glow.vpcf'})
     return entity
 end
@@ -124,7 +128,7 @@ local function acquire(snapshot)
     if valid(existing)then
         snapshot=wheel.Snapshot(wheel.Entry(current.profile.index))or snapshot
     end
-    local item=acquisitionItem(current.profile,slot,snapshot)
+    local item=acquisitionItem(current.profile,slot)
     if not valid(item)then
         if valid(existing)then hand:RemoveHandAttachmentByHandle(existing);hand:AddHandAttachment(existing)end
         return false
@@ -181,7 +185,21 @@ function M.Follow(entity)
         -- copying -90 degrees directly into the hold frame turned guns sideways.
         local i=hand:ScriptLookupAttachment('vr_hand_origin')
         local raw=i and i>0 and hand:GetAttachmentAngles(i)or hand:GetAngles()
-        local rotation=RotateOrientation(QAngle(raw.x,raw.y,raw.z),QAngle(0,-90,tilt))
+        local basis=QAngle(0,90,0)
+        local socket=entity:ScriptLookupAttachment('muzzle')
+        if socket and socket>0 then
+            local aim=entity:GetAttachmentForward(socket)
+            local forward=RotatePosition(Vector(0,0,0),inverseAngles(entity:GetAngles()),aim)
+            basis=VectorToAngles(forward)
+        end
+        local aimFrame=QAngle(raw.x,raw.y,raw.z)
+        if profile and profile.id=='deserteagle'then aimFrame=RotateOrientation(aimFrame,QAngle(4.5,0,0))end
+        if profile and profile.mechanics then
+            for _,part in ipairs(profile.mechanics.parts)do
+                if part.bindRoll then tilt=tilt+part.bindRoll;break end
+            end
+        end
+        local rotation=RotateOrientation(RotateOrientation(aimFrame,QAngle(0,0,tilt)),inverseAngles(basis))
         local j=hand:ScriptLookupAttachment('vr_controller_hold')
         local frame=j and j>0 and hand:GetAttachmentAngles(j)or hand:GetAngles()
         local mount=RotateOrientation(inverseAngles(frame),rotation)
@@ -253,27 +271,6 @@ local function mount(native)
     M.Follow(visual)
     return visual
 end
--- The public generic item takes a clip count only at acquisition. Rebind
--- that slot after a scripted transfer or an automatic burst has settled.
--- Never grant a reserve, touch the backpack, or replay the gameplay action.
-local function rebind(hand,id,player,native,visual,status)
-    if status.ammo==native:Attribute_GetIntValue('armory_display',0)then current.changed=nil;return end
-    if grabPressed(player,hand)or require('weapon_hands').Button(hand,5)or
-        visual:Attribute_GetIntValue('weapon_part_busy',0)~=0 then current.changed=nil;return end
-    if not current.changed then current.changed=Time();return end
-    if Time()-current.changed<.3 then return end
-    local row=wheel.Entry(current.profile.index)
-    if not row then return end
-    remember()
-    local item=acquisitionItem(current.profile,row.slot,current.snapshot)
-    if not valid(item)then current.changed=nil;return end
-    current.slot=row.slot;current.changed=nil;current.refreshing=native
-    current.acquisition=item;current.acquiringSince=Time()
-    hand:RemoveHandAttachmentByHandle(native)
-    native:SetEntityName('retired_carrier_'..native:GetEntityIndex())
-    current.native=nil
-    DoEntFireByInstanceHandle(item,'Use',tostring(id),0,player,player)
-end
 local function switchTo(row)
     local old=Entities:FindByName(nil,'fightbox_katana')
     remember()
@@ -299,6 +296,7 @@ function M.Tick()
         elseif Time()>=prepareEmpty and M.EmptyPrimary()then prepareEmpty=nil end
     end
     local row=wheel.Tick(hand,id,player)
+    hideOtherCarriers()
     if row and (not current or current.native~=row.entity)and not(current and current.acquiringSince)then
         switchTo(row)
     end
@@ -307,9 +305,8 @@ function M.Tick()
     if valid(current.world)then
         local scope=current.world:GetPrivateScriptScope()
         if not current.reused and scope and scope.WeaponGetSnapshot then current.snapshot=scope.WeaponGetSnapshot()end
-        local attachment=current.world:ScriptLookupAttachment('hand_attachment')
-        local point=attachment and attachment>0 and current.world:GetAttachmentOrigin(attachment)or current.world:GetAbsOrigin()
-        if down and(point-hand:GetAbsOrigin()):Length()<9 then
+        local hands=require('weapon_hands')
+        if down and not hands.Held(id)and hands.BenchTarget(hand,current.world)then
             acquire(current.snapshot)
         end
     end
@@ -353,8 +350,6 @@ function M.Tick()
             DoEntFireByInstanceHandle(current.refreshing,'Kill','',.75,nil,nil)
             current.refreshing=nil
         end
-        local s=current.snapshot
-        native:Attribute_SetIntValue('armory_display',s and ((s.rounds or 0)+(s.chamber or 0))or current.profile.capacity)
         wheel.Add(native,current.profile,current.slot,current.grip)
         wheel.Save(native,current.snapshot)
         print('[WHEEL] ACQUIRED',current.slot,current.profile.id,native:GetEntityIndex())
@@ -390,7 +385,6 @@ function M.Tick()
     elseif not valid(equipped)and status.held then remember();scope.WeaponFinishDrop()end
     if not current or current.visual~=visual then return end
     showVisual(visual,valid(equipped))
-    if valid(equipped)and status.held then rebind(hand,id,player,native,visual,status)end
     if not valid(equipped)and valid(visual)then
         visual:SetParent(nil,'');visual:SetAbsOrigin(Vector(0,0,-4096))
     end

@@ -96,22 +96,37 @@ panel. Breakable props receive native damage from direct hits and swept
 contacts. Static scenery still blocks the trace. Overlapping contact samples
 count as one impact per object during a swing.
 
-**Ammunition** supplies the selected gun's magazines, individual rounds, bolts or
-fuel tank. Loose magazines stay out of the wrist pockets. To recover a dropped
-magazine, squeeze the pickup control with an empty hand near it on the table.
+**Surface effects.** The arena projects Alyx decals at the actual contact
+points. A group of hits shares a few dust or spark effects to keep VR frame
+cost down. Material and particle references resolve from the installed game.
+Static scenery uses concrete by default. The workbench and desk have explicit
+metal and wood regions in `fightbox.lua` because the compiler merges them
+into the world. Update those regions if you move the props in Hammer.
+Breakable items emit particles without leaving a floating mark. **Clear**
+removes the decals, which otherwise follow the game's normal fade settings.
 
-**Alyx inventory.** The native selector holds four Bloodlines items per page.
-Hold the selector open and squeeze the grip on your empty other hand once.
-Release the selector and open it again to see the next page. After the last
-Bloodlines page you get the original Alyx slots. Repeat the gesture to return
-to the first page. Selecting the center hand puts the item away. Each type
-keeps its own state when you switch pages.
+**Ammunition** refreshes only the bench supplies for the selected item.
+Magazine packs contain complete magazines. Small items are issued individually.
+The arena never unpacks an extra pile at the player's hand.
 
-**Alyx backpack.** Take a full magazine from the ammunition table and release
-it behind your shoulder. With a Bloodlines item selected, reach back with
-your free hand and squeeze the grip to retrieve a supply. The native selector
-shows the shared reserve for the generic Alyx inventory items. Partially used
-magazines stay in the world.
+**Alyx inventory.** Each page holds four items. Keep the native wheel open
+and use the empty off-hand trigger for the previous page or grip for the next.
+The four labels and the highlight update while the selector stays open.
+Release over an item to choose it, or in the centre to put it away.
+Pages wrap through the original Alyx inventory.
+
+**Alyx backpack.** The infinity symbol marks unlimited training draws in
+`fight_box`. Reach behind the shoulder with the free hand and squeeze the
+grip. Deposits still go through Alyx. The arena enables `sv_infinite_clips`
+only during an eligible reach when the shared reserve is empty, then
+restores the previous setting on withdrawal, hand exit or map change.
+A compatible item approaching the equipped model switches to a physics prop
+with the same contents. This keeps the hidden wheel item from taking it.
+
+**Wrist pockets.** For item 29 the arena stores the state on its controller
+and displays a small, inert model on the Alyx wrist holder. Picking it back
+up creates a fresh entity. This avoids passing a scripted hierarchy to the
+native pocket. Other wrist items keep the default Alyx behaviour.
 
 Nearby handles and open loading ports show a small world-space guide. Mechanism
 motion follows the tracked off hand relative to the receiver, including bolt
@@ -140,19 +155,24 @@ the wheel controls, the current page, backpack and holster hints.
   the holding hand releases the lever. A removed pin can be reinserted before
   that release.
 
-**Mode** switches the Anaconda, Uzi and Jaegerspas fire modes. On the AUG and
-scoped rifles it enables a magnified camera image in the lens; move the scope
-near your eye to reveal it. A single retained camera target is parked out of
-view when unused. It does not change the player's overall FOV.
+**Mode** changes the selected item's alternate mode. The AUG and both
+scoped rifles display the magnified camera as the lens approaches the eye.
+The AUG starts with the live image in its first mode. All three lenses reuse
+one monitor. Each time the lens comes back into view, it gets a fresh camera
+so that switching items cannot leave the previous frame on the display.
+The player's overall FOV is unchanged.
 **Grip** cycles **Natural**, **Tilt In** and **Tilt Out** for the selected weapon.
 Melee weapons use palm grips fitted to their actual handle cross-sections and
 the original Alyx finger trajectories. The fitted skin leaves native controller
 tracking and hand physics intact. Thick original handles take a wider grasp.
+The models before the katana in the selector and the Sheriff's sword use
+the finger bends of each glove to orient all three grip presets.
 The normal rebuild regenerates these mounts and poses, including the initial
 training katana, from `scripts/weapons/hand_grip_calibration.json`.
-Support grips on long guns reduce spread. Release a prop beside a hip, or put an
-equipped gun away there through the weapon selector, to store it; squeeze
-an empty hand beside that hip to retrieve it with its ammunition state intact.
+The restored melee items (24–26) follow the tracked hand while held and
+return to physics simulation when dropped. A second hand can steer the
+Sheriff's sword. Hold a melee prop near the hip briefly before releasing
+to store it. Squeeze an empty hand at the same hip to retrieve it.
 The nearby help board shows the selected mechanism, next action and test checks.
 Engine saves preserve chamber, magazine, mechanism and holster state.
 

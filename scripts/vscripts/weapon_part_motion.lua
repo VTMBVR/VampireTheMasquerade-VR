@@ -15,6 +15,11 @@ local function imported(v)return Vector(-v.y,v.x,v.z)end
 local function rotated(def,cycle,v)
     local turn=def.role=='bolt'and math.min(1,cycle*3)or cycle
     local r=def.rotation
+    if def.bindRoll then
+        local q=RotatePosition(zero,QAngle(0,0,def.bindRoll),source(v))
+        q=RotatePosition(zero,QAngle(r[2]*turn,0,0),q)
+        return imported(RotatePosition(zero,QAngle(0,0,-def.bindRoll),q))
+    end
     return imported(RotatePosition(zero,QAngle(r[2]*turn,r[3]*turn,r[1]*turn),source(v)))
 end
 local function unrotated(def,cycle,v)
@@ -42,10 +47,10 @@ function M.Distance(host,definition,cycle,point,palm)
         local v=source(unrotated(definition,cycle,localVector(localFrame(host),delta)))
         return Vector(math.max(0,math.abs(v.x)-2.5),v.y,v.z):Length()
     end
-    if (role~='slide'and role~='pump'and role~='cylinder')or
+    if (role~='slide'and role~='pump'and role~='cylinder'and role~='bolt')or
         not definition.minimum or not definition.maximum then return delta:Length()end
     local v=localVector(localFrame(host),delta)
-    if role=='cylinder'then v=unrotated(definition,cycle,v)end
+    if role=='cylinder'or role=='bolt'then v=unrotated(definition,cycle,v)end
     local raw=source(v)
     local function outside(x,index)
         return math.max(0,definition.minimum[index]-x,x-definition.maximum[index])
@@ -98,6 +103,20 @@ function M.Update(host,drag)
         local ep,ef,eu=p0-dp*t,f0-df*t,u0-du*t
         local error=ep:Dot(ep)+weight*(ef:Dot(ef)+eu:Dot(eu))
         if error<cost then cost=error;best=(i-1+t)/30 end
+    end
+    -- Also accept a straight controller gesture on a curved animation.
+    -- Preserve the authored angular path when the player follows it.
+    if def.role=='bolt'then
+        local travel=model(def.travel)
+        local delta=p-drag.start
+        local displacement=delta:Dot(travel)/math.max(.0001,travel:Dot(travel))
+        local projected=math.max(0,math.min(1,drag.cycle+displacement))
+        local error=(delta-travel*displacement):Length()
+        if math.abs(displacement)>.10 and error<3.5 then
+            if drag.cycle<.2 then best=math.max(best,projected)
+            elseif drag.cycle>.8 then best=math.min(best,projected)end
+            cost=math.min(cost,error*error)
+        end
     end
     if def.role=='cylinder'then
         -- The on-screen rotation is authored. A player can trace the path

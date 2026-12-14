@@ -7,7 +7,7 @@
         hinge: "Вторая рука управляет откидной частью.\nЗажми хват у метки и двигай контроллер.\nПосле возврата метка исчезнет.",
         melee: "Grip the handle, swing and hit the target.\nDrop and pick up with the other hand.\nThe torch also burns at its basket.",
         magazine: "Pull the magazine along its well and out.\nInsert a full magazine at the grip.\nPull and release the slide if the chamber is empty.\nLoose rounds can top up a detached magazine.",
-        revolver: "Pull the cylinder to the side. Press the ejector.\nInsert one round at a time into the open cylinder.\nPush the cylinder shut. Live rounds are preserved.",
+        revolver: "Нажми кнопку перезарядки (Reload) на ведущем\nконтроллере, чтобы открыть барабан.\nПовторное нажатие закроет его.",
         pump: "Load shells at the receiver loading port.\nAfter firing: pull the fore-end back, then push forward.\nThe chamber stays empty until the complete cycle.",
         bolt: "Lift and pull the bolt back.\nInsert a round at the open receiver.\nPush the bolt forward and down before firing.",
         crossbow: "After firing, pull the string back until it latches.\nPlace a bolt lengthwise along the rail.\nThe Pyro bolt burns in flight.",
@@ -16,22 +16,27 @@
     };
     function mark(flags, bit, label) { return (Math.floor(flags / bit) % 2 ? "✓ " : "○ ") + label; }
     function name(index) { return index && WeaponNames[index - 1] ? WeaponNames[index - 1].name : "пусто"; }
-    $("#WheelHelp").text = "Удерживай кнопку выбора оружия.\nНаведи руку на значок и отпусти. Центр — убрать.";
-    $("#PageHelp").text = "Открой колесо, сожми хват свободной руки.\nОтпусти кнопку выбора и открой колесо снова.";
-    $("#BackpackHelp").text = "Отпусти полный магазин за плечом.\nЧтобы достать, сожми хват за плечом.";
+    $("#PageHelp").text = "Свободная рука · триггер назад, хват вперёд.\nСтраница меняется, пока колесо открыто.";
     function tick() {
         var index = signal("WSelected", 5), weapon = WeaponNames[index] || WeaponNames[0], flags = signal("WProgress", 8);
         $("#Title").text = (index + 1) + ". " + weapon.name;
         $("#Status").text = has("WeaponSelected") ? hints[signal("WHint", 5)] : "GET THE SELECTED WEAPON";
         $("#Ammo").text = weapon.action === "melee" || weapon.action === "grenade" ? "" : "Loaded: " + signal("WRounds", 8) + "  |  Chamber: " + signal("WChamber", 1);
-        var handling = weapon.action === "melee" || weapon.action === "grenade" ? "" :
+        var handling = weapon.action === "melee" || weapon.action === "grenade" || weapon.action === "revolver" ? "" :
             "Pick up with trigger, release, then trigger to fire.\nPut away with Alyx's weapon selector.\n";
-        $("#Instructions").text = handling + instructions[weapon.action] + (weapon.optic ? "\nSCOPE 2: raise the eyepiece to your eye for magnification." : "");
+        $("#Instructions").text = handling + instructions[weapon.action] + (weapon.optic ? (weapon.alternate ? "\nSCOPE 1 · зум у глаза. SCOPE 2 · увеличенная зона." : "\nЗум включается у глаза автоматически.") : "");
         $("#Checklist").text = weapon.action === "grenade" ? [mark(flags, 1, "Grip"), mark(flags, 64, "Pin"), mark(flags, 32, "Throw"), mark(flags, 128, "Explosion"), mark(flags, 16, "Hit")].join("   ") :
             (weapon.action === "melee" ? [mark(flags, 1, "Grip"), mark(flags, 16, "Hit"), mark(flags, 32, "Drop")].join("   ") :
              (weapon.action === "tank" ? [mark(flags, 1, "Grip"), mark(flags, 2, "Fire"), mark(flags, 4, "Load"), mark(flags, 16, "Hit")] :
               [mark(flags, 1, "Grip"), mark(flags, 2, "Fire"), mark(flags, 4, "Load"), mark(flags, 8, "Cycle"), mark(flags, 16, "Hit")]).join("   "));
         var page = signal("WBank", 3), pages = signal("WBanks", 3);
+        var left = has("LeftPrimary");
+        $("#WheelHelp").text = (left ? "Ведущая рука — левая." : "Ведущая рука — правая.") +
+            " Удерживай выбор оружия.\nНаведи на значок и отпусти. Центр — убрать.";
+        $("#BackpackHelp").text = has("UnlimitedSupply") ?
+            "∞  В этой сцене запас не кончается.\n" +
+            (left ? "Правую" : "Левую") + " руку за плечо. Сожми хват." :
+            "Выбери предмет Bloodlines в колесе.\nВ этой сцене рюкзак пополняется автоматически.";
         $("#Progress").text = signal("WCompleted", 5) + " / " + WeaponNames.length + " tested";
         $("#Page").text = page ? "Bloodlines   " + page + " / " + pages + "     •     4 места" :
             (pages ? "Alyx     •     Bloodlines × " + pages : "Подбери оружие со стола");
