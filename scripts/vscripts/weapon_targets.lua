@@ -4,6 +4,23 @@ local boxes=require('enemy_data').regions
 local M={}
 local function valid(e)return e and not e:IsNull()end
 function M.Alive(e)return valid(e) and e:Attribute_GetIntValue('enemy_ready',0)==1 and e:Attribute_GetIntValue('enemy_dead',0)==0 end
+-- Only the first map object intersected by the engine trace is eligible.
+-- Never turn the player's inventory, a hand, or a static wall into a target.
+local propClasses={prop_physics=true,prop_physics_override=true,prop_physics_multiplayer=true,
+    func_breakable=true,func_breakable_surf=true,func_physbox=true}
+local function prop(e)
+    return valid(e)and propClasses[e:GetClassname()]and
+        e:Attribute_GetIntValue('melee_weapon',0)==0 and
+        e:Attribute_GetIntValue('weapon_part_owner',0)==0 and
+        e:Attribute_GetIntValue('weapon_ammo_type',0)==0 and
+        e:Attribute_GetIntValue('weapon_index',0)==0
+end
+function M.Contact(start,finish,source,radius)
+    local extent=Vector(radius,radius,radius)
+    local t={startpos=start,endpos=finish,min=extent*-1,max=extent,ignore=source,mask=33636363}
+    TraceHull(t)
+    if t.hit and prop(t.enthit)and t.enthit~=source then return t.enthit,t.fraction or 0 end
+end
 function M.All()
     local result={}
     for _,actor in ipairs(Entities:FindAllByClassname('prop_dynamic')) do
@@ -29,7 +46,8 @@ function M.Trace(start,finish,ignore,padding)
     TraceLine(trace)
     if trace.startsolid then return {position=start,fraction=0,blocked=true,entity=nil}end
     local limit=trace.hit and trace.fraction or 1
-    local result={position=trace.pos or finish,fraction=limit,blocked=trace.hit==true,entity=nil}
+    local result={position=trace.pos or finish,fraction=limit,blocked=trace.hit==true,
+        entity=trace.hit and prop(trace.enthit)and trace.enthit or nil}
     -- Bone followers and broad actor bounds do not replace the precise boxes.
     if M.Alive(trace.enthit) then limit=1;result={position=finish,fraction=1,blocked=false} end
     for _,target in ipairs(M.All()) do
@@ -46,7 +64,15 @@ function M.Trace(start,finish,ignore,padding)
     return result
 end
 function M.Damage(source,owner,target,amount,kind,position,force)
-    if not M.Alive(target) or target==owner then return false end
+    if target==owner or target==source then return false end
+    local isProp=prop(target)
+    if not isProp and not M.Alive(target)then return false end
+    if isProp and target:GetHealth()<=0 then
+        -- Non-breakable dynamic props can still react to the impact.
+        if not target.ApplyAbsVelocityImpulse or not force then return false end
+        target:ApplyAbsVelocityImpulse(force)
+        return true
+    end
     local info=CreateDamageInfo(source,owner or source,force or Vector(0,0,0),position,amount,kind)
     source:Attribute_SetIntValue('melee_dispatch',1)
     target:TakeDamage(info);DestroyDamageInfo(info)

@@ -26,7 +26,7 @@ function M.New(options)
     local radius=options and options.radius or M.radius
     local state={previous=nil,lastTime=nil,lastHits={}}
     function state:Reset() self.previous=nil;self.lastTime=nil;self.lastHits={} end
-    function state:Step(points,now,held,targets)
+    function state:Step(points,now,held,targets,contact,source)
         local previous,dt=self.previous,self.lastTime and now-self.lastTime
         self.previous=points;self.lastTime=now
         if not held or not previous or not dt or dt<=0 or dt>.12 then return {} end
@@ -37,6 +37,23 @@ function M.New(options)
         end
         if maxSpeed<M.minSpeed then return {} end
         local hits={}
+        if contact then
+            local contacts={}
+            for i,p in ipairs(points)do
+                if speeds[i]>=M.minSpeed then
+                    local e,f=contact(previous[i],p,source,radius)
+                    if e and now-(self.lastHits[e]or -100)>=M.cooldown and
+                        (not contacts[e]or contacts[e].fraction>f)then
+                        local delta=p-previous[i]
+                        contacts[e]={target=e,position=previous[i]+delta*f,velocity=delta*(1/dt),
+                            speed=speeds[i],fraction=f,region='prop'}
+                    end
+                end
+            end
+            for e,hit in pairs(contacts)do
+                self.lastHits[e]=now;hits[#hits+1]=hit
+            end
+        end
         for _,target in ipairs(targets) do
             if now-(self.lastHits[target.id] or -100)>=M.cooldown then
                 local best
@@ -56,11 +73,13 @@ function M.New(options)
                     end
                 end
                 if best then
-                    local gain=math.min(1,(best.speed-M.minSpeed)/(M.maxSpeed-M.minSpeed))
-                    best.damage=math.floor(M.minDamage+(M.maxDamage-M.minDamage)*gain+.5)
                     self.lastHits[target.id]=now;hits[#hits+1]=best
                 end
             end
+        end
+        for _,hit in ipairs(hits)do
+            local gain=math.min(1,(hit.speed-M.minSpeed)/(M.maxSpeed-M.minSpeed))
+            hit.damage=math.floor(M.minDamage+(M.maxDamage-M.minDamage)*gain+.5)
         end
         return hits
     end

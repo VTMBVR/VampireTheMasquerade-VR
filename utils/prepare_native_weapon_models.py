@@ -8,7 +8,10 @@ from bloodlines_assets import write_json
 from build_jeanette_face import lua
 from prepare_asylum_models import class_blocks
 
-NATIVE_GRIP_OFFSETS = {'supershotgun': [0.0, 0.0, 2.0]}
+NATIVE_GRIP_OFFSETS = {
+    'ithaca_m_37': [0.0, -0.65, 1.05],
+    'supershotgun': [0.0, 0.0, 2.0],
+}
 
 
 def prepare(root, weapons=None):

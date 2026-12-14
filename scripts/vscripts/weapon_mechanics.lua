@@ -6,19 +6,28 @@ local fields={'rounds','chamber','spent','attached','open','needsCycle','cocked'
 local function clamp(n,lo,hi)return math.max(lo,math.min(hi,tonumber(n)or lo))end
 function M.New(profile,saved)
     local kind=assert(profile.mechanics and profile.mechanics.kind,'Missing weapon mechanism')
+    local independent=kind=='magazine'and profile.mechanics.independentHandle
     local cap=profile.capacity
     local s={kind=kind,rounds=0,chamber=0,spent=0,attached=1,open=0,needsCycle=0,cocked=1,
         mode=1,pinPresent=1,spoonReleased=0,fuseMs=-1,shots=0,cycles=0,loads=0,ejects=0,
         nextShot=0,previous=false,armedInput=false,lastTick=nil,interacting=false}
     if kind=='magazine'or kind=='pump'or kind=='bolt'then s.rounds=math.max(0,cap-1);s.chamber=1
     elseif kind=='crossbow'then s.chamber=1
-    elseif kind=='revolver'or kind=='tank'then s.rounds=cap end
+    elseif kind=='revolver'or kind=='tank'or kind=='hinge'then s.rounds=cap end
     if saved then
         for _,key in ipairs(fields)do if type(saved[key])=='number'then s[key]=saved[key]end end
         s.rounds=clamp(s.rounds,0,kind=='magazine'and cap-1 or cap)
         s.chamber=clamp(s.chamber,0,1);s.spent=clamp(s.spent,0,cap)
         for _,k in ipairs({'attached','open','needsCycle','cocked','pinPresent','spoonReleased'})do s[k]=clamp(s[k],0,1)end
         s.mode=clamp(s.mode,1,2);s.fuseMs=clamp(s.fuseMs,-1,3500)
+    end
+    -- Older saves placed independent controls at their end frame. Restore
+    -- their idle pose without authorising an unperformed interaction.
+    if independent and s.open==1 then s.open=0;s.needsCycle=1 end
+    if kind=='hinge'then
+        -- Preserve the total in saves made with the earlier two-counter rig.
+        s.rounds=math.min(cap,s.rounds+s.chamber);s.chamber=0;s.needsCycle=0
+        s.spent=math.min(cap-s.rounds,s.spent)
     end
     function s:Sync()
         self.ammo=self.rounds+self.chamber;return self.ammo
@@ -39,6 +48,12 @@ function M.New(profile,saved)
         self.interacting=true;return true
     end
     function s:PullBack()
+        if kind=='hinge'then
+            if self.open==1 then return false end
+            local count=self.spent;self.spent=0;self.open=1
+            self.ejects=self.ejects+count
+            return true,count
+        end
         if kind=='revolver'then self.open=1;return true end
         if kind=='crossbow'then self.cocked=1;self.needsCycle=0;self.cycles=self.cycles+1;return true end
         if kind=='magazine'or kind=='pump'or kind=='bolt'then
@@ -51,7 +66,10 @@ function M.New(profile,saved)
     end
     function s:Close()
         self.interacting=false
-        if kind=='revolver'then self.open=0;self.cycles=self.cycles+1;return true end
+        if kind=='revolver'or kind=='hinge'then
+            if self.open==0 then return false end
+            self.open=0;self.cycles=self.cycles+1;return true
+        end
         if kind=='crossbow'then return true end
         if kind=='magazine'or kind=='pump'or kind=='bolt'then
             self.open=0;self.needsCycle=0
@@ -77,7 +95,7 @@ function M.New(profile,saved)
             local max=kind=='magazine'and cap-1 or cap
             local n=math.min(max,quantity);self.rounds=n;self.attached=1;self.loads=self.loads+1;self:Sync();return n,true
         end
-        if kind=='revolver'then
+        if kind=='revolver'or kind=='hinge'then
             if self.open==0 or self.rounds+self.spent>=cap or quantity==0 then return 0,false end
             self.rounds=self.rounds+1;self.loads=self.loads+1;self:Sync();return 1,true
         end
@@ -124,7 +142,7 @@ function M.New(profile,saved)
         self.nextShot=now+interval
         if self.interacting or self.open==1 then return false,'open'end
         if self.needsCycle==1 then return false,'cycle'end
-        if kind=='revolver'then
+        if kind=='revolver'or kind=='hinge'then
             if self.rounds==0 then return false,'empty'end
             self.rounds=self.rounds-1;self.spent=self.spent+1
         elseif kind=='tank'then
@@ -139,12 +157,17 @@ function M.New(profile,saved)
             self.chamber=0
             if kind=='magazine'then
                 if self.attached==1 and self.rounds>0 then self.rounds=self.rounds-1;self.chamber=1
+                elseif independent then self.needsCycle=1
                 else self.open=1 end -- empty slide lock
             else self.spent=1;self.needsCycle=1 end
         else return false,'not_firearm'end
         self.shots=self.shots+1;self:Sync();return true
     end
     function s:Hint()
+        if kind=='hinge'then
+            if self.open==1 then return self.rounds<cap and 6 or 23 end
+            return self.rounds==0 and 22 or 0
+        end
         if kind=='melee'then return 1 end
         if kind=='grenade'then return self.pinPresent==1 and 2 or(self.spoonReleased==0 and 3 or 4)end
         if kind=='revolver'then
@@ -156,7 +179,7 @@ function M.New(profile,saved)
         if kind=='tank'then return self.rounds>0 and 0 or 11 end
         if kind=='crossbow'then return self.cocked==0 and 12 or(self.chamber==0 and 13 or 0)end
         if self.open==1 then return kind=='bolt'and(self.ammo==0 and 6 or 14)or(kind=='pump'and(self.ammo==0 and 6 or 20)or 15)end
-        if self.needsCycle==1 then return kind=='pump'and 16 or 17 end
+        if self.needsCycle==1 then return independent and 18 or(kind=='pump'and 16 or 17)end
         if self.chamber==0 then return kind=='magazine'and 18 or(kind=='bolt'and 17 or(self.rounds==0 and 21 or 16))end
         return 0
     end

@@ -57,6 +57,8 @@ local function refresh()
     number('WRounds',valid(e)and e:Attribute_GetIntValue('weapon_rounds',0)or 0,8)
     number('WChamber',valid(e)and e:Attribute_GetIntValue('weapon_chamber',0)or 0,1)
     number('WGrip',arsenal.Grip(),2);number('WProgress',thisEntity:Attribute_GetIntValue('arsenal_test_'..index,0),8)
+    local wheel=require('arsenal_wheel')
+    number('WBank',wheel.Page(),3);number('WBanks',wheel.Pages(),3)
     number('WHipL',thisEntity:Attribute_GetIntValue('holster_1',0),5);number('WHipR',thisEntity:Attribute_GetIntValue('holster_2',0),5)
     local completed=0;local data=require('weapon_data')
     for i,id in ipairs(data.order)do

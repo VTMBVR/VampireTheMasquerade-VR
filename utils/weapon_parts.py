@@ -23,9 +23,8 @@ ROLES={
 
 
 def mechanism_kind(identifier,source):
-    # Plus repurposes item_w_crossbow_flaming for Dragon's Breath. Its M37
-    # receiver/pump is not a crossbow, despite the unchanged inventory ID.
-    if '/weapons/breath/'in source.replace('\\','/').casefold():return 'pump'
+    # Plus reuses the crossbow inventory ID for a different model.
+    if '/weapons/breath/'in source.replace('\\','/').casefold():return 'hinge'
     return KINDS.get(identifier,'magazine')
 
 
@@ -35,7 +34,6 @@ def role_mapping(identifier,source):
         # The original first-person bow uses different bone names: its 'bolt'
         # bone drives the receiver, while 'arm' actually drives the arrow.
         mapping={'arm':'loaded_bolt','Bone12':'cocking'}if '/view/'in source else ROLES['crossbow']
-    elif '/weapons/breath/'in source:mapping=ROLES['ithaca_m_37']
     else:mapping=ROLES.get(identifier,{})
     return {name.casefold():role for name,role in mapping.items()}
 
@@ -229,9 +227,60 @@ def mounted_faces(vertices, body, group):
     return result
 
 
+def component_groups(vertices,faces):
+    """Connected surfaces, including duplicate vertices at UV seams."""
+    def key(i):return tuple(round(x,4)for x in vertices[i][1][0])
+    neighbors=defaultdict(set)
+    for i,(_,tri)in enumerate(faces):
+        for v in tri:neighbors[key(v)].add(i)
+    remaining=set(range(len(faces)))
+    while remaining:
+        stack=[remaining.pop()];component=[]
+        while stack:
+            i=stack.pop();component.append(i)
+            for v in faces[i][1]:
+                adjacent=neighbors[key(v)] & remaining
+                remaining.difference_update(adjacent);stack.extend(adjacent)
+        yield sorted(component)
+
+
+def braddock_control(assets,temporary,vertices,groups):
+    # Transfer the viewmodel's animated pcube01 island to the wield mesh
+    # by UV triangle. This preserves the other surfaces at the same height.
+    def uv(vs,face):
+        return tuple(sorted(tuple(round(x,5)for x in vs[i][1][2])for i in face))
+    dest=temporary/'braddock_view.smd'
+    reference_smd(assets,'models/weapons/submachine_mac10/view/v_submachine_mac10.mdl',dest,True)
+    bones,_,source,faces=read_smd(dest)
+    keys=[uv(source,t)for _,t in faces if dominant_bone(bones,source,t).casefold()=='pcube01']
+    wanted=set(keys);body=groups['body']
+    moving=[f for f in body if uv(vertices,f[1])in wanted]
+    if not moving or len(moving)!=len(keys)or len(list(component_groups(vertices,moving)))!=1:
+        raise ValueError('Braddock view/wield control registration is incomplete')
+    groups['slide']=moving
+    groups['body']=[f for f in body if uv(vertices,f[1])not in wanted]
+
+
+def dragon_control(vertices,groups):
+    # The patch binds most triangles to the root. Move the complete front
+    # islands together, including both halves of the original Box01 mesh.
+    faces=groups['body'];moving=set()
+    for part in component_groups(vertices,faces):
+        if min(vertices[v][1][0][0]for i in part for v in faces[i][1])>6.45:
+            moving.update(part)
+    if not moving or len(moving)==len(faces):
+        raise ValueError("Dragon's Breath has no independent front assembly")
+    groups['hinge']=[f for i,f in enumerate(faces)if i in moving]
+    groups['body']=[f for i,f in enumerate(faces)if i not in moving]
+
+
 def part_model(root,folder,role,vertices,triangles,remaps,shift,rotation,grip_kind):
     indices=sorted({i for _,t in triangles for i in t});p=np.array([vertices[i][1][0]for i in indices])
     pivot=(p.min(0)+p.max(0))*.5
+    gripPoint=[0.,0.,0.]
+    if role=='hinge':
+        pivot=np.array([9.35,.12,1.10])
+        gripPoint=[4.8,-.16,-.07]
     axis=None
     if role in('magazine','tank'):
         axis=insertion_axis(vertices,triangles);shift=(axis*np.linalg.norm(shift)).tolist()
@@ -251,13 +300,18 @@ def part_model(root,folder,role,vertices,triangles,remaps,shift,rotation,grip_ki
     header=(root/'models/weapons/vr_katana/katana.vmdl').read_text().splitlines()[0]
     # Keep the stationary parent: promoting interact to the root makes the
     # compiler extract its translation as locomotion instead of moving the part.
+    attachments=[dict(_class='Attachment',name=name,parent_bone='interact',
+                      relative_origin=gripPoint,relative_angles=[0.,0.,0.])for name in ('part_grip','hand_attachment')]
+    if role=='hinge':
+        attachments.extend(dict(_class='Attachment',name=name,parent_bone='interact',
+                                relative_origin=pos,relative_angles=[0.,0.,0.])for name,pos in
+                           [('part_socket',[-2.5,0.,1.45]),('part_axis',[-1.5,0.,1.45])])
     children=[dict(_class='BoneMarkupList',bone_cull_type='None',children=[]),
         dict(_class='RenderMeshList',children=[dict(_class='RenderMeshFile',filename=mesh.as_posix())]),
         dict(_class='MaterialGroupList',children=[dict(_class='DefaultMaterialGroup',remaps=remaps)]),
         dict(_class='AnimationList',children=[dict(_class='AnimFile',name='interact',source_filename=anim.as_posix(),
             framerate=30.,looping=False,fade_in_time=0.,fade_out_time=0.)]),
-        dict(_class='AttachmentList',children=[dict(_class='Attachment',name='part_grip',parent_bone='interact',relative_origin=[0.,0.,0.],relative_angles=[0.,0.,0.]),
-            dict(_class='Attachment',name='hand_attachment',parent_bone='interact',relative_origin=[0.,0.,0.],relative_angles=[0.,0.,0.])]),
+        dict(_class='AttachmentList',children=attachments),
         dict(_class='PhysicsShapeList',children=[dict(_class='PhysicsHullFile',name=role,parent_bone='interact',filename=mesh.as_posix(),
             surface_prop='metal',import_mode='SingleHull',maxHullVertices=32)]),
         dict(_class='GameDataList',children=[dict(_class='GenericGameData',game_class='prop_data',game_keys={'base':'Item.Small','health':-1.}),
@@ -293,7 +347,7 @@ def part_model(root,folder,role,vertices,triangles,remaps,shift,rotation,grip_ki
         model_archetype='physics_prop_model',primary_associated_entity='prop_physics',anim_graph_name='')))+'\n',encoding='utf8')
     return {'role':role,'model':path.as_posix(),'looseModel':loose.as_posix(),'pivot':pivot.tolist(),'travel':list(shift),'rotation':list(rotation),
         'tip':upper.tolist(),'base':lower.tolist(),'minimum':low.tolist(),'maximum':high.tolist(),
-        'visualOnly':role in('spoon','loaded_bolt','hammer'),'return':role not in('cylinder','magazine','tank','pin','bolt','pump','cocking'),
+        'visualOnly':role in('spoon','loaded_bolt','hammer'),'return':role not in('cylinder','magazine','tank','pin','bolt','pump','cocking','hinge'),
         'triangles':len(triangles),'handpose':pose}
 
 
@@ -356,18 +410,21 @@ def prepare(root,assets,row,geometry,remaps,temporary):
         if bone.lower()in('flash','shelleject','muzzleflash'):role='hidden'
         groups[role].append(converted)
     kind=mechanism_kind(row['id'],geometry['source']);parts=[]
+    if row['id']=='mac_10':braddock_control(assets,temporary,verts,groups)
+    if kind=='hinge':dragon_control(verts,groups)
     if kind=='crossbow':
         recover_crossbow_parts(root,assets,row,geometry,verts,rawverts,rawtri,triangles,groups,remaps,temporary)
     for role,group in groups.items():
         if role in('body','hidden'):continue
         if role == 'cylinder':
             group = mounted_faces(verts, groups['body'], group)
-        travel={'magazine':[0.,0.,-5.],'tank':[0.,0.,-6.],'slide':[-1.8,0.,0.],
+        travel={'magazine':[0.,0.,-5.],'tank':[0.,0.,-6.],'slide':[-1.8,0.,0.],'hinge':[0.,0.,0.],
             'bolt':[-3.,0.,0.],'pump':[-3.,0.,0.],'cylinder':[0.,1.8,-.3],
             'ejector':[-.7,0.,0.],'pin':[0.,-3.,0.],'spoon':[0.,0.,0.],
             'loaded_bolt':[0.,0.,0.],'hammer':[0.,0.,0.],'cocking':[-3.,0.,0.]}[role]
         rotation=[0.,0.,0.]
         if role=='cylinder':rotation=[25.,0.,0.]
+        if role=='hinge':rotation=[0.,36.,0.]
         if role=='bolt':rotation=[-60.,0.,0.]
         if role=='hammer':rotation=[0.,-25.,0.]
         if role=='pin':
@@ -389,4 +446,8 @@ def prepare(root,assets,row,geometry,remaps,temporary):
     body=folder/'body.smd';smd(root/body,verts,groups['body'])
     geometry['mechanicalSource']=source;geometry['registration']=registration
     row['mechanics']={'kind':kind,'grip':family(row),'parts':parts}
+    # The Lassiter exposes a separate animated control on its "reload"
+    # bone. The generic pistol's end pose would consume the entire drag.
+    if kind=='magazine' and (row['id']=='mac_10' or (mapping.get('reload')=='slide' and 'pump' not in mapping.values())):
+        row['mechanics']['independentHandle']=True
     return body,remaps

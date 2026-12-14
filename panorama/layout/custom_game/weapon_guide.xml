@@ -13,6 +13,9 @@
   <Label class="HoverButton" text="КНОПКА · ЗАЖМИ ХВАТ" />
   <Label class="Held" text="ЗАХВАЧЕНО" />
   <Label class="End" text="ДО УПОРА" />
+  <Label class="LetGo" text="ОТПУСТИ ХВАТ" />
+  <Label class="OpenHinge" text="ОТКРОЙ · ХВАТ" />
+  <Label class="CloseHinge" text="ЗАКРОЙ · ХВАТ" />
   <Label id="Arrow" text="↓" />
   <Panel id="Socket" />
  </ClientUIDialogPanel>

@@ -301,9 +301,9 @@ def prepare(root, assets):
             mesh,remaps=prepare_parts(root,assets,row,g,remaps,Path(tmp))
         parts=row['mechanics']['parts'];kind=row['mechanics']['kind']
         row['mechanism']='bolt'if kind=='crossbow'else('flame'if kind=='tank'else category)
-        if kind=='pump'and identifier=='crossbow_flaming':row['name']="Dragon's Breath"
+        if kind=='hinge'and identifier=='crossbow_flaming':row['name']="Dragon's Breath"
         elif kind=='crossbow'and row['damageType']==8:row['name']='Pyro Crossbow'
-        caliber='9mm'if identifier in('glock_17c','mac_10','uzi')else('50'if identifier=='deserteagle'else('223'if identifier=='steyr_aug'else('12g'if kind=='pump'or identifier=='supershotgun'else('308'if kind=='bolt'else('44'if identifier=='colt_anaconda'else('38'if identifier=='thirtyeight'else'other'))))))
+        caliber='9mm'if identifier in('glock_17c','mac_10','uzi')else('50'if identifier=='deserteagle'else('223'if identifier=='steyr_aug'else('12g'if kind in('pump','hinge')or identifier=='supershotgun'else('308'if kind=='bolt'else('44'if identifier=='colt_anaconda'else('38'if identifier=='thirtyeight'else'other'))))))
         row['mechanics']['caliberId']={'9mm':1,'50':2,'223':3,'12g':4,'308':5,'44':6,'38':7,'other':0}[caliber]
         if identifier in('remington_m_700','rem_m_700_bach','steyr_aug'):
             position={'remington_m_700':[.5,.5,4.], 'rem_m_700_bach':[1.02,.693,3.812], 'steyr_aug':[-2.96,.034,7.73]}[identifier]
@@ -321,11 +321,11 @@ def prepare(root, assets):
             g['reloadPoint']=[p+t for p,t in zip(mag_part['pivot'],port)]
             axis=np.array(mag_part['tip'])-mag_part['base'];axis=axis/max(.01,float(np.linalg.norm(axis)));g['reloadAxis']=axis.tolist()
             row['ammoModel']=mag_part['looseModel'];row['mechanics']['ammoKind']='magazine'if kind=='magazine'else'tank'
-        elif kind in('revolver','pump','bolt'):
-            is_shell=kind=='pump';caliber='shell_12g'if is_shell else('rifle_308'if kind=='bolt'else('round_44'if identifier=='colt_anaconda'else'round_38'))
+        elif kind in('revolver','pump','bolt','hinge'):
+            is_shell=kind in('pump','hinge');caliber='shell_12g'if is_shell else('rifle_308'if kind=='bolt'else('round_44'if identifier=='colt_anaconda'else'round_38'))
             length=2.75 if is_shell else(2.8 if kind=='bolt' else 1.6);radius=.39 if is_shell else(.22 if kind=='bolt' else .2)
             row['ammoModel']=cartridge(root,caliber,length,radius,is_shell);row['mechanics']['ammoKind']='round'
-            g['reloadPoint']=[4.,0.,-1.]if kind=='pump'else[3.,0.,1.5];g['reloadAxis']=[1.,0.,0.]
+            g['reloadPoint']=[4.,0.,-1.]if is_shellelse[3.,0.,1.5];g['reloadAxis']=[1.,0.,0.]
         elif kind=='crossbow':
             bolt=next((p for p in parts if p['role']=='loaded_bolt'),None)
             if not bolt:raise ValueError(identifier+': no loaded bolt exported from '+g['source'])
