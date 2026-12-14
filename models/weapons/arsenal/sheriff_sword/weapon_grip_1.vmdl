@@ -8,7 +8,7 @@
                 children = [
                     {
                         _class = "RenderMeshFile"
-                        filename = "models/weapons/arsenal/sheriff_sword/reference.smd"
+                        filename = "models/weapons/arsenal/sheriff_sword/grip_body.smd"
                         import_scale = 1.0
                     }
                 ]
@@ -827,45 +827,66 @@
     _class = "Attachment"
     name = "vr_controller_held_left"
     parent_bone = "static_prop"
-    relative_origin = [2.2776717227961134, 1.7321948764739548, -0.10437982572004849]
-    relative_angles = [0.0, 0.0, 82.0]
+    relative_origin = [-0.5316961313340413, 1.3220234047801045, -0.041751930288018824]
+    relative_angles = [0.0, 118.983443, 82.0]
 },
 {
     _class = "Attachment"
     name = "vr_controller_held_right"
     parent_bone = "static_prop"
-    relative_origin = [-2.3432802714435104, 1.732194876473955, -0.10437982572004821]
-    relative_angles = [0.0, 0.0, 82.0]
+    relative_origin = [-0.23450978902720038, 0.20801934924931154, -0.03656080302154337]
+    relative_angles = [0.0, 95.507809, 83.0]
 }
 ]},
             {
-                _class = "PhysicsShapeList"
-                children = [
-                    {
-                        _class = "PhysicsHullFile"
-                        name = "weapon_hull"
-                        parent_bone = "static_prop"
-                        surface_prop = "metal"
-                        collision_prop = "default"
-                        recenter_on_parent_bone = false
-                        offset_origin = [
-                            0.0,
-                            0.0,
-                            0.0
-                        ]
-                        offset_angles = [
-                            0.0,
-                            0.0,
-                            0.0
-                        ]
-                        filename = "models/weapons/arsenal/sheriff_sword/reference.smd"
-                        import_scale = 1.0
-                        import_mode = "SingleHull"
-                        maxHullVertices = 32
-                        qemError = 0.0
-                    }
-                ]
-            },
+    _class = "PhysicsShapeList"
+    children = [
+        {
+            _class = "PhysicsHullFile"
+            name = "hilt"
+            parent_bone = "static_prop"
+            surface_prop = "metal"
+            collision_prop = "default"
+            recenter_on_parent_bone = false
+            filename = "models/weapons/arsenal/sheriff_sword/contact_hilt.smd"
+            import_mode = "SingleHull"
+            maxHullVertices = 32
+        },
+        {
+            _class = "PhysicsHullFile"
+            name = "guard"
+            parent_bone = "static_prop"
+            surface_prop = "metal"
+            collision_prop = "default"
+            recenter_on_parent_bone = false
+            filename = "models/weapons/arsenal/sheriff_sword/contact_guard.smd"
+            import_mode = "SingleHull"
+            maxHullVertices = 32
+        },
+        {
+            _class = "PhysicsHullFile"
+            name = "blade"
+            parent_bone = "static_prop"
+            surface_prop = "metal"
+            collision_prop = "default"
+            recenter_on_parent_bone = false
+            filename = "models/weapons/arsenal/sheriff_sword/contact_blade.smd"
+            import_mode = "SingleHull"
+            maxHullVertices = 32
+        },
+        {
+            _class = "PhysicsHullFile"
+            name = "tip"
+            parent_bone = "static_prop"
+            surface_prop = "metal"
+            collision_prop = "default"
+            recenter_on_parent_bone = false
+            filename = "models/weapons/arsenal/sheriff_sword/contact_tip.smd"
+            import_mode = "SingleHull"
+            maxHullVertices = 32
+        }
+    ]
+},
             {
                 _class = "GameDataList"
                 children = [

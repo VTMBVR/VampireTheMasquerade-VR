@@ -139,7 +139,6 @@ function M.New(profile,saved)
         local automatic=p and p.allow_autofire=='1'or(not p and profile.automatic)
         local interval=p and tonumber(p.attack_rate)or profile.interval
         if not self.armedInput or not down or(not automatic and not rising)or now<self.nextShot then return false end
-        self.nextShot=now+interval
         if self.interacting or self.open==1 then return false,'open'end
         if self.needsCycle==1 then return false,'cycle'end
         if kind=='revolver'or kind=='hinge'then
@@ -161,6 +160,8 @@ function M.New(profile,saved)
                 else self.open=1 end -- empty slide lock
             else self.spent=1;self.needsCycle=1 end
         else return false,'not_firearm'end
+        -- Blocked input must not restart the visible recovery timer.
+        self.nextShot=now+interval;self.cooldown=interval
         self.shots=self.shots+1;self:Sync();return true
     end
     function s:Hint()

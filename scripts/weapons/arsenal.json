@@ -828,7 +828,8 @@
             "visualOnly": false,
             "return": false,
             "triangles": 550,
-            "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
+            "handpose": "models/props/max/handposes/handpose_grabpole.vmdl",
+            "leftModel": "models/weapons/arsenal/thirtyeight/parts/cylinder_left.vmdl"
           },
           {
             "role": "ejector",
@@ -1091,7 +1092,8 @@
             "visualOnly": false,
             "return": false,
             "triangles": 399,
-            "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
+            "handpose": "models/props/max/handposes/handpose_grabpole.vmdl",
+            "leftModel": "models/weapons/arsenal/colt_anaconda/parts/cylinder_left.vmdl"
           },
           {
             "role": "hammer",
@@ -1512,8 +1514,8 @@
       "nativeModel": "models/weapons/arsenal/deserteagle/weapon_native.vmdl",
       "nativeGripOffset": [
         0.0,
-        0.0,
-        0.0
+        -0.28,
+        -0.32
       ]
     },
     {
@@ -2795,7 +2797,7 @@
             ],
             "visualOnly": false,
             "return": false,
-            "triangles": 6,
+            "triangles": 14,
             "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
           },
           {
@@ -3293,7 +3295,8 @@
             "visualOnly": false,
             "return": false,
             "triangles": 1088,
-            "handpose": "models/props/max/handposes/handpose_grabpole.vmdl"
+            "handpose": "models/props/max/handposes/handpose_grabpole.vmdl",
+            "bindRoll": 19.2
           }
         ],
         "caliberId": 4,

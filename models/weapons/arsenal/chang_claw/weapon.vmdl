@@ -422,15 +422,15 @@
     _class = "Attachment"
     name = "vr_controller_held_left"
     parent_bone = "static_prop"
-    relative_origin = [0.0, 0.0, -1.9249999999999967]
-    relative_angles = [0.0, 0.0, 0.0]
+    relative_origin = [0.0, 0.0, -1.7749999999999972]
+    relative_angles = [0.0, -92.24537, 0.0]
 },
 {
     _class = "Attachment"
     name = "vr_controller_held_right"
     parent_bone = "static_prop"
-    relative_origin = [0.0, 0.0, -1.7499999999999973]
-    relative_angles = [0.0, 0.0, 0.0]
+    relative_origin = [0.0, 0.0, -1.6249999999999978]
+    relative_angles = [0.0, -87.78356, 0.0]
 }
 ]},
             {

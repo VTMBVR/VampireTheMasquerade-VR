@@ -6,15 +6,36 @@ local motion=require('weapon_part_motion')
 local function valid(e)return e and not e:IsNull()end
 local function vec(p)return Vector(p[1],p[2],p[3])end
 local function modelSpace(p)return Vector(-p[2],p[1],p[3])end -- SMD importer rotates Z by90
+-- Contact points in the imported model's coordinate frame. The same
+-- points drive prompts, held item tests and the short seating animation.
+local portPositions={
+    ithaca_m_37={8.5,-.20,1.85},
+    remington_m_700={7.35,.49,1.91},
+    rem_m_700_bach={7.10,.61,1.84}
+}
 local function tracked(role)
-    return role=='slide'or role=='cylinder'or role=='pump'or role=='hinge'
+    return role=='slide'or role=='cylinder'or role=='pump'or role=='hinge'or role=='bolt'or role=='cocking'or role=='pin'
 end
 local function fire(e,input,value)
     if valid(e)then DoEntFireByInstanceHandle(e,input,tostring(value or ''),0,nil,nil)end
 end
 function M.New(host,profile,state,callbacks)
     local self={parts={},host=host,profile=profile,state=state,dead=false,pickupBlocked=false,previousUse={},pressUntil={}}
-    local definitions={};for i,p in ipairs(profile.mechanics.parts)do definitions[p.role]=p;p.index=i end
+    local definitions={}
+    local rounds={}
+    local waitRelease={}
+    local lastInsert=-1
+    for i,original in ipairs(profile.mechanics.parts)do
+        local p={}
+        for k,v in pairs(original)do p[k]=v end
+        p.index=i
+        if p.leftModel and Convars:GetBool('hlvr_left_hand_primary')then
+            p.model=p.leftModel
+            p.travel={p.travel[1],-p.travel[2],p.travel[3]}
+            p.rotation={-p.rotation[1],p.rotation[2],-p.rotation[3]}
+        end
+        definitions[p.role]=p
+    end
     local prefix=host:GetName()..'_mechanic_'
     local function visible(p)
         if p.role=='magazine'or p.role=='tank'then return state.attached==1 end
@@ -49,6 +70,7 @@ function M.New(host,profile,state,callbacks)
             -- A completed pump stroke returns on release. A short drag
             -- returns to its last confirmed end without advancing the state.
             local spring=p.definition['return']or(role=='pump'and p.fullReached and p.pulled)
+            if role=='bolt'and p.fullReached and state.chamber>0 then spring=true end
             local target=not spring and p.fullReached and 1 or 0
             p.requested=target;p.pulled=nil
             fire(p.entity,'SetCompletionValue',target)
@@ -80,7 +102,7 @@ function M.New(host,profile,state,callbacks)
         hands.SetPhysicsMass(e,.025)
         e:Attribute_SetIntValue('weapon_part_owner',host:GetEntityIndex())
         local p={entity=e,definition=def,last=0,active=false,programmaticUntil=Time()+.15};self.parts[def.role]=p
-        p.playerCollision=hands.IgnorePlayerCollision(e)
+        p.playerCollision=hands.IgnorePlayerCollision(e,host:Attribute_GetIntValue('weapon_native_owner',0)>0)
         -- A magazine/slide lives inside the receiver hull. Its kinematic hull
         -- must not push the carried weapon (or another attached part) away.
         p.collisionPair=SpawnEntityFromTableSynchronous('logic_collision_pair',{
@@ -101,7 +123,8 @@ function M.New(host,profile,state,callbacks)
     end
     function self:Build()
         if self.dead then return end
-        for _,def in ipairs(profile.mechanics.parts)do
+        for _,src in ipairs(profile.mechanics.parts)do
+            local def=definitions[src.role]
             local p=self.parts[def.role]
             if visible(def)then
                 if not p or not valid(p.entity)then p=spawn(def)end
@@ -128,6 +151,10 @@ function M.New(host,profile,state,callbacks)
             end
         end
         if self.parts.cocking then self:Animate('cocking',0,.02)end
+        if state.kind=='magazine'and self.parts.pump then
+            self:Animate('pump',.22,.05)
+            host:SetContextThink('FrontReturn',function()self:Animate('pump',0,.03)end,.055)
+        end
         if self.parts.hammer then
             self:Animate('hammer',1,.08)
             host:SetContextThink('HammerReturn',function()self:Animate('hammer',0,.02)end,.06)
@@ -140,7 +167,7 @@ function M.New(host,profile,state,callbacks)
         -- Pick the nearest authored handle and match its animation to the hand.
         -- A timer never substitutes for movement of the controller.
         local holding=hands.HandFor(host)
-        local hover=nil;local hoverHand=nil;local distance=1.4
+        local hover=nil;local hoverHand=nil;local distance=2.05
         for id=0,1 do
             local hand=hands.Hand(id)
             if valid(holding)and valid(hand)and hand~=holding and not hands.Held(id)then
@@ -161,7 +188,16 @@ function M.New(host,profile,state,callbacks)
                         -- The open cylinder overlaps the little button in
                         -- projection. A press on the indicated button wins
                         -- only within the original contact radius.
-                        if p.definition.role=='ejector'and state.spent>0 and d<1.4 then d=d-1.4 end
+                        local role=p.definition.role
+                        if role=='ejector'and state.spent>0 and d<1.4 then d=d-1.4 end
+                        if role=='slide'and state.chamber==0 and d<2.05 then d=d-.45 end
+                        if role=='magazine'and d>1.4 then d=math.huge end
+                        if role=='bolt'or role=='cocking'then d=d-.40 end
+                        if role=='pin'then d=d-.7 end
+                        -- The forward animated group on the XV is for
+                        -- support. Exposing both overlapping controls can
+                        -- invoke its single game action twice.
+                        if role=='pump'and state.kind=='magazine'then d=math.huge end
                         if d<distance then distance=d;hover=p;hoverHand=hand end
                     end
                 end
@@ -171,13 +207,20 @@ function M.New(host,profile,state,callbacks)
         for _,p in pairs(self.parts)do
             if p.drag then
                 local hand=p.drag.hand
-                if not valid(holding)or not valid(hand)or not(hands.Button(hand,3)or hands.Button(hand,4))then
+                if not valid(holding)or not valid(hand)or hands.Held(p.drag.handId)or not(hands.Button(hand,3)or hands.Button(hand,4))then
                     p.drag=nil;stop(p.definition.role)
                 elseif valid(p.entity)then
                     dragging=true
                     local value,error=motion.Update(host,p.drag)
                     local role=p.definition.role
-                    if error>10 then p.drag=nil;stop(role)
+                    if role=='pin'then
+                        -- The small VR ring can be pulled off its animation
+                        -- axis. Require actual tracked displacement.
+                        value=math.min(1,(hands.GripOrigin(hand)-host:GetAbsOrigin()-p.drag.startOffset):Length()/2.4)
+                    end
+                    if error>10 then
+                        self.pressUntil[p.drag.handId]=nil
+                        p.drag=nil;stop(role)
                     else
                         -- Snap only the ends of the gesture on the short
                         -- controls. Keep the middle continuous and reversible.
@@ -206,16 +249,77 @@ function M.New(host,profile,state,callbacks)
             local hand=hands.Hand(id);local down=valid(hand)and(hands.Button(hand,3)or hands.Button(hand,4))
             -- Physics hands can separate on contact, then settle several frames
             -- after the press. Only a fresh squeeze can start one interaction.
-            if not down or not valid(holding)or hand==holding or hands.Held(id)then
+            if not down then waitRelease[id]=nil end
+            if waitRelease[id]or not down or not valid(holding)or hand==holding or hands.Held(id)then
                 self.pressUntil[id]=nil
-            elseif not self.previousUse[id]then self.pressUntil[id]=Time()+.18 end
-            if hover and not self.active and hoverHand==hand and self.pressUntil[id]and Time()<=self.pressUntil[id]and not hover.active then
+            elseif not self.previousUse[id]or (not self.active and hover and hoverHand==hand and self.previousHover~=hover)then
+                self.pressUntil[id]=Time()+.42
+            end
+            if hover and not self.active and hoverHand==hand and self.pressUntil[id]and not hover.active and
+                (Time()<=self.pressUntil[id]or hands.GripPressed(hand))then
                 self.pressUntil[id]=nil
-                hover.drag=motion.Begin(host,hand,hover.definition,hover.entity:GetCycle())
+                local start=hover.entity:GetCycle()
+                if hover.definition.role=='bolt'then start=state.open
+                elseif hover.definition.role=='cocking'then start=state.cocked end
+                hover.drag=motion.Begin(host,hand,hover.definition,start)
+                hover.drag.handId=id
+                hover.drag.startOffset=hands.GripOrigin(hand)-host:GetAbsOrigin()
                 hover.requested=nil;hover.pulled=nil;hover.programmaticUntil=0
                 begin(hover.definition.role)
             end
             self.previousUse[id]=down
+        end
+        self.previousHover=hover
+    end
+    function self:PortOffset()
+        return portPositions[profile.id]and modelSpace(portPositions[profile.id])or nil
+    end
+    function self:Inserted()
+        -- Consuming a carried item also empties the hand this frame. Wait
+        -- for release before that same squeeze can start a second action.
+        local _,id=hands.HandFor(host)
+        if id~=nil then waitRelease[1-id]=true;self.pressUntil[1-id]=nil end
+        lastInsert=Time()
+        self:Build()
+    end
+    function self:Contents()
+        local count=0
+        local offset=self:PortOffset()
+        local hinge=self.parts.hinge
+        local model=profile.mechanics.looseRoundModel or profile.ammoModel
+        local elapsed=Time()-lastInsert
+        if valid(hands.HandFor(host))and model then
+            if state.kind=='hinge'and state.open==1 then count=state.rounds
+            elseif offset and state.ammo>0 and (state.open==1 or elapsed<.42)then count=1
+            elseif profile.id=='supershotgun'and state.ammo>0 and
+                (elapsed<.4 or state.open==1)then count=1;offset=modelSpace({7.6,.25,1.9})end
+        end
+        for i=#rounds,count+1,-1 do
+            if valid(rounds[i])then UTIL_Remove(rounds[i])end
+            rounds[i]=nil
+        end
+        if count<1 then return end
+        local origin,axis,lateral=self:Socket()
+        if offset then
+            origin=host:GetAbsOrigin()+RotatePosition(Vector(0,0,0),host:GetAngles(),offset)
+            axis=host:GetAttachmentForward(host:ScriptLookupAttachment('muzzle'))
+        end
+        local angle=RotateOrientation(VectorToAngles(axis),QAngle(90,0,0))
+        for i=1,count do
+            local pos=origin
+            if hinge then
+                pos=pos+lateral*(i==1 and -.595 or .595)+axis*1.03
+            end
+            if i==count and elapsed<.21 then pos=pos-axis*(1-elapsed/.21)*.66 end
+            if not valid(rounds[i])then
+                local e=SpawnEntityFromTableSynchronous('prop_dynamic_override',{
+                    model=model,solid=0,origin=pos,disableshadows=true,
+                    targetname=prefix..'loaded_'..i})
+                if not valid(e)then return end
+                e:SetParent(host,'');rounds[i]=e
+                if hinge then e:SetAbsScale(.89)end
+            end
+            rounds[i]:SetAbsOrigin(pos);rounds[i]:SetAbsAngles(angle.x,angle.y,angle.z)
         end
     end
     function self:Tick()
@@ -234,14 +338,26 @@ function M.New(host,profile,state,callbacks)
             end
         end
         state.interacting=moving
+        self:Contents()
     end
     function self:Socket()
+        local offset=self:PortOffset()
+        if offset then
+            local p=host:GetAbsOrigin()+RotatePosition(Vector(0,0,0),host:GetAngles(),offset)
+            return p,host:GetAttachmentForward(host:ScriptLookupAttachment('muzzle'))
+        end
         local hinge=self.parts.hinge
         if hinge and valid(hinge.entity)then
             local e=hinge.entity
             local a=e:GetAttachmentOrigin(e:ScriptLookupAttachment('part_socket'))
             local b=e:GetAttachmentOrigin(e:ScriptLookupAttachment('part_axis'))
-            return a,(b-a):Normalized()
+            local forward=(b-a):Normalized()
+            -- This vector is invariant during the authored animation.
+            -- In the level frame the two circles are 1.19 units apart.
+            local roll=math.rad(hinge.definition.bindRoll or 0)
+            local side=host:GetForwardVector()*(-math.cos(roll))-host:GetUpVector()*math.sin(roll)
+            local top=forward:Cross(side):Normalized()
+            return a+side*.245+top*.015,(forward-top*.13):Normalized(),side
         end
         -- Open cylinders have a moving loading face; other ports are authored
         -- on the receiver and do not drift when a magazine is detached.
@@ -302,6 +418,8 @@ function M.New(host,profile,state,callbacks)
     end
     function self:Cleanup()
         self.dead=true
+        for _,e in ipairs(rounds)do if valid(e)then UTIL_Remove(e)end end
+        rounds={}
         if self.pickupBlocked then fire(host,'EnablePickup');self.pickupBlocked=false end
         for _,p in pairs(self.parts)do
             if p.playerCollision then p.playerCollision:Cleanup()end

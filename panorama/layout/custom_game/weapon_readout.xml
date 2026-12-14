@@ -1,0 +1,7 @@
+<root>
+    <styles><include src="s2r://panorama/styles/custom_game/weapon_readout.vcss_c" /></styles>
+    <scripts><include src="s2r://panorama/scripts/custom_game/weapon_names.vjs_c" /><include src="s2r://panorama/scripts/custom_game/weapon_readout.vjs_c" /></scripts>
+    <ClientUIDialogPanel hittest="false" hittestchildren="false">
+        <Label id="Value" />
+    </ClientUIDialogPanel>
+</root>

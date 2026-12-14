@@ -41,11 +41,17 @@ function M.Start()
         if not valid(e)then
             local distance=24
             for _,candidate in ipairs(Entities:FindAllByClassname(d.item))do
+                local parent=candidate:GetMoveParent()
+                local hidden=valid(parent)and parent:GetClassname()=='hlvr_weapon_generic_pistol'
                 local d=(candidate:GetAbsOrigin()-hand:GetAbsOrigin()):Length()
-                if d<distance then distance=d;e=candidate end
+                if not hidden and d<distance then distance=d;e=candidate end
             end
         end
-        if valid(e)and d.item=='item_hlvr_clip_generic_pistol'then require('arsenal_backpack').Picked(e)end
+        if valid(e)and d.item=='item_hlvr_clip_generic_pistol'then
+            local carrier=e:GetMoveParent()
+            if valid(carrier)and carrier:GetClassname()=='hlvr_weapon_generic_pistol'then return end
+            require('arsenal_backpack').Picked(e)
+        end
         held[id]=e
         if valid(e)then pickupUsed[id]=true;pickupPending[id]=nil end
         for other=0,1 do if other~=id and held[other]==e then held[other]=nil end end
@@ -55,7 +61,9 @@ function M.Start()
     end,nil)
     ListenToGameEvent('item_released',function(d)
         if d.vr_tip_attachment then
-            local id=handId(d.vr_tip_attachment);local e=held[id];held[id]=nil
+            local id=handId(d.vr_tip_attachment);local e=held[id]
+            if valid(e)and d.item=='item_hlvr_clip_generic_pistol'and e:GetName():find('^arsenal_transfer_')then return end
+            held[id]=nil
             if valid(e)and e:GetClassname()=='item_hlvr_clip_generic_pistol'then require('arsenal_backpack').Released(e)end
             if valid(e)then e:Attribute_SetIntValue('weapon_ammo_held',0)end
             if valid(e)and not M.HandFor(e)then
@@ -68,8 +76,19 @@ function M.Start()
         end
     end,nil)
 end
-function M.Held(id)return require('arsenal_native').Held(id)or(valid(held[id])and held[id]or nil)end
+function M.Held(id)
+    local native=require('arena_carry').Held(id)or require('arsenal_native').Held(id)
+    if native then return native end
+    local e=held[id]
+    if valid(e)then
+        local p=e:GetMoveParent()
+        if not valid(p)or p:GetClassname()~='hlvr_weapon_generic_pistol'then return e end
+    end
+    held[id]=nil
+end
 function M.HandFor(entity)
+    local carry,side=require('arena_carry').HandFor(entity)
+    if carry then return carry,side end
     local hand,id=require('arsenal_native').HandFor(entity)
     if valid(hand)then return hand,id end
     for id=0,1 do if held[id]==entity then return M.Hand(id),id end end
@@ -105,7 +124,7 @@ function M.GripPressed(hand)
 end
 function M.Grab(entity,hand)
     if not valid(entity)or not valid(hand)then return false end
-    if require('arsenal_native').Grab(entity,hand)then return true end
+    if require('arena_carry').Take(entity,hand)or require('arsenal_native').Grab(entity,hand)then return true end
     if M.HandFor(entity)==hand then return true end
     local player=Entities:GetLocalPlayer();if not valid(player)then return false end
     DoEntFireByInstanceHandle(entity,'Use',tostring(hand:GetHandID()),0,player,player)
@@ -128,14 +147,39 @@ local function setBlocked(nextBlocked)
     end
     blocked=nextBlocked
 end
-local function nearestItem(palm,claimed,skip)
+-- Resolve intent while the hand is still empty. Once Alyx attaches a
+-- different prop the local fallback must not steal the occupied hand.
+function M.BenchTarget(hand,weapon)
+    if not valid(hand)or not valid(weapon)or weapon:GetClassname()~='prop_physics'or
+        weapon:Attribute_GetIntValue('weapon_held',0)~=0 or M.HandFor(weapon)then return false end
+    local i=weapon:ScriptLookupAttachment('hand_attachment')
+    local grip=i and i>0 and weapon:GetAttachmentOrigin(i)or weapon:GetAbsOrigin()
+    if (grip-M.GripOrigin(hand)):Length()<6.5 then return true end
+    local k=hand:ScriptLookupAttachment('vr_hand_origin')
+    if not k or k<=0 then return false end
+    local o=hand:GetAttachmentOrigin(k)
+    local f=hand:GetAttachmentForward(k)
+    -- On a long prop the model origin is nowhere near its visual
+    -- centre. Test the visible object as well as its handle.
+    local cast={startpos=o+f*2,endpos=o+f*100,mask=33636363,ignore=hand}
+    TraceLine(cast)
+    if not cast.startsolid and cast.hit and cast.enthit==weapon then return true end
+    local d=grip-o;local along=d:Dot(f)
+    if along<4 or along>86 or (d-f*along):Length()>4 then return false end
+    local t={startpos=o+f*2,endpos=grip,mask=33636363,ignore=hand}
+    TraceLine(t)
+    return not t.startsolid and (not t.hit or t.enthit==weapon or
+        (t.enthit and t.enthit:GetOwner()==weapon)or (t.pos-grip):Length()<1)
+end
+local function nearestItem(palm,claimed,skip,weapon,focused)
     local nearest,reach=nil,2.65
     local rounds={}
     local items=Entities:FindAllByClassnameWithin('prop_physics',palm,10)
     for _,e in ipairs(Entities:FindAllByClassnameWithin('item_hlvr_clip_generic_pistol',palm,10))do items[#items+1]=e end
+    local taking=focused==true
     for _,item in ipairs(items)do
         local kind=item:Attribute_GetIntValue('weapon_ammo_kind',0)
-        if item~=claimed and (kind==1 or kind==2)and item:Attribute_GetIntValue('weapon_ammo_held',0)==0 and
+        if item~=claimed and kind>0 and item:Attribute_GetIntValue('weapon_ammo_held',0)==0 and
             item:Attribute_GetIntValue('weapon_ammo_insert_ready',0)==1 and
             not valid(item:GetMoveParent())and not M.HandFor(item)then
             local a=item:ScriptLookupAttachment('ammo_base')
@@ -148,7 +192,8 @@ local function nearestItem(palm,claimed,skip)
                 point=base+axis*math.max(0,math.min(1,along))
             end
             local d=(point-palm):Length()
-            if kind==2 then rounds[item]=d
+            if taking then skip[item]=true
+            elseif kind==2 then rounds[item]=d
             elseif d<reach then nearest=item;reach=d end
         end
     end
@@ -174,7 +219,21 @@ function M.PickupMagazines(weapon)
     for id=0,1 do
         local hand=M.Hand(id)
         local available=not busy and valid(hand)and not M.Held(id)
-        local nearest=available and nearestItem(M.GripOrigin(hand),claimed,skip)
+        local focus=available and M.BenchTarget(hand,weapon)
+        if focus then
+            local base=weapon:GetAbsOrigin()
+            for _,e in ipairs(Entities:FindAllByClassnameWithin('item_hlvr_clip_generic_pistol',base,32))do
+                if e:Attribute_GetIntValue('weapon_ammo_type',0)>0 and e:Attribute_GetIntValue('weapon_ammo_held',0)==0
+                    and not valid(e:GetMoveParent())then skip[e]=true end
+            end
+            for _,e in ipairs(Entities:FindAllByClassnameWithin('prop_physics',base,40))do
+                if e~=weapon and not M.HandFor(e)and not valid(e:GetMoveParent())and
+                   (e:GetModelName():find('bottle',1,true)or e:Attribute_GetIntValue('weapon_ammo_kind',0)>0)then
+                    skip[e]=true
+                end
+            end
+        end
+        local nearest=available and nearestItem(M.GripOrigin(hand),claimed,skip,weapon,focus)
         if not valid(hand)or not(M.Button(hand,3)or M.Button(hand,4))then
             pickupUsed[id]=nil;pickupPending[id]=nil
         elseif not available then pickupUsed[id]=true;pickupPending[id]=nil
@@ -192,6 +251,7 @@ function M.PickupMagazines(weapon)
             end
         end
     end
+    if claimed then skip[claimed]=nil end
     setBlocked(skip)
 end
 function M.ConsumeAmmo(entity)
@@ -251,10 +311,10 @@ function M.IgnorePlayerCollision(entity,handsOnly)
                     pair=Entities:FindByName(nil,name)or SpawnEntityFromTableSynchronous('logic_collision_pair',{
                         targetname=name,attach1=entity:GetName(),startdisabled=false,include_hierarchy=false})
                     pairsByTarget[index]=pair
+                    -- One binding per target. Replaying an input against
+                    -- every child on every refresh can flood the I/O queue.
+                    if valid(pair)then DoEntFireByInstanceHandle(pair,'DisableCollisionsWith','!activator',0,target,target)end
                 end
-                -- !activator binds this exact entity, including unnamed hands
-                -- and duplicate native names such as bubble_highlight.
-                if valid(pair)then DoEntFireByInstanceHandle(pair,'DisableCollisionsWith','!activator',0,target,target)end
             end
         end
         if handsOnly then

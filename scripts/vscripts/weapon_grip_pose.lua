@@ -2,6 +2,14 @@
 -- fitted held pose, without changing controller tracking or physics bone data.
 local M={}
 local states={}
+-- Sampled from the two calibrated idle curves. This places the index
+-- fingertip about 0.6 units from the thumb without closing the whole fist.
+local pinch={sequence='idle',curls={thumb=.60,index=.50,middle=.48,ring=.58,pinky=.65}}
+local magazineGrip={sequence='cylinder_idle',curls={thumb=.72,index=.60,middle=.69,ring=.71,pinky=.69}}
+function M.Pinch(id)
+    local state=states[id]
+    return state and state.fit==pinch and state.proxy or nil
+end
 local data=require('weapon_grip_data')
 local function valid(e)return e and not e:IsNull()end
 local function glove(hand)
@@ -38,7 +46,9 @@ function M.Tick()
         local model=valid(held)and held:GetModelName():gsub('_c$','')
         local record=model and data.models[model]
         local side=id==0 and'left'or'right'
-        local fit=record and record[side]
+        local kind=valid(held)and held:Attribute_GetIntValue('weapon_ammo_held',0)==1 and
+            held:Attribute_GetIntValue('weapon_ammo_kind',0)
+        local fit=kind==2 and pinch or (record and record[side])or(kind==1 and magazineGrip)
         local state=states[id]
         if not valid(hand)or not valid(held)or not fit then remove(id)
         else
@@ -68,7 +78,7 @@ function M.Tick()
                 local socket='vr_controller_held_'..side
                 local index=held:ScriptLookupAttachment(socket)
                 local parent=held
-                if not index or index<=0 then parent=hand;socket='vr_controller_hold'end
+                if fit==pinch or not index or index<=0 then parent=hand;socket='vr_controller_hold'end
                 local rotation=QAngle(0,0,0)
                 -- The stock left rendered palm is yawed 180 degrees relative
                 -- to its physics-hand hold frame. Preserve that native rig
@@ -79,7 +89,15 @@ function M.Tick()
                 local p,a=frame.position,frame.angles
                 local angles=RotateOrientation(rotation,QAngle(a[1],a[2],a[3]))
                 state.proxy:SetParent(parent,socket)
-                state.proxy:SetLocalOrigin(RotatePosition(Vector(0,0,0),rotation,Vector(p[1],p[2],p[3])))
+                local coord=RotatePosition(Vector(0,0,0),rotation,Vector(p[1],p[2],p[3]))
+                if held:Attribute_GetIntValue('weapon_support_side',0)==id+1 then
+                    local a=held:GetAttachmentAngles(index)
+                    local frame=QAngle(a.x,a.y,a.z)
+                    local z=held:GetUpVector()
+                    local function projected(axis)return z:Dot(RotatePosition(Vector(0,0,0),frame,axis))end
+                    coord=coord-Vector(projected(Vector(1,0,0)),projected(Vector(0,1,0)),projected(Vector(0,0,1)))*7.5
+                end
+                state.proxy:SetLocalOrigin(coord)
                 state.proxy:SetLocalAngles(angles.x,angles.y,angles.z)
                 state.bound=true
             end
