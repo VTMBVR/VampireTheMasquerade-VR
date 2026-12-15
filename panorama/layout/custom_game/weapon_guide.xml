@@ -1,0 +1,27 @@
+<root>
+ <styles><include src="file://{resources}/styles/custom_game/weapon_guide.css" /></styles>
+ <ClientUIDialogPanel class="WeaponGuide">
+  <Label class="Mismatch" text="ДРУГОЙ ТИП · СМЕНИ ПРЕДМЕТ" />
+  <Label class="FreeHand" text="ОСВОБОДИ ВТОРУЮ РУКУ" />
+  <Label class="Full" text="СЛОТ ЗАПОЛНЕН" />
+  <Label class="Magazine" text="МАГАЗИН СЮДА" />
+  <Label class="Tank" text="БАЛЛОН СЮДА" />
+  <Label class="Round" text="ПАТРОН СЮДА" />
+  <Label class="Bolt" text="БОЛТ НА НАПРАВЛЯЮЩУЮ" />
+  <Label class="String" text="НАТЯНИ ТЕТИВУ" />
+  <Label class="Cycle" text="ХВАТ · ПОТЯНИ НАЗАД" />
+  <Label class="Cylinder" text="НАЖМИ RELOAD" />
+  <Label class="Extract" text="RELOAD · ИЗВЛЕЧЬ" />
+  <Label class="HoverCylinder" text="ЗАКРЫТЬ · RELOAD" />
+  <Label class="HoverButton" text="ХВАТ · НАДАВИ НА МЕТКУ" />
+  <Label class="Held" text="ТЯНИ ЗА МЕТКУ" />
+  <Label class="End" text="ДО УПОРА" />
+  <Label class="LetGo" text="ОТПУСТИ ХВАТ" />
+  <Label class="OpenHinge" text="ОТКРОЙ · ХВАТ" />
+  <Label class="CloseHinge" text="ЗАКРОЙ · ХВАТ" />
+  <Label class="Wait" text="ГОТОВНОСТЬ" />
+  <Panel id="Track"><Panel id="Recovery" /></Panel>
+  <Label id="Arrow" text="↓" />
+  <Panel id="Socket" />
+ </ClientUIDialogPanel>
+</root>

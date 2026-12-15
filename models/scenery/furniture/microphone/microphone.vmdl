@@ -79,7 +79,7 @@
 				[
 					{
 						_class = "RenderMeshFile"
-						filename = "models/scenery/furniture/microphone/microphone.smd"
+						filename="models/scenery/furniture/microphone/asylum_reference.smd"
 						import_scale = 1.0
 						import_filter = 
 						{

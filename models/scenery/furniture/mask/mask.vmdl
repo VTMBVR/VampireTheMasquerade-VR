@@ -56,7 +56,7 @@
 				[
 					{
 						_class = "RenderMeshFile"
-						filename = "models/scenery/furniture/mask/Mask_REF.smd"
+						filename="models/scenery/furniture/mask/asylum_reference.smd"
 						import_scale = 1.0
 						import_filter = 
 						{

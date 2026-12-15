@@ -1,0 +1,18 @@
+ClientUIDialogPanel { width: 1024px; height: 1024px; background-color: #101116f4; border: 3px solid #b89b61; }
+Label { color: #e8dfca; font-family: Arial; white-space: normal; }
+.Kicker { position: 42px 27px 0px; font-size: 24px; color: #b99e6c; letter-spacing: 3px; }
+.Title { position: 42px 67px 0px; width: 940px; font-size: 42px; font-weight: bold; }
+.Status { position: 42px 130px 0px; width: 567px; font-size: 30px; color: #efca79; }
+.Ammo { position: 605px 133px 0px; width: 374px; text-align: right; font-size: 26px; }
+.Instructions { position: 42px 189px 0px; width: 940px; height: 260px; font-size: 28px; line-height: 35px; }
+.Checklist { position: 42px 458px 0px; width: 690px; height: 62px; font-size: 26px; color: #b8d7aa; }
+.Progress { position: 729px 458px 0px; width: 250px; text-align: right; font-size: 26px; }
+.Divider { position: 42px 522px 0px; width: 937px; height: 2px; background-color: #967849; }
+.InventoryTitle { position: 42px 551px 0px; color: #f5c672; font-weight: bold; font-size: 35px; }
+.Page { position: 406px 556px 0px; width: 573px; text-align: right; color: #a7e3cb; font-size: 29px; }
+.Topic { margin-left: 42px; width: 197px; color: #e5bb77; font-weight: bold; font-size: 27px; }
+.Detail { margin-left: 245px; width: 750px; height: 88px; font-size: 28px; line-height: 35px; }
+.Wheel { margin-top: 623px; }
+.Pages { margin-top: 720px; }
+.Bag { margin-top: 817px; }
+.Hip { margin-top: 914px; }

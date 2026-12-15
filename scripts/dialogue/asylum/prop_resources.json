@@ -1,0 +1,17 @@
+[
+  "models/scenery/furniture/bartable/bartable.vmdl",
+  "models/scenery/furniture/bookend/bookend.vmdl",
+  "models/scenery/furniture/chair_executive/chair_executive.vmdl",
+  "models/scenery/furniture/chair_newage/chair.vmdl",
+  "models/scenery/furniture/coffeetable1/chanttbl.vmdl",
+  "models/scenery/furniture/divider/divider.vmdl",
+  "models/scenery/furniture/mask/mask.vmdl",
+  "models/scenery/furniture/microphone/microphone.vmdl",
+  "models/scenery/furniture/mirrormetal/mirrormetal.vmdl",
+  "models/scenery/furniture/paintings/jeanettethereseroom/painting05.vmdl",
+  "models/scenery/furniture/papasan/papasan.vmdl",
+  "models/scenery/structural/doorknoba/drknobantique.vmdl",
+  "models/scenery/structural/doorknoba/drknobantiquel.vmdl",
+  "models/scenery/structural/vesuvius/bar.vmdl",
+  "models/scenery/theater/stage_light.vmdl"
+]

@@ -4,7 +4,726 @@
 	{
 		_class = "RootNode"
 		children = 
-		[
+		[{
+    _class = "PhysicsShapeList"
+    children = [
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_spine"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                10.1606815,
+                -0.706118,
+                0.016566500000000595
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                23.096991,
+                12.045446,
+                18.271499
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_spine1"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                6.5342265,
+                0.2932450000000002,
+                0.06067900000000037
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                21.308973,
+                11.831048,
+                18.50251
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_spine2"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                2.7244469999999996,
+                0.42826299999999984,
+                0.29348050000000026
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                17.034654,
+                11.347985999999999,
+                20.804507
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_neck"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                1.947765,
+                -0.32217950000000006,
+                -8.800000000008801e-05
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                3.89553,
+                6.304088999999999,
+                7.4244
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_head"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                3.3321805,
+                -0.4975919999999996,
+                0.00024900000000016576
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                9.568135,
+                10.881322,
+                8.2425
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_l_upperarm"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                5.4198395,
+                -0.7734705000000002,
+                -0.7493970000000001
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                11.729305,
+                7.874715,
+                7.1136680000000005
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_l_forearm"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                8.602996,
+                -0.3994525,
+                -0.3431740000000001
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                19.224256,
+                6.388289,
+                5.450305999999999
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_l_hand"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                4.427051,
+                0.5400155000000001,
+                -0.706974
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                8.854102,
+                4.813951,
+                5.958208000000001
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_r_upperarm"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                5.4064345000000005,
+                -0.7751774999999999,
+                1.0828394999999997
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                11.756275,
+                7.871473,
+                7.742039
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_r_forearm"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                8.5534315,
+                -0.39264450000000006,
+                0.3432255000000002
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                19.124869,
+                6.374611,
+                5.4503129999999995
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_r_hand"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                4.366447999999999,
+                0.5401775,
+                0.2264139999999999
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                8.752224,
+                4.813947,
+                6.917301999999999
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_l_thigh"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                7.7941755,
+                0.04150850000000039,
+                0.5551044999999997
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                20.071755,
+                11.596419000000001,
+                9.404997
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_l_calf"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                10.111576,
+                2.5304044999999995,
+                -0.10519199999999995
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                22.823562000000003,
+                13.948763,
+                7.244502000000001
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_l_foot"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                -1.6422275000000002,
+                2.4019215,
+                -0.3287405000000001
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                10.451986999999999,
+                13.587198999999998,
+                6.7974049999999995
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_r_thigh"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                7.794182,
+                0.10633349999999986,
+                -0.5551615000000001
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                20.071738,
+                11.726077,
+                9.405003
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_r_calf"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                10.111601,
+                2.5303945,
+                0.10509199999999996
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                22.823549999999997,
+                13.948767,
+                7.244598
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_r_foot"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                -1.6422235,
+                2.401913,
+                0.32864349999999987
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                10.451979,
+                13.5872,
+                6.797495
+            ]
+        },
+        {
+            _class = "PhysicsShapeBox"
+            parent_bone = "bip01_pelvis"
+            surface_prop = "flesh"
+            collision_prop = "default"
+            origin = [
+                -1.1092454999999992,
+                0.33864800000000006,
+                1.4999999999876223e-05
+            ]
+            angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            dimensions = [
+                19.945892999999998,
+                12.100524,
+                15.2971
+            ]
+        }
+    ]
+},
+
+{
+    _class = "HitboxSetList"
+    children = [
+        {
+            _class = "HitboxSet"
+            name = "default"
+            children = [
+                {
+                    _class = "Hitbox"
+                    name = "bip01_spine"
+                    parent_bone = "bip01_spine"
+                    hitbox_mins = [
+                        -1.387814,
+                        -6.728841,
+                        -9.119183
+                    ]
+                    hitbox_maxs = [
+                        21.709177,
+                        5.316605,
+                        9.152316
+                    ]
+                    group_id = 3
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_spine1"
+                    parent_bone = "bip01_spine1"
+                    hitbox_mins = [
+                        -4.12026,
+                        -5.622279,
+                        -9.190576
+                    ]
+                    hitbox_maxs = [
+                        17.188713,
+                        6.208769,
+                        9.311934
+                    ]
+                    group_id = 2
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_spine2"
+                    parent_bone = "bip01_spine2"
+                    hitbox_mins = [
+                        -5.79288,
+                        -5.24573,
+                        -10.108773
+                    ]
+                    hitbox_maxs = [
+                        11.241774,
+                        6.102256,
+                        10.695734
+                    ]
+                    group_id = 2
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_neck"
+                    parent_bone = "bip01_neck"
+                    hitbox_mins = [
+                        0.0,
+                        -3.474224,
+                        -3.712288
+                    ]
+                    hitbox_maxs = [
+                        3.89553,
+                        2.829865,
+                        3.712112
+                    ]
+                    group_id = 1
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_head"
+                    parent_bone = "bip01_head"
+                    hitbox_mins = [
+                        -1.451887,
+                        -5.938253,
+                        -4.121001
+                    ]
+                    hitbox_maxs = [
+                        8.116248,
+                        4.943069,
+                        4.121499
+                    ]
+                    group_id = 1
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_l_upperarm"
+                    parent_bone = "bip01_l_upperarm"
+                    hitbox_mins = [
+                        -0.444813,
+                        -4.710828,
+                        -4.306231
+                    ]
+                    hitbox_maxs = [
+                        11.284492,
+                        3.163887,
+                        2.807437
+                    ]
+                    group_id = 4
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_l_forearm"
+                    parent_bone = "bip01_l_forearm"
+                    hitbox_mins = [
+                        -1.009132,
+                        -3.593597,
+                        -3.068327
+                    ]
+                    hitbox_maxs = [
+                        18.215124,
+                        2.794692,
+                        2.381979
+                    ]
+                    group_id = 4
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_l_hand"
+                    parent_bone = "bip01_l_hand"
+                    hitbox_mins = [
+                        0.0,
+                        -1.86696,
+                        -3.686078
+                    ]
+                    hitbox_maxs = [
+                        8.854102,
+                        2.946991,
+                        2.27213
+                    ]
+                    group_id = 4
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_r_upperarm"
+                    parent_bone = "bip01_r_upperarm"
+                    hitbox_mins = [
+                        -0.471703,
+                        -4.710914,
+                        -2.78818
+                    ]
+                    hitbox_maxs = [
+                        11.284572,
+                        3.160559,
+                        4.953859
+                    ]
+                    group_id = 5
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_r_forearm"
+                    parent_bone = "bip01_r_forearm"
+                    hitbox_mins = [
+                        -1.009003,
+                        -3.57995,
+                        -2.381931
+                    ]
+                    hitbox_maxs = [
+                        18.115866,
+                        2.794661,
+                        3.068382
+                    ]
+                    group_id = 5
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_r_hand"
+                    parent_bone = "bip01_r_hand"
+                    hitbox_mins = [
+                        -0.009664,
+                        -1.866796,
+                        -3.232237
+                    ]
+                    hitbox_maxs = [
+                        8.74256,
+                        2.947151,
+                        3.685065
+                    ]
+                    group_id = 5
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_l_thigh"
+                    parent_bone = "bip01_l_thigh"
+                    hitbox_mins = [
+                        -2.241702,
+                        -5.756701,
+                        -4.147394
+                    ]
+                    hitbox_maxs = [
+                        17.830053,
+                        5.839718,
+                        5.257603
+                    ]
+                    group_id = 6
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_l_calf"
+                    parent_bone = "bip01_l_calf"
+                    hitbox_mins = [
+                        -1.300205,
+                        -4.443977,
+                        -3.727443
+                    ]
+                    hitbox_maxs = [
+                        21.523357,
+                        9.504786,
+                        3.517059
+                    ]
+                    group_id = 6
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_l_foot"
+                    parent_bone = "bip01_l_foot"
+                    hitbox_mins = [
+                        -6.868221,
+                        -4.391678,
+                        -3.727443
+                    ]
+                    hitbox_maxs = [
+                        3.583766,
+                        9.195521,
+                        3.069962
+                    ]
+                    group_id = 6
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_r_thigh"
+                    parent_bone = "bip01_r_thigh"
+                    hitbox_mins = [
+                        -2.241687,
+                        -5.756705,
+                        -5.257663
+                    ]
+                    hitbox_maxs = [
+                        17.830051,
+                        5.969372,
+                        4.14734
+                    ]
+                    group_id = 7
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_r_calf"
+                    parent_bone = "bip01_r_calf"
+                    hitbox_mins = [
+                        -1.300174,
+                        -4.443989,
+                        -3.517207
+                    ]
+                    hitbox_maxs = [
+                        21.523376,
+                        9.504778,
+                        3.727391
+                    ]
+                    group_id = 7
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "bip01_r_foot"
+                    parent_bone = "bip01_r_foot"
+                    hitbox_mins = [
+                        -6.868213,
+                        -4.391687,
+                        -3.070104
+                    ]
+                    hitbox_maxs = [
+                        3.583766,
+                        9.195513,
+                        3.727391
+                    ]
+                    group_id = 7
+                    surface_property = "flesh"
+                    translation_only = false
+                },
+                {
+                    _class = "Hitbox"
+                    name = "pelvis"
+                    parent_bone = "bip01_pelvis"
+                    hitbox_mins = [
+                        -11.082192,
+                        -5.711614,
+                        -7.648535
+                    ]
+                    hitbox_maxs = [
+                        8.863701,
+                        6.38891,
+                        7.648565
+                    ]
+                    group_id = 3
+                    surface_property = "flesh"
+                    translation_only = false
+                }
+            ]
+        }
+    ]
+},
+
 			{
 				_class = "MaterialGroupList"
 				children = 
@@ -13,37 +732,43 @@
 						_class = "DefaultMaterialGroup"
 						remaps = 
 						[
+{ from = "sabhenchmanhead_skin.vmat" to = "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_skin.vmat" },
+{ from = "sabhenchmanhead_hair.vmat" to = "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead_hair.vmat" },
+{ from = "sabhenchmanbody_skin.vmat" to = "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_skin.vmat" },
+{ from = "sabhenchmanbody_leather.vmat" to = "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_leather.vmat" },
+{ from = "sabhenchmanbody_cloth.vmat" to = "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_cloth.vmat" },
+{ from = "sabhenchmanbody_boots.vmat" to = "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody_boots.vmat" },
 							{
 								from = "sabhenchmanbody.vmat"
-								to = "materials/models/character/npc/common/sabbat_henchman/sabhenchmanbody.vmat"
+								to = "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanbody.vmat"
 							},
 							{
 								from = "sabhenchmanhead.vmat"
-								to = "materials/models/character/npc/common/sabbat_henchman/sabhenchmanhead.vmat"
+								to = "materials/models/character/npc/common/sabbat_henchman/native_import/sabhenchmanhead.vmat"
 							},
 							{
 								from = "tongue.vmat"
-								to = "materials/models/character/teeth/tongue.vmat"
+								to = "materials/models/character/npc/common/sabbat_henchman/native_import/tongue.vmat"
 							},
 							{
 								from = "upperteeth.vmat"
-								to = "materials/models/character/teeth/upperteeth.vmat"
+								to = "materials/models/character/npc/common/sabbat_henchman/native_import/upperteeth.vmat"
 							},
 							{
 								from = "molar.vmat"
-								to = "materials/models/character/teeth/molar.vmat"
+								to = "materials/models/character/npc/common/sabbat_henchman/native_import/molar.vmat"
 							},
 							{
 								from = "lowerteeth.vmat"
-								to = "materials/models/character/teeth/lowerteeth.vmat"
+								to = "materials/models/character/npc/common/sabbat_henchman/native_import/lowerteeth.vmat"
 							},
 							{
 								from = "eyeball_l.vmat"
-								to = "materials/models/character/npc/common/sabbat_henchman/eyeball_l.vmat"
+								to = "materials/models/character/npc/common/sabbat_henchman/native_import/eyeball_l.vmat"
 							},
 							{
 								from = "eyeball_r.vmat"
-								to = "materials/models/character/npc/common/sabbat_henchman/eyeball_r.vmat"
+								to = "materials/models/character/npc/common/sabbat_henchman/native_import/eyeball_r.vmat"
 							},
 						]
 						use_global_default = false
@@ -57,7 +782,7 @@
 				[
 					{
 						_class = "RenderMeshFile"
-						filename = "models/character/npc/common/sabbat_henchman/Sabbat_Henchman_REF.smd"
+						filename = "models/character/npc/common/sabbat_henchman/surface_reference.smd"
 						import_scale = 1.0
 						import_filter = 
 						{
@@ -67,11 +792,8 @@
 					},
 				]
 			},
-			{
-				_class = "AnimationList"
-				children = 
-				[
-					{
+			{_class="AnimationList" children=[
+{
 						_class = "AnimFile"
 						name = "ragdoll"
 						children = 
@@ -99,7 +821,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Sabbat_Shooting_And_Laughing"
 						children = 
@@ -127,7 +849,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Sabbat_Shooting_In_The_Air"
 						children = 
@@ -155,7 +877,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_180_into"
 						children = 
@@ -183,7 +905,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_180_outof"
 						children = 
@@ -211,7 +933,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_fidget_lookaround"
 						children = 
@@ -239,7 +961,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_front_into"
 						children = 
@@ -267,7 +989,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_front_outof"
 						children = 
@@ -295,7 +1017,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_l45_into"
 						children = 
@@ -323,7 +1045,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_l45_outof"
 						children = 
@@ -351,7 +1073,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_l90_into"
 						children = 
@@ -379,7 +1101,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_l90_outof"
 						children = 
@@ -407,7 +1129,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_l135_into"
 						children = 
@@ -435,7 +1157,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_l135_outof"
 						children = 
@@ -463,7 +1185,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_r45_into"
 						children = 
@@ -491,7 +1213,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_r45_outof"
 						children = 
@@ -519,7 +1241,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_r90_into"
 						children = 
@@ -547,7 +1269,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_r90_outof"
 						children = 
@@ -575,7 +1297,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_r135_into"
 						children = 
@@ -603,7 +1325,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "alert_r135_outof"
 						children = 
@@ -631,7 +1353,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "ArmsCrossed_Fidget"
 	children = [
@@ -666,7 +1388,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "ArmsCrossed_Idle"
 	children = [
@@ -701,7 +1423,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 						_class = "AnimFile"
 						name = "Bed_Left_Idle"
 						children = 
@@ -729,7 +1451,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Bed_Left_Outof"
 						children = 
@@ -757,7 +1479,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Bed_Right_Idle"
 						children = 
@@ -785,7 +1507,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Bed_Right_Outof"
 						children = 
@@ -813,7 +1535,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "bleedingeyes_getout"
 						children = 
@@ -841,7 +1563,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "bleedingeyes_idle"
 						children = 
@@ -869,7 +1591,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "bleedingeyes_into"
 						children = 
@@ -897,7 +1619,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "bleedingeyes_pre_into"
 						children = 
@@ -925,7 +1647,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Cards_sitforward_Left_Fidget"
 						children = 
@@ -953,7 +1675,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Cards_sitforward_Left_Idle"
 						children = 
@@ -981,7 +1703,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Cards_sitforward_Left_Play"
 						children = 
@@ -1009,7 +1731,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Cards_sitforward_Right_Fidget"
 						children = 
@@ -1037,7 +1759,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Cards_sitforward_Right_Idle"
 						children = 
@@ -1065,7 +1787,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Cards_sitforward_Right_Play"
 						children = 
@@ -1093,7 +1815,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cellphone"
 						children = 
@@ -1121,7 +1843,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "cellphone_idle"
 	children = [
@@ -1156,7 +1878,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "cellphone_into"
 	children = [
@@ -1191,7 +1913,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "cellphone_outof"
 	children = [
@@ -1226,7 +1948,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 						_class = "AnimFile"
 						name = "choking"
 						children = 
@@ -1254,7 +1976,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "Cigarette_Idle"
 	children = [
@@ -1289,7 +2011,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "Cigarette_Inhale"
 	children = [
@@ -1324,7 +2046,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "Cigarette_Into"
 	children = [
@@ -1359,7 +2081,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 						_class = "AnimFile"
 						name = "CoinMachine"
 						children = 
@@ -1387,7 +2109,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "comfort_idle"
 						children = 
@@ -1415,7 +2137,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "comfort_into"
 						children = 
@@ -1443,7 +2165,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "comfort_outof"
 						children = 
@@ -1471,7 +2193,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "comfort2_idle"
 						children = 
@@ -1499,7 +2221,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "comfort2_into"
 						children = 
@@ -1527,7 +2249,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "comfort2_outof"
 						children = 
@@ -1555,7 +2277,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "CouchTV_Idle_01"
 						children = 
@@ -1583,7 +2305,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "CouchTV_Into"
 						children = 
@@ -1611,7 +2333,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "CouchTV_outof"
 						children = 
@@ -1639,7 +2361,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower_idle"
 						children = 
@@ -1667,7 +2389,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower_into"
 						children = 
@@ -1695,7 +2417,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower_outof"
 						children = 
@@ -1723,7 +2445,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower2_idle"
 						children = 
@@ -1751,7 +2473,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower2_into"
 						children = 
@@ -1779,7 +2501,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower2_outof"
 						children = 
@@ -1807,7 +2529,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower3_idle"
 						children = 
@@ -1835,7 +2557,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower3_into"
 						children = 
@@ -1863,7 +2585,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "cower3_outof"
 						children = 
@@ -1891,7 +2613,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "dance01"
 	children = [
@@ -1926,7 +2648,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "dance02"
 	children = [
@@ -1961,7 +2683,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "dance03"
 	children = [
@@ -1996,63 +2718,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
-						_class = "AnimFile"
-						name = "death01"
-						children = 
-						[
-							{
-								_class = "AnimOffset"
-								translation = [ 0.0, 0.0, 0.0 ]
-								rotation_xyz = [ 0.0, 0.0, -90.0 ]
-							},
-						]
-						activity_name = ""
-						activity_weight = 1
-						weight_list_name = ""
-						fade_in_time = 0.2
-						fade_out_time = 0.2
-						looping = false
-						delta = false
-						worldSpace = false
-						hidden = false
-						anim_markup_ordered = false
-						disable_compression = false
-						source_filename = "models/character/shared/male/misc_anims/death01.smd"
-						start_frame = -1
-						end_frame = -1
-						framerate = -1.0
-						reverse = false
-					},
-					{
-						_class = "AnimFile"
-						name = "death02"
-						children = 
-						[
-							{
-								_class = "AnimOffset"
-								translation = [ 0.0, 0.0, 0.0 ]
-								rotation_xyz = [ 0.0, 0.0, -90.0 ]
-							},
-						]
-						activity_name = ""
-						activity_weight = 1
-						weight_list_name = ""
-						fade_in_time = 0.2
-						fade_out_time = 0.2
-						looping = false
-						delta = false
-						worldSpace = false
-						hidden = false
-						anim_markup_ordered = false
-						disable_compression = false
-						source_filename = "models/character/shared/male/misc_anims/death02.smd"
-						start_frame = -1
-						end_frame = -1
-						framerate = -1.0
-						reverse = false
-					},
-					{
+{
 						_class = "AnimFile"
 						name = "disoriented"
 						children = 
@@ -2080,7 +2746,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "doorknock"
 						children = 
@@ -2108,7 +2774,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "Drink_Idle"
 	children = [
@@ -2143,7 +2809,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "Drink_Into"
 	children = [
@@ -2178,7 +2844,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "Drink_LookAround"
 	children = [
@@ -2213,7 +2879,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "Drink_Outof"
 	children = [
@@ -2248,7 +2914,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "Drink_Take"
 	children = [
@@ -2283,7 +2949,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 						_class = "AnimFile"
 						name = "falling"
 						children = 
@@ -2311,7 +2977,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "fidget01"
 	children = [
@@ -2346,7 +3012,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "fidget02"
 	children = [
@@ -2381,7 +3047,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "fidget03"
 	children = [
@@ -2416,7 +3082,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 						_class = "AnimFile"
 						name = "forgetit"
 						children = 
@@ -2444,7 +3110,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "graffiti_idle01"
 						children = 
@@ -2472,7 +3138,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "graffiti_idle02"
 						children = 
@@ -2500,7 +3166,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "graffiti_idle03"
 						children = 
@@ -2528,7 +3194,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "graffiti_idle04"
 						children = 
@@ -2556,7 +3222,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "graffiti_idle05"
 						children = 
@@ -2584,7 +3250,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "graffiti_idle06"
 						children = 
@@ -2612,7 +3278,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "graffiti_into"
 						children = 
@@ -2640,7 +3306,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "graffiti_outof"
 						children = 
@@ -2668,7 +3334,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "howl"
 	children = [
@@ -2703,7 +3369,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "hunt_walk"
 	children = [
@@ -2738,7 +3404,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 						_class = "AnimFile"
 						name = "idle_player_in_face"
 						children = 
@@ -2766,42 +3432,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
-	_class = "AnimFile"
-	name = "idle01"
-	children = [
-		{
-			_class = "AnimOffset"
-			translation = [
-				0.0,
-				0.0,
-				0.0,
-			]
-			rotation_xyz = [
-				0.0,
-				0.0,
-				-90.0,
-			]
-		},
-	]
-	activity_name = ""
-	activity_weight = 1
-	weight_list_name = ""
-	fade_in_time = 0.2
-	fade_out_time = 0.2
-	looping = true
-	delta = false
-	worldSpace = false
-	hidden = false
-	anim_markup_ordered = false
-	disable_compression = false
-	source_filename = "models/character/shared/male/misc_anims/idle01.smd"
-	start_frame = -1
-	end_frame = -1
-	framerate = -1.0
-	reverse = false
-},
-					{
+{
 						_class = "AnimFile"
 						name = "jump"
 						children = 
@@ -2829,7 +3460,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "laugh_getout"
 						children = 
@@ -2857,7 +3488,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "laugh_idle"
 						children = 
@@ -2885,7 +3516,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "laugh_into"
 						children = 
@@ -2913,7 +3544,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "laugh_pre_into"
 						children = 
@@ -2941,7 +3572,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "lost"
 						children = 
@@ -2969,7 +3600,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "panic_run"
 						children = 
@@ -3008,7 +3639,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "party_drinking"
 						children = 
@@ -3036,7 +3667,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "party_idle"
 	children = [
@@ -3071,7 +3702,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "party_laugh"
 	children = [
@@ -3106,7 +3737,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "party_listen_idle1"
 	children = [
@@ -3141,7 +3772,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "party_listen_idle2"
 	children = [
@@ -3176,7 +3807,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "party_listen_idle3"
 	children = [
@@ -3211,7 +3842,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "party_look_around"
 	children = [
@@ -3246,7 +3877,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "party_talk_idle1"
 	children = [
@@ -3281,7 +3912,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 						_class = "AnimFile"
 						name = "Piss_Idle"
 						children = 
@@ -3309,7 +3940,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Piss_Into"
 						children = 
@@ -3337,7 +3968,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "Piss_Outof"
 						children = 
@@ -3365,7 +3996,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "place_bomb"
 						children = 
@@ -3393,7 +4024,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "pray"
 						children = 
@@ -3421,7 +4052,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 	_class = "AnimFile"
 	name = "sit_barstool_idle"
 	children = [
@@ -3456,7 +4087,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "sit_barstool_into"
 	children = [
@@ -3491,7 +4122,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 	_class = "AnimFile"
 	name = "sit_barstool_outof"
 	children = [
@@ -3526,7 +4157,7 @@
 	framerate = -1.0
 	reverse = false
 },
-					{
+{
 						_class = "AnimFile"
 						name = "sobbing"
 						children = 
@@ -3554,7 +4185,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "stunned"
 						children = 
@@ -3582,7 +4213,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "vomit_getout"
 						children = 
@@ -3610,7 +4241,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "vomit_idle"
 						children = 
@@ -3638,7 +4269,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "vomit_into"
 						children = 
@@ -3666,7 +4297,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "vomit_pre_into"
 						children = 
@@ -3694,7 +4325,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "whistling_fidget"
 						children = 
@@ -3722,7 +4353,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "whistling_idle"
 						children = 
@@ -3750,7 +4381,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "wine_drink"
 						children = 
@@ -3778,7 +4409,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_combatmove_0"
 						children = 
@@ -3806,7 +4437,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_combatmove_45"
 						children = 
@@ -3834,7 +4465,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_combatmove_90"
 						children = 
@@ -3862,7 +4493,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_combatmove_135"
 						children = 
@@ -3890,7 +4521,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_combatmove_180"
 						children = 
@@ -3918,7 +4549,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_combatmove_225"
 						children = 
@@ -3946,7 +4577,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_combatmove_270"
 						children = 
@@ -3974,7 +4605,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_combatmove_315"
 						children = 
@@ -4002,7 +4633,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_short_combatmove_0"
 						children = 
@@ -4030,7 +4661,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_short_combatmove_45"
 						children = 
@@ -4058,7 +4689,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_short_combatmove_90"
 						children = 
@@ -4086,7 +4717,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_short_combatmove_135"
 						children = 
@@ -4114,7 +4745,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_short_combatmove_180"
 						children = 
@@ -4142,7 +4773,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_short_combatmove_225"
 						children = 
@@ -4170,7 +4801,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_short_combatmove_270"
 						children = 
@@ -4198,7 +4829,7 @@
 						framerate = -1.0
 						reverse = false
 					},
-					{
+{
 						_class = "AnimFile"
 						name = "shovelhead_short_combatmove_315"
 						children = 
@@ -4226,7 +4857,6 @@
 						framerate = -1.0
 						reverse = false
 					},
-
 {
 	_class = "AnimFile"
 	name = "waveover01"
@@ -4542,14 +5172,13 @@
 	framerate = -1.0
 	reverse = false
 },
-]
-				default_root_bone_name = ""
-			},
-
 {
-	_class = "AttachmentList"
-	children = [
-		{
+    _class = "Prefab"
+    target_file = "models/character/shared/prefabs/male/enemy.vmdl_prefab"
+}
+]},
+
+{_class="AttachmentList" children=[{
 			_class = "Attachment"
 			name = "r_hand"
 			parent_bone = "bip01_r_hand"
@@ -4565,9 +5194,295 @@
 			]
 			weight = 1.0
 			ignore_rotation = false
-		},
-	]
-},
+		},{
+    _class = "Attachment"
+    name = "enemy_bip01_spine"
+    parent_bone = "bip01_spine"
+    relative_origin = [
+        10.1606815,
+        -0.706118,
+        0.016566500000000595
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_spine1"
+    parent_bone = "bip01_spine1"
+    relative_origin = [
+        6.5342265,
+        0.2932450000000002,
+        0.06067900000000037
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_spine2"
+    parent_bone = "bip01_spine2"
+    relative_origin = [
+        2.7244469999999996,
+        0.42826299999999984,
+        0.29348050000000026
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_neck"
+    parent_bone = "bip01_neck"
+    relative_origin = [
+        1.947765,
+        -0.32217950000000006,
+        -8.800000000008801e-05
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_head"
+    parent_bone = "bip01_head"
+    relative_origin = [
+        3.3321805,
+        -0.4975919999999996,
+        0.00024900000000016576
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_l_upperarm"
+    parent_bone = "bip01_l_upperarm"
+    relative_origin = [
+        5.4198395,
+        -0.7734705000000002,
+        -0.7493970000000001
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_l_forearm"
+    parent_bone = "bip01_l_forearm"
+    relative_origin = [
+        8.602996,
+        -0.3994525,
+        -0.3431740000000001
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_l_hand"
+    parent_bone = "bip01_l_hand"
+    relative_origin = [
+        4.427051,
+        0.5400155000000001,
+        -0.706974
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_r_upperarm"
+    parent_bone = "bip01_r_upperarm"
+    relative_origin = [
+        5.4064345000000005,
+        -0.7751774999999999,
+        1.0828394999999997
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_r_forearm"
+    parent_bone = "bip01_r_forearm"
+    relative_origin = [
+        8.5534315,
+        -0.39264450000000006,
+        0.3432255000000002
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_r_hand"
+    parent_bone = "bip01_r_hand"
+    relative_origin = [
+        4.366447999999999,
+        0.5401775,
+        0.2264139999999999
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_l_thigh"
+    parent_bone = "bip01_l_thigh"
+    relative_origin = [
+        7.7941755,
+        0.04150850000000039,
+        0.5551044999999997
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_l_calf"
+    parent_bone = "bip01_l_calf"
+    relative_origin = [
+        10.111576,
+        2.5304044999999995,
+        -0.10519199999999995
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_l_foot"
+    parent_bone = "bip01_l_foot"
+    relative_origin = [
+        -1.6422275000000002,
+        2.4019215,
+        -0.3287405000000001
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_r_thigh"
+    parent_bone = "bip01_r_thigh"
+    relative_origin = [
+        7.794182,
+        0.10633349999999986,
+        -0.5551615000000001
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_r_calf"
+    parent_bone = "bip01_r_calf"
+    relative_origin = [
+        10.111601,
+        2.5303945,
+        0.10509199999999996
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_bip01_r_foot"
+    parent_bone = "bip01_r_foot"
+    relative_origin = [
+        -1.6422235,
+        2.401913,
+        0.32864349999999987
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+},{
+    _class = "Attachment"
+    name = "enemy_pelvis"
+    parent_bone = "bip01_pelvis"
+    relative_origin = [
+        -1.1092454999999992,
+        0.33864800000000006,
+        1.4999999999876223e-05
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    weight = 1.0
+    ignore_rotation = false
+}]},
 {
 	_class = "GameDataList"
 	children = [
@@ -4594,8 +5509,8 @@
 	]
 },
 ]
-		model_archetype = "default"
-		primary_associated_entity = ""
-		anim_graph_name = "animgraphs/male_shared.vanmgrph"
+		model_archetype="generic_actor_model"
+		primary_associated_entity="generic_actor"
+		anim_graph_name="animgraphs/enemy.vanmgrph"
 	}
 }

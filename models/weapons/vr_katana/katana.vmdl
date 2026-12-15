@@ -1,0 +1,253 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc28:version{fb63b6ca-f435-4aa0-a2c7-c66ddc651dca} -->
+{
+    rootNode = {
+        _class = "RootNode"
+        children = [
+            {
+                _class = "RenderMeshList"
+                children = [
+                    {
+                        _class = "RenderMeshFile"
+                        filename = "models/weapons/vr_katana/reference.smd"
+                        import_scale = 1.0
+                    }
+                ]
+            },
+            {
+                _class = "MaterialGroupList"
+                children = [
+                    {
+                        _class = "DefaultMaterialGroup"
+                        remaps = [
+                            {
+                                from = "kantanablade_clr_wield.vmat"
+                                to = "models/weapons/vr_katana/materials/kantanablade_clr_wield.vmat"
+                            },
+                            {
+                                from = "kantanafitting_clr_wield.vmat"
+                                to = "models/weapons/vr_katana/materials/kantanafitting_clr_wield.vmat"
+                            },
+                            {
+                                from = "kantanahandle_clr_wield.vmat"
+                                to = "models/weapons/vr_katana/materials/kantanahandle_clr_wield.vmat"
+                            },
+                            {
+                                from = "kantanatsubla_clr_wield.vmat"
+                                to = "models/weapons/vr_katana/materials/kantanatsubla_clr_wield.vmat"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {_class="AttachmentList" children=[
+{
+                        _class = "Attachment"
+                        name = "hand_attachment"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "blade_base"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.35,
+                            0.15,
+                            8.6
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "blade_tip"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            -0.35,
+                            0.15,
+                            40.2
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+    _class = "Attachment"
+    name = "vr_controller_held_left"
+    parent_bone = "static_prop"
+    relative_origin = [0.8826483571220456, 0.1537501281730851, -1.0440839722172255e-16]
+    relative_angles = [0.0, 0.0, 90.0]
+},
+{
+    _class = "Attachment"
+    name = "vr_controller_held_right"
+    parent_bone = "static_prop"
+    relative_origin = [-0.5974701683894037, 0.1537501281730851, -1.3777276490407729e-17]
+    relative_angles = [0.0, 0.0, 90.0]
+}
+]},
+            {
+                _class = "PhysicsShapeList"
+                children = [
+                    {
+                        _class = "PhysicsShapeCapsule"
+                        parent_bone = "static_prop"
+                        surface_prop = "wood"
+                        radius = 0.65
+                        point0 = [
+                            0.0,
+                            0.0,
+                            -5.8
+                        ]
+                        point1 = [
+                            0.0,
+                            0.0,
+                            5.8
+                        ]
+                    },
+                    {
+                        _class = "PhysicsShapeBox"
+                        parent_bone = "static_prop"
+                        surface_prop = "metal"
+                        origin = [
+                            0.0,
+                            0.0,
+                            7.3
+                        ]
+                        angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        dimensions = [
+                            3.1,
+                            3.8,
+                            0.35
+                        ]
+                    },
+                    {
+                        _class = "PhysicsShapeBox"
+                        parent_bone = "static_prop"
+                        surface_prop = "metal"
+                        origin = [
+                            -0.35,
+                            0.15,
+                            24.4
+                        ]
+                        angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        dimensions = [
+                            1.2,
+                            0.22,
+                            31.7
+                        ]
+                    }
+                ]
+            },
+            {
+                _class = "GameDataList"
+                children = [
+                    {
+                        _class = "GenericGameData"
+                        game_class = "prop_data"
+                        game_keys = {
+                            base = "Item.Small"
+                            health = -1.0
+                            spawn_motion_disabled = false
+                        }
+                    },
+                    {
+                        _class = "GenericGameData"
+                        game_class = "hand_conform_data"
+                        game_keys = {
+                            shape_type = "5"
+                            use_collision_bounds = false
+                            preferred_catch_origin = [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                            preferred_catch_angles = [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    },
+                    {
+                        _class = "GenericGameData"
+                        game_class = "hand_pose_pair"
+                        game_keys = {
+                            sequence = "cylinder_idle"
+                            conform_fingers = false
+                            origin_left = [
+                                -0.711142,
+                                0.633145,
+                                0.0
+                            ]
+                            origin_right = [
+                                -0.711142,
+                                -0.633145,
+                                0.0
+                            ]
+                            angles_left = [
+                                -5.29975,
+                                19.0938,
+                                -1.831319
+                            ]
+                            angles_right = [
+                                -5.29975,
+                                -19.093801,
+                                1.831319
+                            ]
+                            max_distance = 4.0
+                            finger_thumb = 1.0
+                            finger_pinky = 1.0
+                            finger_ring = 0.862466
+                            finger_middle = 0.828545
+                            finger_index = 0.981311
+                            has_extent = false
+                            has_rotation = false
+                            rotation_axis0 = [
+                                0.0,
+                                0.0,
+                                3.0
+                            ]
+                            rotation_axis1 = [
+                                0.0,
+                                0.0,
+                                -3.0
+                            ]
+                            rotation_min = 0.0
+                            rotation_max = 0.0
+                            allow_flip = false
+                            pivot_min = 0.0
+                            pivot_max = 0.0
+                            pose_special_type = "0"
+                        }
+                    }
+                ]
+            }
+        ]
+        model_archetype = "physics_prop_model"
+        primary_associated_entity = "prop_physics"
+        anim_graph_name = ""
+    }
+}

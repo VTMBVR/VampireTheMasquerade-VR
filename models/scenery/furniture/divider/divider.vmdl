@@ -29,7 +29,7 @@
 				[
 					{
 						_class = "RenderMeshFile"
-						filename = "models/scenery/furniture/divider/Divider_REF.smd"
+						filename="models/scenery/furniture/divider/asylum_reference.smd"
 						import_scale = 1.0
 						import_filter = 
 						{
@@ -40,20 +40,38 @@
 				]
 			},
 			{
-				_class = "PhysicsShapeList"
-				children = 
-				[
-					{
-						_class = "PhysicsShapeBox"
-						parent_bone = "static_prop"
-						surface_prop = "prop.wood_furniture"
-						collision_prop = "default"
-						origin = [ 0.33568, -11.370486, -3.381077 ]
-						angles = [ 0.0, 0.0, 0.0 ]
-						dimensions = [ 1.67136, 23.740973, 7.762154 ]
-					},
-				]
-			},
+    _class = "PhysicsShapeList"
+    children = [
+        {
+            _class = "PhysicsMeshFile"
+            name = "furniture_collision"
+            parent_bone = "static_prop"
+            surface_prop = "prop.wood_furniture"
+            collision_prop = "default"
+            recenter_on_parent_bone = false
+            offset_origin = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            offset_angles = [
+                0.0,
+                0.0,
+                0.0
+            ]
+            filename = "models/scenery/furniture/divider/asylum_reference.smd"
+            import_scale = 1.0
+            maxMeshVertices = 0
+            qemError = 0.0
+            import_filter = {
+                exclude_by_default = false
+                exception_list = [
+
+                ]
+            }
+        }
+    ]
+},
 		]
 		model_archetype = "static_prop_model"
 		primary_associated_entity = "prop_static"

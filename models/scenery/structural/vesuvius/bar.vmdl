@@ -29,7 +29,7 @@
 				[
 					{
 						_class = "RenderMeshFile"
-						filename = "models/scenery/structural/vesuvius/bar.smd"
+						filename="models/scenery/structural/vesuvius/asylum_reference.smd"
 						import_scale = 1.0
 						import_filter = 
 						{

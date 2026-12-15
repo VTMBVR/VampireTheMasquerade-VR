@@ -1,0 +1,22 @@
+.WeaponGuide { width:384px; height:192px; }
+#Track { visibility:collapse; horizontal-align:center; margin-top:164px; width:160px; height:9px; background-color:#101319ee; border-radius:4px; }
+#Recovery { height:100%; background-color:#ffcb76; transition-property:width; transition-duration:0.075s; }
+.Wait1 #Track,.Wait2 #Track,.Wait3 #Track,.Wait4 #Track,.Wait5 #Track { visibility:visible; }
+.Wait1 #Recovery { width:17%; }
+.Wait2 #Recovery { width:38%; }
+.Wait3 #Recovery { width:59%; }
+.Wait4 #Recovery { width:80%; }
+.Wait5 #Recovery { width:100%; background-color:#87fadc; }
+.GuideWait .Wait { visibility:visible; color:#ffcb76; margin-top:124px; font-size:20px; }
+.WeaponGuide Label { visibility:collapse; width:100%; horizontal-align:center; text-align:center; color:#b9fff1; font-family:Arial; font-size:23px; font-weight:bold; text-shadow:2px 2px 3px #000000; }
+.GuideMismatch .Mismatch, .GuideFreeHand .FreeHand, .GuideFull .Full { visibility:visible; color:#ffd28c; }
+.GuideFull #Socket, .GuideFull #Arrow, .GuideMismatch #Socket, .GuideMismatch #Arrow { visibility:collapse; }
+.GuideMagazine .Magazine,.GuideTank .Tank,.GuideRound .Round,.GuideBolt .Bolt,.GuideString .String,.GuideCycle .Cycle,.GuideCylinder .Cylinder,.GuideExtract .Extract { visibility:visible; }
+.WeaponGuide #Arrow { visibility:visible; margin-top:31px; font-size:40px; }
+.GuideWait #Arrow, .GuideWait #Socket, .GuideHidden #Arrow, .GuideHidden #Socket, .GuideHidden #Track { visibility:collapse; }
+.GuideHoverCylinder .HoverCylinder, .GuideHoverButton .HoverButton { visibility:visible; }
+.GuideOpenHinge .OpenHinge, .GuideCloseHinge .CloseHinge { visibility:visible; }
+.GuideHeld .Held, .GuideEnd .End, .GuideLetGo .LetGo { visibility:visible; color:#ffd28c; }
+.GuideHeld #Socket, .GuideEnd #Socket, .GuideLetGo #Socket { background-color:#ffc26899; border-color:#ffe6a9; }
+.GuideHeld #Arrow, .GuideEnd #Arrow, .GuideLetGo #Arrow { color:#ffd28c; }
+#Socket { width:24px; height:24px; border:3px solid #70ffdc; border-radius:50%; horizontal-align:center; vertical-align:center; box-shadow:0px 0px 3px #000000; }

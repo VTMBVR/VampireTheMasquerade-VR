@@ -29,7 +29,7 @@
 				[
 					{
 						_class = "RenderMeshFile"
-						filename = "models/scenery/furniture/bartable/bartable.smd"
+						filename="models/scenery/furniture/bartable/asylum_reference.smd"
 						import_scale = 1.0
 						import_filter = 
 						{

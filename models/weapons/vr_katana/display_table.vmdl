@@ -1,0 +1,48 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc28:version{fb63b6ca-f435-4aa0-a2c7-c66ddc651dca} -->
+{
+    rootNode = {
+        _class = "RootNode"
+        model_archetype = "static_prop_model"
+        primary_associated_entity = "prop_static"
+        anim_graph_name = ""
+        children = [
+            {
+                _class = "RenderMeshList"
+                children = [
+                    {
+                        _class = "RenderMeshFile"
+                        filename = "models/weapons/vr_katana/display_table.smd"
+                    }
+                ]
+            },
+            {
+                _class = "MaterialGroupList"
+                children = [
+                    {
+                        _class = "DefaultMaterialGroup"
+                        remaps = [
+                            {
+                                from = "bench.vmat"
+                                to = "models/weapons/vr_katana/display_table.vmat"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                _class = "PhysicsShapeList"
+                children = [
+                    {
+                        _class = "PhysicsMeshFile"
+                        name = "bench_collision"
+                        filename = "models/weapons/vr_katana/display_table.smd"
+                        parent_bone = "static_prop"
+                        surface_prop = "prop.wood_furniture"
+                        import_scale = 1.0
+                        recenter_on_parent_bone = false
+                    }
+                ]
+            }
+        ]
+    }
+}

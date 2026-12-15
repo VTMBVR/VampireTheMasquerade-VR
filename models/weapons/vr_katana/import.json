@@ -1,0 +1,114 @@
+{
+  "source": "models/weapons/katana/world/g_katana.mdl",
+  "geometry": {
+    "bones": 1,
+    "triangles": 420,
+    "materials": [
+      "kantanahandle_clr_wield",
+      "kantanafitting_clr_wield",
+      "kantanatsubla_clr_wield",
+      "kantanablade_clr_wield"
+    ]
+  },
+  "grip": [
+    0,
+    0,
+    0
+  ],
+  "bladeBase": [
+    -0.35,
+    0.15,
+    8.6
+  ],
+  "bladeTip": [
+    -0.35,
+    0.15,
+    40.2
+  ],
+  "sources": {
+    "models/weapons/katana/world/g_katana.mdl": {
+      "path": "models/weapons/katana/world/g_katana.mdl",
+      "source": "Vampire/pack001.vpk:models/weapons/katana/world/g_katana.mdl",
+      "bytes": 27944,
+      "sha256": "58867ab0ed21f6c4a64725853d921b6b320ed1084345ffa3888268fa3e2ce444"
+    },
+    "models/weapons/katana/world/g_katana.dx80.vtx": {
+      "path": "models/weapons/katana/world/g_katana.dx80.vtx",
+      "source": "Vampire/pack005.vpk:models/weapons/katana/world/g_katana.dx80.vtx",
+      "bytes": 6572,
+      "sha256": "e5a835638ac8fd6578da7b9f29f720e0a4fe5b21233bd1c42b17255a04cb0097"
+    },
+    "materials/models/weapons/katana/kantanablade_clr_wield.vmt": {
+      "path": "materials/models/weapons/katana/kantanablade_clr_wield.vmt",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanablade_clr_wield.vmt",
+      "bytes": 205,
+      "sha256": "854b5eeb59bc14a7ab773cd8e6ffdf80ff4e7d639691fc7e41df1f86a9617f1c"
+    },
+    "materials/models/weapons/katana/kantanablade_clr_wield.tth": {
+      "path": "materials/models/weapons/katana/kantanablade_clr_wield.tth",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanablade_clr_wield.tth",
+      "bytes": 260,
+      "sha256": "6600afae5005cd49972c66091653625b1510e4869b40018e1aafe252faf8c95c"
+    },
+    "materials/models/weapons/katana/kantanablade_clr_wield.ttz": {
+      "path": "materials/models/weapons/katana/kantanablade_clr_wield.ttz",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanablade_clr_wield.ttz",
+      "bytes": 5945,
+      "sha256": "c765a92d699da0220596e82c28608a0279f1dab6774eb055f6bdcf984d0d77ee"
+    },
+    "materials/models/weapons/katana/kantanafitting_clr_wield.vmt": {
+      "path": "materials/models/weapons/katana/kantanafitting_clr_wield.vmt",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanafitting_clr_wield.vmt",
+      "bytes": 210,
+      "sha256": "07f47ab57b181daa27128d49de8fa344274ca2409fe70963a0f3c4fdacbef229"
+    },
+    "materials/models/weapons/katana/kantanafitting_clr_wield.tth": {
+      "path": "materials/models/weapons/katana/kantanafitting_clr_wield.tth",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanafitting_clr_wield.tth",
+      "bytes": 284,
+      "sha256": "482b8146fa857bbb5da77026adc7c0484a6694928c788dc88606e3e91756fcfd"
+    },
+    "materials/models/weapons/katana/kantanafitting_clr_wield.ttz": {
+      "path": "materials/models/weapons/katana/kantanafitting_clr_wield.ttz",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanafitting_clr_wield.ttz",
+      "bytes": 654,
+      "sha256": "371efde291ff19776e24df8d044de3a2b7153356b4d4f2d05339306a6a797c01"
+    },
+    "materials/models/weapons/katana/kantanahandle_clr_wield.vmt": {
+      "path": "materials/models/weapons/katana/kantanahandle_clr_wield.vmt",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanahandle_clr_wield.vmt",
+      "bytes": 208,
+      "sha256": "f9f9bb1336a77fc0fbe6636d771e19f026f63f35be0a5e7ceffb151332aa2834"
+    },
+    "materials/models/weapons/katana/kantanahandle_clr_wield.tth": {
+      "path": "materials/models/weapons/katana/kantanahandle_clr_wield.tth",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanahandle_clr_wield.tth",
+      "bytes": 260,
+      "sha256": "025209935ee567b2e2d1f557b36505e1dc2fda4bcd18d5e3bd2f1250c10b2fe1"
+    },
+    "materials/models/weapons/katana/kantanahandle_clr_wield.ttz": {
+      "path": "materials/models/weapons/katana/kantanahandle_clr_wield.ttz",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanahandle_clr_wield.ttz",
+      "bytes": 7339,
+      "sha256": "4f93ac4dc236a7335ae796023e180c91e0d31b7a48fb6cee16b306c8295d4fb8"
+    },
+    "materials/models/weapons/katana/kantanatsubla_clr_wield.vmt": {
+      "path": "materials/models/weapons/katana/kantanatsubla_clr_wield.vmt",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanatsubla_clr_wield.vmt",
+      "bytes": 208,
+      "sha256": "51ff971acf5619722cb660229bb147778e098424a836978066d8ddebfab3f8d0"
+    },
+    "materials/models/weapons/katana/kantanatsubla_clr_wield.tth": {
+      "path": "materials/models/weapons/katana/kantanatsubla_clr_wield.tth",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanatsubla_clr_wield.tth",
+      "bytes": 292,
+      "sha256": "96edfc237ccb849f1125def4403b189549ea705cb4c7c429bc754cf18363f937"
+    },
+    "materials/models/weapons/katana/kantanatsubla_clr_wield.ttz": {
+      "path": "materials/models/weapons/katana/kantanatsubla_clr_wield.ttz",
+      "source": "Vampire/pack005.vpk:materials/models/weapons/katana/kantanatsubla_clr_wield.ttz",
+      "bytes": 2240,
+      "sha256": "6be7dfd1745f887cb0b1a622a508cefa767fddfffbd07313e1a95f88a792bbca"
+    }
+  }
+}

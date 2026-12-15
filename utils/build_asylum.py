@@ -103,13 +103,17 @@ def generate(checkout):
     return manifest, audit
 
 
+def resource_list(checkout):
+    manifest = json.loads((checkout/'scripts/dialogue/asylum/manifest.json').read_text(encoding='utf8'))
+    return [a['audio'] for a in manifest['audio']]+[
+        'soundevents/vtmbvr_asylum.vsndevts', 'resourcemanifests/vtmbvr_addon_resources.vrman']
+
+
 def compile_assets(checkout, sdk, addon, log_path):
     paths = resolve_addon(sdk, checkout, addon)
     source, runtime = paths.source, paths.runtime
     print('Building SDK addon: '+paths.name, flush=True)
-    manifest = json.loads((checkout/'scripts/dialogue/asylum/manifest.json').read_text(encoding='utf8'))
-    resources = [a['audio'] for a in manifest['audio']]+['soundevents/vtmbvr_asylum.vsndevts',
-                                                        'resourcemanifests/vtmbvr_addon_resources.vrman']
+    resources = resource_list(checkout)
     if not resources:
         raise ValueError('No imported resources')
     list_file = log_path.with_suffix('.inputs.txt')

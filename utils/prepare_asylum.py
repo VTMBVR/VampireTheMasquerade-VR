@@ -19,6 +19,7 @@ def main():
     if not (root/'scripts/dialogue/asylum/manifest.json').exists():
         parser.error('Import the source library with import_asylum.py first')
     tasks=[('prepare_asylum_models.py',True),('prepare_asylum_crowd.py',True),
+           ('prepare_asylum_props.py',True),
            ('prepare_asylum_eyes.py',True),
            ('prepare_asylum_items.py',True),
            ('prepare_jeanette_proxy.py',False),

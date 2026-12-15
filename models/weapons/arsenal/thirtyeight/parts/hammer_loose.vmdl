@@ -1,0 +1,198 @@
+<!-- kv3 encoding:text:version{e21c7f3c-8a33-41c5-9977-a76d3a32aa0d} format:modeldoc28:version{fb63b6ca-f435-4aa0-a2c7-c66ddc651dca} -->
+{
+    rootNode = {
+        _class = "RootNode"
+        children = [
+            {
+                _class = "BoneMarkupList"
+                bone_cull_type = "None"
+                children = [
+
+                ]
+            },
+            {
+                _class = "RenderMeshList"
+                children = [
+                    {
+                        _class = "RenderMeshFile"
+                        filename = "models/weapons/arsenal/thirtyeight/parts/hammer_loose.smd"
+                    }
+                ]
+            },
+            {
+                _class = "MaterialGroupList"
+                children = [
+                    {
+                        _class = "DefaultMaterialGroup"
+                        remaps = [
+                            {
+                                from = "new_service.vmat"
+                                to = "models/weapons/arsenal/thirtyeight/materials/new_service.vmat"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {_class="AttachmentList" children=[
+{
+                        _class = "Attachment"
+                        name = "hand_attachment"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "ammo_tip"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.080274635520027,
+                            0.04159852897883848,
+                            0.49202190119589195
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+                        _class = "Attachment"
+                        name = "ammo_base"
+                        parent_bone = "static_prop"
+                        relative_origin = [
+                            0.34197471857524775,
+                            -0.07123786293321396,
+                            -0.5555360094395282
+                        ]
+                        relative_angles = [
+                            0.0,
+                            0.0,
+                            0.0
+                        ]
+                    },
+{
+    _class = "Attachment"
+    name = "vr_controller_held_left"
+    parent_bone = "static_prop"
+    relative_origin = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        90.0
+    ]
+},
+{
+    _class = "Attachment"
+    name = "vr_controller_held_right"
+    parent_bone = "static_prop"
+    relative_origin = [
+        0.0,
+        0.0,
+        0.0
+    ]
+    relative_angles = [
+        0.0,
+        0.0,
+        90.0
+    ]
+}
+]},
+            {
+                _class = "PhysicsShapeList"
+                children = [
+                    {
+                        _class = "PhysicsHullFile"
+                        name = "hammer"
+                        parent_bone = "static_prop"
+                        filename = "models/weapons/arsenal/thirtyeight/parts/hammer_loose.smd"
+                        surface_prop = "metal"
+                        import_mode = "SingleHull"
+                        maxHullVertices = 32
+                    }
+                ]
+            },
+            {
+                _class = "GameDataList"
+                children = [
+                    {
+                        _class = "GenericGameData"
+                        game_class = "prop_data"
+                        game_keys = {
+                            base = "Item.Small"
+                            health = -1.0
+                        }
+                    },
+                    {
+                        _class = "GenericGameData"
+                        game_class = "hand_pose_pair"
+                        game_keys = {
+                            sequence = "cylinder_idle"
+                            conform_fingers = false
+                            origin_left = [
+                                -0.711142,
+                                0.633145,
+                                0.0
+                            ]
+                            origin_right = [
+                                -0.711142,
+                                -0.633145,
+                                0.0
+                            ]
+                            angles_left = [
+                                -5.29975,
+                                19.0938,
+                                -1.831319
+                            ]
+                            angles_right = [
+                                -5.29975,
+                                -19.093801,
+                                1.831319
+                            ]
+                            max_distance = 3.2
+                            finger_thumb = 1.0
+                            finger_pinky = 1.0
+                            finger_ring = 0.862466
+                            finger_middle = 0.828545
+                            finger_index = 0.981311
+                            has_extent = false
+                            has_rotation = false
+                            rotation_axis0 = [
+                                0.0,
+                                0.0,
+                                3.0
+                            ]
+                            rotation_axis1 = [
+                                0.0,
+                                0.0,
+                                -3.0
+                            ]
+                            rotation_min = 0.0
+                            rotation_max = 0.0
+                            allow_flip = false
+                            pivot_min = 0.0
+                            pivot_max = 0.0
+                            pose_special_type = "0"
+                            parent_bone = ""
+                        }
+                    }
+                ]
+            }
+        ]
+        model_archetype = "physics_prop_model"
+        primary_associated_entity = "prop_physics"
+        anim_graph_name = ""
+    }
+}

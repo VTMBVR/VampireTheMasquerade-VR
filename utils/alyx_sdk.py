@@ -44,7 +44,7 @@ def resolve_addon(sdk, checkout, addon=None):
 
 def compiled_relative(relative):
     path = Path(relative)
-    suffix = {'.wav': '.vsnd_c', '.vsndevts': '.vsndevts_c', '.vrman': '.vrman_c',
+    suffix = {'.wav': '.vsnd_c', '.mp3': '.vsnd_c', '.vmap': '.vpk', '.vsndevts': '.vsndevts_c', '.vrman': '.vrman_c',
               '.vmdl': '.vmdl_c', '.vanmgrph': '.vanmgrph_c'}.get(
                   path.suffix, (path.suffix if path.suffix.startswith('.v') else '.v'+path.suffix[1:])+'_c')
     return path.with_suffix(suffix)

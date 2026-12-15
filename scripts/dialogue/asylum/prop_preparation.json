@@ -1,0 +1,369 @@
+{
+  "models/scenery/furniture/bartable/bartable.vmdl": {
+    "source": "models/scenery/furniture/bartable/bartable.mdl",
+    "mesh": "models/scenery/furniture/bartable/asylum_reference.smd",
+    "bounds": [
+      [
+        -15.6595001,
+        15.659501
+      ],
+      [
+        -15.9011002,
+        15.9010994
+      ],
+      [
+        -18.3871994,
+        18.387199
+      ]
+    ],
+    "triangles": 204,
+    "materials": [
+      "bartable",
+      "tblbtm",
+      "bartable_snake",
+      "black_leather"
+    ],
+    "sourceHash": "52b25042032211929ce69571eb125b1f30bb2434e61133ec8c8aee29b0cd186e",
+    "collisionRebuilt": false
+  },
+  "models/scenery/furniture/bookend/bookend.vmdl": {
+    "source": "models/scenery/furniture/bookend/bookend.mdl",
+    "mesh": "models/scenery/furniture/bookend/asylum_reference.smd",
+    "bounds": [
+      [
+        -1.89480007,
+        1.90850008
+      ],
+      [
+        -3.16289997,
+        3.17609978
+      ],
+      [
+        -5.20050001,
+        5.23659945
+      ]
+    ],
+    "triangles": 530,
+    "materials": [
+      "BookEnd"
+    ],
+    "sourceHash": "ddfd2e8b4aac8746ce0a9e090dae2ccb5a2faba1757a48e43a783fd3504f9269",
+    "collisionRebuilt": false
+  },
+  "models/scenery/furniture/chair_executive/chair_executive.vmdl": {
+    "source": "models/scenery/furniture/chair_executive/chair_executive.mdl",
+    "mesh": "models/scenery/furniture/chair_executive/asylum_reference.smd",
+    "bounds": [
+      [
+        -18.1513805,
+        11.2078001
+      ],
+      [
+        -15.5350599,
+        15.5350608
+      ],
+      [
+        0.0117600001,
+        47.4519617
+      ]
+    ],
+    "triangles": 378,
+    "materials": [
+      "leather_chair"
+    ],
+    "sourceHash": "11012f7b9dc96490b579287ef9c7757442a73596f8fa5b54e6565bc966a0aa76",
+    "collisionRebuilt": true
+  },
+  "models/scenery/furniture/chair_newage/chair.vmdl": {
+    "source": "models/scenery/furniture/chair_newage/chair.mdl",
+    "mesh": "models/scenery/furniture/chair_newage/asylum_reference.smd",
+    "bounds": [
+      [
+        -13.5412998,
+        13.5413005
+      ],
+      [
+        -13.5985003,
+        13.5985011
+      ],
+      [
+        0.112499997,
+        52.5140022
+      ]
+    ],
+    "triangles": 765,
+    "materials": [
+      "chair"
+    ],
+    "sourceHash": "f9199e95c91ef6558adbb373208d9a7eb45114c6f0ce87df2a3414d32277713d",
+    "collisionRebuilt": true
+  },
+  "models/scenery/furniture/coffeetable1/chanttbl.vmdl": {
+    "source": "models/scenery/furniture/coffeetable1/chanttbl.mdl",
+    "mesh": "models/scenery/furniture/coffeetable1/asylum_reference.smd",
+    "bounds": [
+      [
+        -15.5407,
+        15.6144014
+      ],
+      [
+        -11.0511007,
+        10.2192008
+      ],
+      [
+        -17.9111004,
+        17.9627991
+      ]
+    ],
+    "triangles": 1084,
+    "materials": [
+      "chanttbl"
+    ],
+    "sourceHash": "9a41996539718e1d5cb3247bdad59296339f28a846fd4316fbba62eac2bd7af9",
+    "collisionRebuilt": true
+  },
+  "models/scenery/furniture/divider/divider.vmdl": {
+    "source": "models/scenery/furniture/divider/divider.mdl",
+    "mesh": "models/scenery/furniture/divider/asylum_reference.smd",
+    "bounds": [
+      [
+        -5.16880083,
+        5.43530162
+      ],
+      [
+        -35.5621986,
+        35.2225031
+      ],
+      [
+        -38.7304001,
+        37.9247031
+      ]
+    ],
+    "triangles": 1872,
+    "materials": [
+      "Divider"
+    ],
+    "sourceHash": "3f82fb61b37bb2145fbc7ca541aee5f136b273edc2c33edb4caa07809c5d18f1",
+    "collisionRebuilt": true
+  },
+  "models/scenery/furniture/mask/mask.vmdl": {
+    "source": "models/scenery/furniture/mask/mask.mdl",
+    "mesh": "models/scenery/furniture/mask/asylum_reference.smd",
+    "bounds": [
+      [
+        -2.05430031,
+        2.0229001
+      ],
+      [
+        -5.67460012,
+        5.77769995
+      ],
+      [
+        -10.4327002,
+        10.4199991
+      ]
+    ],
+    "triangles": 152,
+    "materials": [
+      "Mask"
+    ],
+    "sourceHash": "0bf5d66766322b4e97e64ac64500b8b770614c89abd95f89a5a48dea971ff1bb",
+    "collisionRebuilt": false
+  },
+  "models/scenery/furniture/microphone/microphone.vmdl": {
+    "source": "models/scenery/furniture/microphone/microphone.mdl",
+    "mesh": "models/scenery/furniture/microphone/asylum_reference.smd",
+    "bounds": [
+      [
+        -5.47230005,
+        6.58039999
+      ],
+      [
+        -5.95979977,
+        5.91559982
+      ],
+      [
+        -16.9361992,
+        45.0816002
+      ]
+    ],
+    "triangles": 224,
+    "materials": [
+      "microphone"
+    ],
+    "sourceHash": "786f9dfc8ab3e92c0aea887d1176d89f6d65127383e45415c1ce2008588ab7e6",
+    "collisionRebuilt": false
+  },
+  "models/scenery/furniture/mirrormetal/mirrormetal.vmdl": {
+    "source": "models/scenery/furniture/mirrormetal/mirrormetal.mdl",
+    "mesh": "models/scenery/furniture/mirrormetal/asylum_reference.smd",
+    "bounds": [
+      [
+        -0.713400483,
+        0.78660047
+      ],
+      [
+        -11.5235996,
+        11.3607996
+      ],
+      [
+        -26.1166992,
+        25.9542988
+      ]
+    ],
+    "triangles": 170,
+    "materials": [
+      "MirrorMetal"
+    ],
+    "sourceHash": "bf1c2d61d6491b5671e624da15fe940d46933e9b6c4475091dea9cb00dcbcc3c",
+    "collisionRebuilt": false
+  },
+  "models/scenery/furniture/paintings/jeanettethereseroom/painting05.vmdl": {
+    "source": "models/scenery/furniture/paintings/jeanettethereseroom/painting05.mdl",
+    "mesh": "models/scenery/furniture/paintings/jeanettethereseroom/asylum_reference.smd",
+    "bounds": [
+      [
+        0.156597123,
+        2.45480295
+      ],
+      [
+        -70.7397995,
+        70.7397921
+      ],
+      [
+        -95.8815002,
+        95.8815038
+      ]
+    ],
+    "triangles": 66,
+    "materials": [
+      "portrait",
+      "frame"
+    ],
+    "sourceHash": "6437f4afdc271d2557a8f05f866c03858c91c12704ba2fa4640c17b41bc85557",
+    "collisionRebuilt": false
+  },
+  "models/scenery/furniture/papasan/papasan.vmdl": {
+    "source": "models/scenery/furniture/papasan/papasan.mdl",
+    "mesh": "models/scenery/furniture/papasan/asylum_reference.smd",
+    "bounds": [
+      [
+        -29.5447006,
+        30.0548004
+      ],
+      [
+        -33.1409988,
+        32.4621032
+      ],
+      [
+        -25.3127995,
+        24.3402019
+      ]
+    ],
+    "triangles": 1960,
+    "materials": [
+      "PapasanBase",
+      "Papasan"
+    ],
+    "sourceHash": "0fd9f74d5238e8913f5a963703da6b623e3216dfa4c3320216bd58d9bfc38956",
+    "collisionRebuilt": true
+  },
+  "models/scenery/structural/doorknoba/drknobantique.vmdl": {
+    "source": "models/scenery/structural/doorknoba/drknobantique.mdl",
+    "mesh": "models/scenery/structural/doorknoba/drknobantique_asylum_reference.smd",
+    "bounds": [
+      [
+        -3.65759993,
+        5.22329998
+      ],
+      [
+        -3.82419991,
+        0.043200545
+      ],
+      [
+        -7.40100002,
+        7.95499992
+      ]
+    ],
+    "triangles": 244,
+    "materials": [
+      "drknobantique"
+    ],
+    "sourceHash": "16e95c518fa95e5e9a8f38f98406863c6e80155381ef61339b7fd198d072705a",
+    "collisionRebuilt": false
+  },
+  "models/scenery/structural/doorknoba/drknobantiquel.vmdl": {
+    "source": "models/scenery/structural/doorknoba/drknobantiquel.mdl",
+    "mesh": "models/scenery/structural/doorknoba/drknobantiquel_asylum_reference.smd",
+    "bounds": [
+      [
+        -5.62599993,
+        3.25489998
+      ],
+      [
+        -3.82419991,
+        0.0431999862
+      ],
+      [
+        -7.40100002,
+        7.95499992
+      ]
+    ],
+    "triangles": 244,
+    "materials": [
+      "drknobantique",
+      "drknobantiqueb"
+    ],
+    "sourceHash": "f01fd2c0708e96fb0a76335808751ef6628c9f3003de84e8404404f79f92b726",
+    "collisionRebuilt": false
+  },
+  "models/scenery/structural/vesuvius/bar.vmdl": {
+    "source": "models/scenery/structural/vesuvius/bar.mdl",
+    "mesh": "models/scenery/structural/vesuvius/asylum_reference.smd",
+    "bounds": [
+      [
+        -7.44279814,
+        7.54240106
+      ],
+      [
+        -46.1553001,
+        41.3186993
+      ],
+      [
+        -5.46260023,
+        61.8911007
+      ]
+    ],
+    "triangles": 6910,
+    "materials": [
+      "bar"
+    ],
+    "sourceHash": "5c535210a138df7b557734ff1657e698dd5f076d53b834b7fae50035b60b9ad3",
+    "collisionRebuilt": false
+  },
+  "models/scenery/theater/stage_light.vmdl": {
+    "source": "models/scenery/theater/stage_light.mdl",
+    "mesh": "models/scenery/theater/asylum_reference.smd",
+    "bounds": [
+      [
+        -13.6891003,
+        13.680399
+      ],
+      [
+        -13.9174995,
+        13.9421999
+      ],
+      [
+        -15.9038,
+        15.9037991
+      ]
+    ],
+    "triangles": 262,
+    "materials": [
+      "stage_light",
+      "stage_light_off"
+    ],
+    "sourceHash": "9edd55162bd207e9bc61a96d616d6fc0c1253880cbb89c3496ccbb98557fb9ff",
+    "collisionRebuilt": false
+  }
+}

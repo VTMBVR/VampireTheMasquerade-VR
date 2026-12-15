@@ -13,37 +13,43 @@
 						_class = "DefaultMaterialGroup"
 						remaps = 
 						[
+{ from = "shovelheadface_skin.vmat" to = "materials/models/character/npc/common/shovelhead/native_import/shovelheadface_skin.vmat" },
+{ from = "shovelheadface_hair.vmat" to = "materials/models/character/npc/common/shovelhead/native_import/shovelheadface_hair.vmat" },
+{ from = "shovelheadbody_skin.vmat" to = "materials/models/character/npc/common/shovelhead/native_import/shovelheadbody_skin.vmat" },
+{ from = "shovelheadbody_leather.vmat" to = "materials/models/character/npc/common/shovelhead/native_import/shovelheadbody_leather.vmat" },
+{ from = "shovelheadbody_cloth.vmat" to = "materials/models/character/npc/common/shovelhead/native_import/shovelheadbody_cloth.vmat" },
+{ from = "shovelheadbody_boots.vmat" to = "materials/models/character/npc/common/shovelhead/native_import/shovelheadbody_boots.vmat" },
 							{
 								from = "shovelheadbody.vmat"
-								to = "materials/models/character/npc/common/shovelhead/shovelheadbody.vmat"
+								to = "materials/models/character/npc/common/shovelhead/native_import/shovelheadbody.vmat"
 							},
 							{
 								from = "shovelheadface.vmat"
-								to = "materials/models/character/npc/common/shovelhead/shovelheadface.vmat"
+								to = "materials/models/character/npc/common/shovelhead/native_import/shovelheadface.vmat"
 							},
 							{
 								from = "tongue.vmat"
-								to = "materials/models/character/teeth/tongue.vmat"
+								to = "materials/models/character/npc/common/shovelhead/native_import/tongue.vmat"
 							},
 							{
 								from = "upperteeth.vmat"
-								to = "materials/models/character/teeth/upperteeth.vmat"
+								to = "materials/models/character/npc/common/shovelhead/native_import/upperteeth.vmat"
 							},
 							{
 								from = "molar.vmat"
-								to = "materials/models/character/teeth/molar.vmat"
+								to = "materials/models/character/npc/common/shovelhead/native_import/molar.vmat"
 							},
 							{
 								from = "lowerteeth.vmat"
-								to = "materials/models/character/teeth/lowerteeth.vmat"
+								to = "materials/models/character/npc/common/shovelhead/native_import/lowerteeth.vmat"
 							},
 							{
 								from = "eyeball_l.vmat"
-								to = "materials/models/character/npc/common/shovelhead/eyeball_l.vmat"
+								to = "materials/models/character/npc/common/shovelhead/native_import/eyeball_l.vmat"
 							},
 							{
 								from = "eyeball_r.vmat"
-								to = "materials/models/character/npc/common/shovelhead/eyeball_r.vmat"
+								to = "materials/models/character/npc/common/shovelhead/native_import/eyeball_r.vmat"
 							},
 						]
 						use_global_default = false
@@ -57,7 +63,7 @@
 				[
 					{
 						_class = "RenderMeshFile"
-						filename = "models/character/npc/common/shovelhead/shovelhead_REF.smd"
+						filename = "models/character/npc/common/shovelhead/surface_reference.smd"
 						import_scale = 1.0
 						import_filter = 
 						{

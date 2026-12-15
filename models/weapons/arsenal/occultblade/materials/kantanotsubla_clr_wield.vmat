@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "vr_complex.vfx"
+ TextureColor "models/weapons/arsenal/occultblade/materials/kantanotsubla_clr_wield_color.png"
+ F_SPECULAR 1
+ g_flMetalness "0.75"
+ g_flRoughnessScaleFactor "0.48"
+}

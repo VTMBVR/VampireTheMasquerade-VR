@@ -42,4 +42,14 @@ function M.Status(id)
 end
 function M.Forget(id) hands[id]=nil end
 function M.Reset() hands={} end
+-- Independent readers prevent a menu's poll from consuming a weapon's edges.
+-- The existing shared reader remains unchanged for dialogue/menu callers.
+function M.New()
+    local readings={}
+    return {Read=function(player,hand,id,fake)
+        local shared=hands;hands=readings
+        local down,first,source,literal,pressed,released=M.Read(player,hand,id,fake)
+        hands=shared;return down,first,source,literal,pressed,released
+    end}
+end
 return M

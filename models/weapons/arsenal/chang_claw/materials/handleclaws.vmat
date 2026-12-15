@@ -1,0 +1,9 @@
+Layer0
+{
+ shader "vr_complex.vfx"
+ TextureColor "models/weapons/arsenal/chang_claw/materials/handleclaws_color.png"
+ F_ALPHA_TEST 1
+ F_SPECULAR 1
+ g_flMetalness "0"
+ g_flRoughnessScaleFactor "0.85"
+}
